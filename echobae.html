@@ -1110,109 +1110,84 @@ function checkSecretMessage() {
   }
 }
 
-/* Birthday & Anniversary */
+/* Birthday & Anniversary — robust date-only countdown */
 async function displaySpecialEvents() {
+  if (currentCode !== "booboo") return;
+
+  const birthdayBox = document.getElementById("birthdayCountdownContainer");
+  const anniversaryBox = document.getElementById("anniversaryCountdownContainer");
+  const birthdayMsg = document.getElementById("birthdayCountdownMessage");
+  const anniversaryMsg = document.getElementById("anniversaryCountdownMessage");
+
+  // Clear previous display in case this function is run again.
+  birthdayBox.style.display = "none";
+  anniversaryBox.style.display = "none";
+  birthdayMsg.textContent = "";
+  anniversaryMsg.textContent = "";
+
   try {
-    if (currentCode !== "booboo") return;
-
-    const response = await fetch("./events.json");
-    if (!response.ok) return;
-
+    const response = await fetch("./events.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("events.json HTTP " + response.status);
     const events = await response.json();
 
+    // Use local calendar dates (not elapsed hours), avoiding DST/time-zone rounding.
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const currentYear = today.getFullYear();
+    const todayUTC = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    const year = today.getFullYear();
 
-    const birthday = new Date(
-      currentYear,
-      events.birthday.month - 1,
-      events.birthday.day
-    );
-
-    if (today > birthday) birthday.setFullYear(currentYear + 1);
-
-    const anniversary = new Date(
-      currentYear,
-      events.anniversary.month - 1,
-      events.anniversary.day
-    );
-
-    if (today > anniversary) anniversary.setFullYear(currentYear + 1);
-
-    const emojis = ["😊", "🎉", "💖", "🐻", "🌸", "🧁", "🌹", "🎀", "💘", "💞"];
-    const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-
-    const daysUntilBirthday = Math.round(
-      (birthday - today) / (1000 * 60 * 60 * 24)
-    );
-
-    const daysUntilAnniversary = Math.round(
-      (anniversary - today) / (1000 * 60 * 60 * 24)
-    );
-
-    if (daysUntilBirthday === 0) {
-      const content =
-        (events.birthday.content || []).find(c => c.year === currentYear) ||
-        events.birthday.defaultContent;
-
-      document.getElementById("birthdayContainer").style.display = "block";
-
-      if (content.image) {
-        document.getElementById("birthdayImage").src = content.image;
-        document.getElementById("birthdayImage").style.display = "block";
+    function getDaysToNext(month, day) {
+      if (!Number.isInteger(month) || !Number.isInteger(day) || month < 1 || month > 12 || day < 1 || day > 31) {
+        throw new Error("Invalid event date: " + month + "/" + day);
       }
-
-      if (content.video) {
-        document.getElementById("birthdayVideo").src = content.video;
-        document.getElementById("birthdayVideo").style.display = "block";
+      let target = new Date(year, month - 1, day);
+      // Validate impossible dates (e.g., Feb 30).
+      if (target.getMonth() !== month - 1 || target.getDate() !== day) {
+        throw new Error("Invalid calendar date: " + month + "/" + day);
       }
-
-      if (content.audio) {
-        document.getElementById("birthdayAudio").src = content.audio;
-        document.getElementById("birthdayAudio").style.display = "block";
-      }
-
-      document.getElementById("birthdayMessage").innerText =
-        content.message || "";
-
-    } else if (
-      daysUntilBirthday > 0 &&
-      daysUntilBirthday <= events.birthday.countdownDays
-    ) {
-      document.getElementById("birthdayCountdownContainer").style.display = "block";
-
-      document.getElementById("birthdayCountdownMessage").innerText =
-        `🎂 Birthday in ${daysUntilBirthday} day${daysUntilBirthday === 1 ? "" : "s"}! ${randomEmoji}`;
+      if (target.getTime() < today.getTime()) target = new Date(year + 1, month - 1, day);
+      return Math.round((Date.UTC(target.getFullYear(), target.getMonth(), target.getDate()) - todayUTC) / 86400000);
     }
 
-    if (daysUntilAnniversary === 0) {
-      const content =
-        (events.anniversary.content || []).find(c => c.year === currentYear) ||
-        events.anniversary.defaultContent;
+    const emojiList = ["😊", "🎉", "💖", "🐻", "🌸", "🧁", "🌹", "🎀", "💘", "💞"];
+    const emoji = emojiList[Math.floor(Math.random() * emojiList.length)];
 
-      document.getElementById("anniversaryContainer").style.display = "block";
-
-      if (content.image) {
-        document.getElementById("anniversaryImage").src = content.image;
-        document.getElementById("anniversaryImage").style.display = "block";
-      }
-
-      document.getElementById("anniversaryMessage").innerText =
-        content.message || "";
-
-    } else if (
-      daysUntilAnniversary > 0 &&
-      daysUntilAnniversary <= events.anniversary.countdownDays
-    ) {
-      document.getElementById("anniversaryCountdownContainer").style.display = "block";
-
-      document.getElementById("anniversaryCountdownMessage").innerText =
-        `💞 ${daysUntilAnniversary} day${daysUntilAnniversary === 1 ? "" : "s"} to anniversary! ${randomEmoji}`;
+    const birthdayDays = getDaysToNext(events?.birthday?.month, events?.birthday?.day);
+    const birthdayLimit = Number(events?.birthday?.countdownDays ?? 0);
+    if (birthdayDays === 0) {
+      const content = (events.birthday.content || []).find(item => item.year === year) || events.birthday.defaultContent || {};
+      const box = document.getElementById("birthdayContainer");
+      box.style.display = "block";
+      const image = document.getElementById("birthdayImage");
+      const video = document.getElementById("birthdayVideo");
+      const audio = document.getElementById("birthdayAudio");
+      image.style.display = "none"; video.style.display = "none"; audio.style.display = "none";
+      if (content.image) { image.src = content.image; image.style.display = "block"; }
+      if (content.video) { video.src = content.video; video.style.display = "block"; }
+      if (content.audio) { audio.src = content.audio; audio.style.display = "block"; }
+      document.getElementById("birthdayMessage").textContent = content.message || "";
+    } else if (birthdayDays > 0 && birthdayDays <= birthdayLimit) {
+      birthdayBox.style.display = "block";
+      birthdayMsg.textContent = "🎂 Birthday in " + birthdayDays + " day" + (birthdayDays === 1 ? "" : "s") + "! " + emoji;
     }
 
+    const anniversaryDays = getDaysToNext(events?.anniversary?.month, events?.anniversary?.day);
+    const anniversaryLimit = Number(events?.anniversary?.countdownDays ?? 0);
+    if (anniversaryDays === 0) {
+      const content = (events.anniversary.content || []).find(item => item.year === year) || events.anniversary.defaultContent || {};
+      const box = document.getElementById("anniversaryContainer");
+      box.style.display = "block";
+      const image = document.getElementById("anniversaryImage");
+      image.style.display = "none";
+      if (content.image) { image.src = content.image; image.style.display = "block"; }
+      document.getElementById("anniversaryMessage").textContent = content.message || "";
+    } else if (anniversaryDays > 0 && anniversaryDays <= anniversaryLimit) {
+      anniversaryBox.style.display = "block";
+      anniversaryMsg.textContent = "💞 " + anniversaryDays + " day" + (anniversaryDays === 1 ? "" : "s") + " to anniversary! " + emoji;
+    }
   } catch (error) {
-    console.error("Events loading error:", error);
+    console.error("Birthday/anniversary countdown error:", error);
+    // Leave the page usable; expose the failure in the console for diagnosis.
   }
 }
 </script>
