@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f7">
+<title>Glass Loading</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%,
+      #ffffff 0%,
+      #f5f5f7 55%,
+      #e9e9ee 100%);
+}
+
+/* Ambient background glow */
+.ambient {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(180, 195, 255, 0.25),
+    rgba(215, 220, 255, 0.08) 55%,
+    transparent 75%
+  );
+  filter: blur(35px);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+/* Glass container */
+.glass {
+  width: 110px;
+  height: 110px;
+  border-radius: 32px;
+  position: relative;
+  display: grid;
+  place-items: center;
+
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    0 12px 40px rgba(80, 90, 120, 0.08),
+    0 2px 8px rgba(80, 90, 120, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(160, 170, 200, 0.12);
+
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Glass reflection */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 31px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.75) 0%,
+    rgba(255,255,255,0.18) 35%,
+    transparent 65%,
+    rgba(255,255,255,0.2) 100%
+  );
+  pointer-events: none;
+}
+
+/* Loading ring */
+.ring {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  position: relative;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(140, 150, 170, 0.05) 50deg,
+    #c3c8d4 120deg,
+    #8e9bb7 210deg,
+    #dfe3eb 290deg,
+    transparent 360deg
+  );
+
+  animation: rotate 1.5s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+
+/* Inner cutout */
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #f6f6f8;
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,.9),
+    inset 0 -1px 2px rgba(100,110,130,.08);
+}
+
+/* Soft ring glow */
+.ring::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(160,175,210,.28),
+    transparent 65%
+  );
+  filter: blur(9px);
+  z-index: -1;
+}
+
+/* Animations */
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(.92);
+    opacity: .55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: .9;
+  }
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+  .glass {
+    width: 100px;
+    height: 100px;
+    border-radius: 30px;
+  }
+
+  .ring {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 5s !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient"></div>
+
+<div class="glass">
+  <div class="ring"></div>
+</div>
+
+</body>
+</html>
