@@ -814,8 +814,8 @@ body.light .theme-toggle .icon-moon {
             title="Repeat song" aria-label="Repeat song">↻</button>
 
           <a class="small-control download-btn"
-            href="https://github.com/user-attachments/files/36197942/MeriZarna.mp3"
-            download="MeriZarna.mp3"
+            href="https://github.com/user-attachments/files/36197421/Meri_Zarna.mp3"
+            download="Meri_Zarna.mp3"
             title="Download MP3"
             aria-label="Download Meri Zarna MP3">⬇</a>
 
@@ -833,7 +833,7 @@ body.light .theme-toggle .icon-moon {
 
       <audio preload="metadata" playsinline webkit-playsinline>
         <source
-          src="https://github.com/user-attachments/files/36197942/MeriZarna.mp3"
+          src="https://github.com/user-attachments/files/36197421/Meri_Zarna.mp3"
           type="audio/mpeg">
       </audio>
 
@@ -909,8 +909,8 @@ body.light .theme-toggle .icon-moon {
             title="Repeat song" aria-label="Repeat song">↻</button>
 
           <a class="small-control download-btn"
-            href="https://github.com/user-attachments/files/36197940/Meri.BooBoo.mp3"
-            download="Meri.BooBoo.mp3"
+            href="https://github.com/user-attachments/files/36197419/Meri_Boo_Boo.mp3"
+            download="Meri_Boo_Boo.mp3"
             title="Download MP3"
             aria-label="Download Meri BooBoo MP3">⬇</a>
 
@@ -928,7 +928,7 @@ body.light .theme-toggle .icon-moon {
 
       <audio preload="metadata" playsinline webkit-playsinline>
         <source
-          src="https://github.com/user-attachments/files/36197940/Meri.BooBoo.mp3"
+          src="https://github.com/user-attachments/files/36197419/Meri_Boo_Boo.mp3"
           type="audio/mpeg">
       </audio>
 
@@ -986,8 +986,8 @@ body.light .theme-toggle .icon-moon {
         <div class="control-group">
           <button class="small-control repeat-btn" title="Repeat song" aria-label="Repeat song">↻</button>
           <a class="small-control download-btn"
-            href="https://github.com/user-attachments/files/36197941/Zarna.Tera.Naam.Meri.Dhoon.Version_1.mp3"
-            download="Zarna.Tera.Naam.Meri.Dhoon.Version_1.mp3"
+            href="https://github.com/user-attachments/files/36197418/Zarna_Tera_Naam_Meri_Dhoon_version_1.mp3"
+            download="Zarna_Tera_Naam_Meri_Dhoon_version_1.mp3"
             title="Download MP3"
             aria-label="Download Zarna Tera Naam Meri Dhoon Version 1 MP3">⬇</a>
           <a class="small-control youtube-btn"
@@ -1003,7 +1003,7 @@ body.light .theme-toggle .icon-moon {
 
       <audio preload="metadata" playsinline webkit-playsinline>
         <source
-          src="https://github.com/user-attachments/files/36197941/Zarna.Tera.Naam.Meri.Dhoon.Version_1.mp3"
+          src="https://github.com/user-attachments/files/36197418/Zarna_Tera_Naam_Meri_Dhoon_version_1.mp3"
           type="audio/mpeg">
       </audio>
 
@@ -1060,8 +1060,8 @@ body.light .theme-toggle .icon-moon {
         <div class="control-group">
           <button class="small-control repeat-btn" title="Repeat song" aria-label="Repeat song">↻</button>
           <a class="small-control download-btn"
-            href="https://github.com/user-attachments/files/36197939/Zarna.Tera.Naam.Meri.Dhoon.Version_2.mp3"
-            download="Zarna.Tera.Naam.Meri.Dhoon.Version_2.mp3"
+            href="https://github.com/user-attachments/files/36197420/Zarna_Tera_Naam_Meri_Dhoon_Version_2.mp3"
+            download="Zarna_Tera_Naam_Meri_Dhoon_Version_2.mp3"
             title="Download MP3"
             aria-label="Download Zarna Tera Naam Meri Dhoon Version 2 MP3">⬇</a>
            <a class="small-control youtube-btn"
@@ -1078,7 +1078,7 @@ body.light .theme-toggle .icon-moon {
 
       <audio preload="metadata" playsinline webkit-playsinline>
         <source
-          src="https://github.com/user-attachments/files/36197939/Zarna.Tera.Naam.Meri.Dhoon.Version_2.mp3"
+          src="https://github.com/user-attachments/files/36197420/Zarna_Tera_Naam_Meri_Dhoon_Version_2.mp3"
           type="audio/mpeg">
       </audio>
 
@@ -1301,6 +1301,7 @@ const audios = players.map(player =>
 const states = players.map(() => ({
   manuallyPaused: false,
   retryTimer: null,
+  loadTimer: null,
   retries: 0,
   repeat: false
 }));
@@ -1323,10 +1324,10 @@ function el(i, selector) {
 }
 
 function stopRetry(i) {
-  if (states[i].retryTimer) {
-    clearTimeout(states[i].retryTimer);
-  }
+  if (states[i].retryTimer) clearTimeout(states[i].retryTimer);
+  if (states[i].loadTimer) clearTimeout(states[i].loadTimer);
   states[i].retryTimer = null;
+  states[i].loadTimer = null;
 }
 
 function message(i, text, isError = false) {
@@ -1520,6 +1521,8 @@ function reloadAudio(i, resume = true, automatic = false) {
   audio.pause();
 
   const restore = () => {
+    stopRetry(i);
+
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
       try {
         audio.currentTime = Math.min(position, audio.duration);
@@ -1538,7 +1541,17 @@ function reloadAudio(i, resume = true, automatic = false) {
   audio.addEventListener("loadedmetadata", restore, { once: true });
   audio.load();
 
-  if (shouldResume) scheduleRecovery(i);
+  // Do not leave the player stuck in "Recovering" if metadata never arrives.
+  state.loadTimer = setTimeout(() => {
+    audio.removeEventListener("loadedmetadata", restore);
+    state.loadTimer = null;
+    ready(i, "Could not load");
+    message(
+      i,
+      "The MP3 did not respond. Check the file link or try again.",
+      true
+    );
+  }, 15000);
 }
 
 
