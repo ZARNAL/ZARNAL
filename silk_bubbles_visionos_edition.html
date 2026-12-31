@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Silk Bubbles</title>
+  <style>
+    /* =====================================================================
+       THEME TOKENS — Cloud, Sakura, Matcha, Midnight (visionOS Palette)
+       ===================================================================== */
+    :root, body[data-theme="cloud"] {
+      --bg-top: #f2f5fc;
+      --bg-mid: #e6ecf8;
+      --bg-bot: #f7eef6;
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-hover: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.86);
+      --glass-highlight: rgba(255, 255, 255, 0.96);
+      --glass-shadow: 0 14px 36px -12px rgba(78, 92, 134, 0.16);
+      --text-primary: #1c1f26;
+      --text-secondary: rgba(28, 31, 38, 0.56);
+      --pill-active-bg: rgba(255, 255, 255, 0.96);
+      --accent: #7f94e8;
+      --accent-glow: rgba(127, 148, 232, 0.55);
+      --dot-cloud: #9cb4f5;
+      --dot-sakura: #f5a6be;
+      --dot-matcha: #8ec998;
+      --dot-midnight: #3f4b8c;
+    }
+
+    body[data-theme="sakura"] {
+      --bg-top: #fff2f5;
+      --bg-mid: #fbe3ea;
+      --bg-bot: #f8e8e0;
+      --glass-bg: rgba(255, 250, 252, 0.58);
+      --glass-bg-hover: rgba(255, 253, 254, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-highlight: rgba(255, 255, 255, 0.96);
+      --glass-shadow: 0 14px 36px -12px rgba(176, 94, 118, 0.16);
+      --text-primary: #301f26;
+      --text-secondary: rgba(48, 31, 38, 0.58);
+      --pill-active-bg: rgba(255, 255, 255, 0.96);
+      --accent: #e583a2;
+      --accent-glow: rgba(229, 131, 162, 0.55);
+    }
+
+    body[data-theme="matcha"] {
+      --bg-top: #f2f7f0;
+      --bg-mid: #e2eee0;
+      --bg-bot: #f4f2e6;
+      --glass-bg: rgba(250, 254, 248, 0.58);
+      --glass-bg-hover: rgba(253, 255, 252, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-highlight: rgba(255, 255, 255, 0.96);
+      --glass-shadow: 0 14px 36px -12px rgba(72, 108, 76, 0.16);
+      --text-primary: #1c261d;
+      --text-secondary: rgba(28, 38, 29, 0.58);
+      --pill-active-bg: rgba(255, 255, 255, 0.96);
+      --accent: #6aa876;
+      --accent-glow: rgba(106, 168, 118, 0.50);
+    }
+
+    body[data-theme="midnight"] {
+      --bg-top: #060914;
+      --bg-mid: #0e142c;
+      --bg-bot: #1a1838;
+      --glass-bg: rgba(24, 30, 56, 0.52);
+      --glass-bg-hover: rgba(36, 44, 78, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.56);
+      --text-primary: rgba(248, 250, 255, 0.96);
+      --text-secondary: rgba(214, 224, 255, 0.64);
+      --pill-active-bg: rgba(255, 255, 255, 0.18);
+      --accent: #7ce8f5;
+      --accent-glow: rgba(124, 232, 245, 0.58);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+      transition: background 1.1s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
+    }
+
+    #bubbleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Whisper-thin visionOS Frosted Glass */
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    /* =====================================================================
+       TOP FLOATING PILL BAR (Mobile-First >=44px touch targets)
+       ===================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+      pointer-events: none;
+    }
+    .top-bar > * { pointer-events: auto; }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+      flex-shrink: 0;
+      transition: background 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .stat-pair {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+    .stat-val {
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .divider {
+      width: 1px;
+      height: 14px;
+      background: currentColor;
+      opacity: 0.16;
+    }
+
+    .chain-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--pill-active-bg);
+      color: var(--text-primary);
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .chain-badge.active {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    @keyframes popBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.24); }
+      100% { transform: scale(1); }
+    }
+    .bump { animation: popBump 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    /* Theme Dot Selector + Audio Toggle */
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 44px;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .theme-dot-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .theme-dot-btn:active { transform: scale(0.9); }
+    .theme-dot-btn.active {
+      background: var(--pill-active-bg);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--glass-bg-hover); }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.pad-on {
+      box-shadow: var(--glass-shadow), 0 0 16px var(--accent-glow), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    /* Milestone & Status Toast */
+    .milestone-toast {
+      position: fixed;
+      top: max(68px, calc(env(safe-area-inset-top) + 58px));
+      left: 50%;
+      transform: translate(-50%, -8px) scale(0.94);
+      z-index: 25;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      pointer-events: none;
+      opacity: 0;
+      white-space: nowrap;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .milestone-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* =====================================================================
+       BOTTOM FLOATING GLASS DOCK (Mode Switcher, Shower, Ambient Pad)
+       ===================================================================== */
+    .bottom-dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      padding: 8px max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      pointer-events: none;
+    }
+
+    .bottom-dock {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .mode-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .mode-btn {
+      min-width: 58px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.2s ease, box-shadow 0.25s ease, transform 0.15s ease;
+    }
+    .mode-btn:active { transform: scale(0.95); }
+    .mode-btn.active {
+      background: var(--pill-active-bg);
+      color: var(--text-primary);
+      box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.14);
+    }
+
+    .shower-btn {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--pill-active-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.12);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+    .shower-btn:active { transform: scale(0.94); }
+
+    @media (max-width: 480px) {
+      .stats-pill { padding: 0 11px; gap: 7px; }
+      .stat-label { display: none; }
+      .theme-dot-btn { width: 30px; height: 36px; }
+      .swatch { width: 14px; height: 14px; }
+      .mode-btn { padding: 0 10px; min-width: 48px; font-size: 12px; }
+      .shower-btn { padding: 0 12px; font-size: 12px; }
+      .shower-label { display: none; }
+    }
+  </style>
+</head>
+<body data-theme="cloud">
+
+  <!-- Full-Viewport 60fps Silk Bubbles Canvas -->
+  <canvas id="bubbleCanvas" aria-label="Silk Bubbles interactive calming canvas"></canvas>
+
+  <!-- Compact Mobile-First Top Floating Pill Bar -->
+  <header class="top-bar">
+    <div class="glass stats-pill">
+      <span class="brand-dot"></span>
+      <span class="stat-pair" title="Total Calm Pops">
+        <span class="stat-label">Pops</span>
+        <span id="popCountEl" class="stat-val">0</span>
+      </span>
+      <span class="divider"></span>
+      <span class="stat-pair" title="Best Chain Streak">
+        <span class="stat-label">Best</span>
+        <span id="bestChainEl" class="stat-val">0</span>
+      </span>
+      <span id="chainBadge" class="chain-badge">×1</span>
+    </div>
+
+    <div class="top-right">
+      <nav class="glass theme-pill" aria-label="Theme selector">
+        <button data-theme-btn="cloud" class="theme-dot-btn active" title="Cloud" aria-label="Cloud theme">
+          <span class="swatch" style="background: linear-gradient(135deg, #dce8ff, #9cb4f5);"></span>
+        </button>
+        <button data-theme-btn="sakura" class="theme-dot-btn" title="Sakura" aria-label="Sakura theme">
+          <span class="swatch" style="background: linear-gradient(135deg, #ffe0e9, #f29ab8);"></span>
+        </button>
+        <button data-theme-btn="matcha" class="theme-dot-btn" title="Matcha" aria-label="Matcha theme">
+          <span class="swatch" style="background: linear-gradient(135deg, #dcf0d8, #7db888);"></span>
+        </button>
+        <button data-theme-btn="midnight" class="theme-dot-btn" title="Midnight" aria-label="Midnight theme">
+          <span class="swatch" style="background: linear-gradient(135deg, #4b589c, #141936);"></span>
+        </button>
+      </nav>
+
+      <button id="soundBtn" class="glass icon-btn" aria-label="Toggle sound" title="Chimes On/Off">
+        <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none; opacity:0.5;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Subtle Milestone Toast -->
+  <div id="milestoneToast" class="glass milestone-toast" aria-live="polite"></div>
+
+  <!-- Bottom Floating Glass Dock -->
+  <div class="bottom-dock-wrap">
+    <footer class="glass bottom-dock" aria-label="Controls">
+      <div class="mode-group" role="tablist" aria-label="Play mode">
+        <button data-mode-btn="pop" class="mode-btn active">Pop</button>
+        <button data-mode-btn="breath" class="mode-btn">Breath</button>
+        <button data-mode-btn="zen" class="mode-btn">Zen</button>
+      </div>
+
+      <button id="showerBtn" class="shower-btn" type="button" aria-label="Calm Shower" title="Calm Shower">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="7" cy="8" r="3"></circle>
+          <circle cx="17" cy="9" r="2.5"></circle>
+          <circle cx="12" cy="17" r="3.8"></circle>
+        </svg>
+        <span class="shower-label">Shower</span>
+      </button>
+
+      <button id="padBtn" class="glass icon-btn" aria-label="Toggle ambient drone pad" title="Ambient Pad On/Off">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"></path>
+          <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0" opacity="0.5"></path>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ===================================================================
+         1. THEME PALETTES & PENTATONIC SCALES
+         =================================================================== */
+      const THEMES = {
+        cloud: {
+          bokeh: [
+            "rgba(182, 212, 255, 0.54)",
+            "rgba(220, 198, 255, 0.44)",
+            "rgba(255, 224, 240, 0.40)"
+          ],
+          rim: "rgba(255, 255, 255, 0.92)",
+          rimRainbow: ["rgba(186, 220, 255, 0.85)", "rgba(244, 200, 255, 0.8)", "rgba(196, 250, 238, 0.8)"],
+          tints: [
+            ["rgba(210, 230, 255, 0.40)", "rgba(232, 206, 255, 0.24)"],
+            ["rgba(255, 216, 234, 0.38)", "rgba(214, 240, 255, 0.24)"],
+            ["rgba(202, 244, 236, 0.36)", "rgba(218, 224, 255, 0.24)"]
+          ],
+          ring: "rgba(255, 255, 255, 0.88)",
+          breathText: "rgba(28, 31, 38, 0.72)",
+          breathRing: "rgba(127, 148, 232, 0.55)",
+          trail: "rgba(255, 255, 255, 0.78)",
+          sparkles: ["#ffffff", "#d8e6ff", "#f8d8ea", "#d6f5ec"],
+          droneFreq: 130.81, // C3
+          scale: [392.00, 440.00, 493.88, 587.33, 659.25, 783.99, 880.00, 987.77, 1174.66]
+        },
+        sakura: {
+          bokeh: [
+            "rgba(255, 196, 216, 0.54)",
+            "rgba(255, 222, 204, 0.46)",
+            "rgba(238, 198, 248, 0.38)"
+          ],
+          rim: "rgba(255, 250, 252, 0.92)",
+          rimRainbow: ["rgba(255, 190, 214, 0.85)", "rgba(255, 232, 200, 0.82)", "rgba(236, 204, 255, 0.8)"],
+          tints: [
+            ["rgba(255, 214, 228, 0.42)", "rgba(255, 232, 216, 0.24)"],
+            ["rgba(252, 200, 222, 0.38)", "rgba(240, 208, 250, 0.24)"],
+            ["rgba(255, 236, 218, 0.40)", "rgba(255, 206, 220, 0.24)"]
+          ],
+          ring: "rgba(255, 246, 249, 0.90)",
+          breathText: "rgba(48, 31, 38, 0.72)",
+          breathRing: "rgba(229, 131, 162, 0.55)",
+          trail: "rgba(255, 244, 248, 0.82)",
+          sparkles: ["#fffafb", "#ffd1e0", "#ffe4d4", "#f0d4ff"],
+          droneFreq: 146.83, // D3
+          scale: [329.63, 392.00, 440.00, 493.88, 587.33, 659.25, 783.99, 880.00, 987.77]
+        },
+        matcha: {
+          bokeh: [
+            "rgba(182, 224, 182, 0.52)",
+            "rgba(226, 240, 198, 0.46)",
+            "rgba(176, 222, 214, 0.40)"
+          ],
+          rim: "rgba(252, 255, 250, 0.92)",
+          rimRainbow: ["rgba(178, 230, 186, 0.85)", "rgba(232, 244, 196, 0.82)", "rgba(174, 232, 224, 0.8)"],
+          tints: [
+            ["rgba(198, 236, 198, 0.40)", "rgba(232, 244, 208, 0.24)"],
+            ["rgba(188, 232, 222, 0.38)", "rgba(218, 238, 200, 0.24)"],
+            ["rgba(238, 244, 212, 0.38)", "rgba(192, 228, 198, 0.24)"]
+          ],
+          ring: "rgba(246, 255, 244, 0.90)",
+          breathText: "rgba(28, 38, 29, 0.72)",
+          breathRing: "rgba(106, 168, 118, 0.55)",
+          trail: "rgba(244, 255, 242, 0.82)",
+          sparkles: ["#fafff8", "#ccf0cc", "#e8f5cc", "#c4ede4"],
+          droneFreq: 164.81, // E3
+          scale: [293.66, 329.63, 392.00, 440.00, 493.88, 587.33, 659.25, 783.99, 880.00]
+        },
+        midnight: {
+          bokeh: [
+            "rgba(88, 74, 198, 0.30)",
+            "rgba(48, 116, 198, 0.24)",
+            "rgba(128, 76, 182, 0.22)"
+          ],
+          rim: "rgba(216, 238, 255, 0.68)",
+          rimRainbow: ["rgba(124, 232, 245, 0.75)", "rgba(188, 148, 255, 0.75)", "rgba(148, 210, 255, 0.75)"],
+          tints: [
+            ["rgba(146, 164, 255, 0.30)", "rgba(112, 218, 242, 0.18)"],
+            ["rgba(210, 148, 255, 0.28)", "rgba(118, 168, 255, 0.18)"],
+            ["rgba(120, 232, 224, 0.26)", "rgba(164, 144, 255, 0.18)"]
+          ],
+          ring: "rgba(208, 238, 255, 0.82)",
+          breathText: "rgba(244, 248, 255, 0.86)",
+          breathRing: "rgba(124, 232, 245, 0.62)",
+          trail: "rgba(188, 236, 255, 0.72)",
+          sparkles: ["#ffffff", "#a8efff", "#d4c2ff", "#ffe8b8"],
+          droneFreq: 110.00, // A2
+          scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99]
+        }
+      };
+
+      const STORAGE_KEY = "silk_bubbles_visionos_v1";
+
+      /* ===================================================================
+         2. DOM & PERSISTED STATE
+         =================================================================== */
+      const canvas = document.getElementById("bubbleCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const popCountEl = document.getElementById("popCountEl");
+      const bestChainEl = document.getElementById("bestChainEl");
+      const chainBadge = document.getElementById("chainBadge");
+      const milestoneToast = document.getElementById("milestoneToast");
+      const soundBtn = document.getElementById("soundBtn");
+      const soundOnIcon = document.getElementById("soundOnIcon");
+      const soundOffIcon = document.getElementById("soundOffIcon");
+      const showerBtn = document.getElementById("showerBtn");
+      const padBtn = document.getElementById("padBtn");
+
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let currentTheme = "cloud";
+      let mode = "pop"; // "pop" | "breath" | "zen"
+      let totalPops = 0;
+      let bestChain = 0;
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved) {
+          if (typeof saved.totalPops === "number") totalPops = saved.totalPops;
+          if (typeof saved.bestChain === "number") bestChain = saved.bestChain;
+          if (saved.theme && THEMES[saved.theme]) currentTheme = saved.theme;
+        }
+      } catch (_) {}
+
+      document.body.setAttribute("data-theme", currentTheme);
+      document.querySelectorAll("[data-theme-btn]").forEach(b => {
+        b.classList.toggle("active", b.dataset.themeBtn === currentTheme);
+      });
+      popCountEl.textContent = totalPops.toLocaleString();
+      bestChainEl.textContent = bestChain.toLocaleString();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            totalPops,
+            bestChain,
+            theme: currentTheme
+          }));
+        } catch (_) {}
+      }
+
+      /* ===================================================================
+         3. GAMEPLAY ENTITIES & TIMERS
+         =================================================================== */
+      let bubbles = [];
+      let rings = [];
+      let sparkles = [];
+      let swipeTrail = [];
+      let bokehOrbs = [];
+
+      let isSwiping = false;
+      let activeChain = 0;
+      let chainTimer = null;
+      let toastTimer = null;
+      let spawnTimer = 0;
+
+      // Breath Mode 4-4-6 state (14s full cycle)
+      const BREATH_IN = 4;
+      const BREATH_HOLD = 4;
+      const BREATH_OUT = 6;
+      const BREATH_TOTAL = BREATH_IN + BREATH_HOLD + BREATH_OUT;
+      let breathClock = 0;
+
+      /* ===================================================================
+         4. TACTILE WEB AUDIO SYNTHESIS (Zero External Files)
+         =================================================================== */
+      let audioCtx = null;
+      let soundOn = true;
+      let padOn = false;
+      let padOsc1 = null;
+      let padOsc2 = null;
+      let padGain = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function updatePadAudio() {
+        if (!audioCtx) {
+          if (!padOn) return;
+          ensureAudio();
+        }
+        if (!audioCtx) return;
+
+        if (!padGain) {
+          const base = THEMES[currentTheme].droneFreq;
+          padOsc1 = audioCtx.createOscillator();
+          padOsc2 = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          padGain = audioCtx.createGain();
+
+          padOsc1.type = "sine";
+          padOsc2.type = "triangle";
+          padOsc1.frequency.value = base;
+          padOsc2.frequency.value = base * 1.5;
+
+          filter.type = "lowpass";
+          filter.frequency.value = 320;
+          padGain.gain.value = 0.0001;
+
+          padOsc1.connect(filter);
+          padOsc2.connect(filter);
+          filter.connect(padGain).connect(audioCtx.destination);
+          padOsc1.start();
+          padOsc2.start();
+        }
+
+        const now = audioCtx.currentTime;
+        const base = THEMES[currentTheme].droneFreq;
+        padOsc1.frequency.setTargetAtTime(base, now, 0.7);
+        padOsc2.frequency.setTargetAtTime(base * 1.5, now, 0.7);
+        padGain.gain.setTargetAtTime((padOn && soundOn) ? 0.028 : 0.0001, now, 0.6);
+      }
+
+      function playLiquidPop(chainStep = 0, type = "silk") {
+        if (!soundOn) return;
+        ensureAudio();
+        if (!audioCtx) return;
+
+        const scale = THEMES[currentTheme].scale;
+        const freq = scale[Math.min(scale.length - 1, chainStep % scale.length)];
+        const now = audioCtx.currentTime;
+
+        // 1. Quick liquid sine pitch-bend chirp
+        const chirp = audioCtx.createOscillator();
+        const chirpGain = audioCtx.createGain();
+        chirp.type = "sine";
+        const startF = type === "aura" ? freq * 0.45 : freq * 0.62;
+        chirp.frequency.setValueAtTime(startF, now);
+        chirp.frequency.exponentialRampToValueAtTime(freq * 1.28, now + 0.06);
+        chirpGain.gain.setValueAtTime(0.0001, now);
+        chirpGain.gain.exponentialRampToValueAtTime(0.075, now + 0.008);
+        chirpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.078);
+        chirp.connect(chirpGain).connect(audioCtx.destination);
+        chirp.start(now);
+        chirp.stop(now + 0.09);
+
+        // 2. Tiny filtered noise burst for tactile pop crispness
+        const bufLen = Math.floor(audioCtx.sampleRate * 0.035);
+        const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buf;
+        const nFilter = audioCtx.createBiquadFilter();
+        nFilter.type = "bandpass";
+        nFilter.frequency.value = 1800;
+        const nGain = audioCtx.createGain();
+        nGain.gain.value = 0.032;
+        noise.connect(nFilter).connect(nGain).connect(audioCtx.destination);
+        noise.start(now);
+
+        // 3. Harmonic kalimba/celesta chime
+        if (type === "golden") {
+          // Lush Major-9th chord shimmer
+          [1, 1.25, 1.5, 1.875, 2.25].forEach((ratio, idx) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq * ratio * 0.5, now + idx * 0.03);
+            g.gain.setValueAtTime(0.0001, now + idx * 0.03);
+            g.gain.exponentialRampToValueAtTime(0.06, now + idx * 0.03 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.03 + 1.8);
+            osc.connect(g).connect(audioCtx.destination);
+            osc.start(now + idx * 0.03);
+            osc.stop(now + idx * 0.03 + 1.85);
+          });
+        } else {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(type === "aura" ? 0.12 : 0.095, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + (type === "aura" ? 1.45 : 1.05));
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.5);
+        }
+      }
+
+      /* ===================================================================
+         5. BOKEH, BUBBLES & MILESTONES
+         =================================================================== */
+      function initBokeh() {
+        bokehOrbs = [
+          { bx: 0.22, by: 0.28, r: 0.48, sx: 0.14, sy: 0.11, p: 0.0 },
+          { bx: 0.78, by: 0.34, r: 0.44, sx: 0.12, sy: 0.15, p: 2.1 },
+          { bx: 0.48, by: 0.78, r: 0.50, sx: 0.10, sy: 0.13, p: 4.2 }
+        ];
+      }
+
+      function bumpEl(el) {
+        el.classList.remove("bump");
+        void el.offsetWidth;
+        el.classList.add("bump");
+      }
+
+      function showToast(msg) {
+        milestoneToast.textContent = msg;
+        milestoneToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          milestoneToast.classList.remove("show");
+        }, 2300);
+      }
+
+      function spawnBubble(customX = null, customY = null, customR = null, forcedType = null) {
+        let type = forcedType;
+        if (!type) {
+          const roll = Math.random();
+          if (roll < 0.08) type = "golden";      // Rare Golden Dew Pearl
+          else if (roll < 0.17) type = "aura";   // Giant Slow Aura Bubble
+          else type = "silk";                    // Standard Silk Bubble
+        }
+
+        const r = customR !== null ? customR
+          : type === "aura" ? (46 + Math.random() * 14)
+          : type === "golden" ? (26 + Math.random() * 10)
+          : (22 + Math.random() * 22);
+
+        const x = customX !== null ? customX : (r + 8 + Math.random() * Math.max(40, W - (r + 8) * 2));
+        const y = customY !== null ? customY : (H + r + Math.random() * 48);
+
+        bubbles.push({
+          x,
+          y,
+          r,
+          vx: (Math.random() - 0.5) * 16,
+          vy: type === "aura" ? -(16 + Math.random() * 10) : -(24 + Math.random() * 28),
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.65 + Math.random() * 0.75,
+          wobblePhase: Math.random() * Math.PI * 2,
+          wobbleSpeed: 1.6 + Math.random() * 1.4,
+          wobbleAmp: type === "aura" ? 0.048 : 0.032,
+          tintIdx: Math.floor(Math.random() * 3),
+          type,
+          alpha: 0,
+          popping: false
+        });
+      }
+
+      function triggerCalmShower() {
+        ensureAudio();
+        const count = mode === "zen" ? 18 : 13;
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            spawnBubble(
+              32 + Math.random() * Math.max(40, W - 64),
+              H + 20 + Math.random() * 40
+            );
+          }, i * 50);
+        }
+        playLiquidPop(2, "silk");
+      }
+
+      function popBubble(bubble, chainDepth = 0) {
+        if (!bubble || bubble.popping) return;
+        bubble.popping = true;
+
+        const idx = bubbles.indexOf(bubble);
+        if (idx !== -1) bubbles.splice(idx, 1);
+
+        // Gentle mobile haptic feedback
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate(bubble.type === "golden" ? [14, 24, 10] : 12);
+          }
+        } catch (_) {}
+
+        // Update Calm Pops & Combo Chain
+        const gain = bubble.type === "golden" ? 3 : 1;
+        totalPops += gain;
+        popCountEl.textContent = totalPops.toLocaleString();
+        bumpEl(popCountEl);
+
+        activeChain += bubble.type === "golden" ? 2 : 1;
+        chainBadge.textContent = `×${activeChain}`;
+        chainBadge.classList.add("active");
+        clearTimeout(chainTimer);
+        chainTimer = setTimeout(() => {
+          activeChain = 0;
+          chainBadge.classList.remove("active");
+        }, 1050);
+
+        if (activeChain > bestChain) {
+          bestChain = activeChain;
+          bestChainEl.textContent = bestChain.toLocaleString();
+          bumpEl(bestChainEl);
+        }
+        saveState();
+
+        // Subtle, peaceful milestone toasts
+        if (totalPops === 25 || totalPops === 50 || totalPops % 100 === 0) {
+          showToast(`${totalPops.toLocaleString()} Calm Pops ✨`);
+        }
+
+        playLiquidPop(activeChain - 1, bubble.type);
+
+        // Expanding frosted ripple ring
+        rings.push({
+          x: bubble.x,
+          y: bubble.y,
+          r: bubble.r * 0.85,
+          maxR: bubble.r * (bubble.type === "golden" ? 3.2 : 2.55),
+          alpha: 0.92,
+          gold: bubble.type === "golden"
+        });
+
+        // Pastel dewdrop particles
+        const pal = bubble.type === "golden"
+          ? ["#fff8d6", "#ffe394", "#ffd166", "#ffffff"]
+          : THEMES[currentTheme].sparkles;
+        const pCount = bubble.type === "aura" ? 18 : 12;
+        for (let i = 0; i < pCount; i++) {
+          const ang = (Math.PI * 2 * i) / pCount + (Math.random() - 0.5) * 0.45;
+          const spd = 48 + Math.random() * 115;
+          sparkles.push({
+            x: bubble.x + Math.cos(ang) * bubble.r * 0.55,
+            y: bubble.y + Math.sin(ang) * bubble.r * 0.55,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 16,
+            r: 1.6 + Math.random() * 3.0,
+            alpha: 0.95,
+            decay: 0.92 + Math.random() * 0.65,
+            color: pal[i % pal.length]
+          });
+        }
+
+        // Giant Slow Aura Bubble blooms into 3–4 tiny soft bubbles!
+        if (bubble.type === "aura") {
+          const minis = 3 + Math.floor(Math.random() * 2);
+          for (let i = 0; i < minis; i++) {
+            const ang = (Math.PI * 2 * i) / minis + Math.random() * 0.4;
+            const mr = 14 + Math.random() * 7;
+            spawnBubble(
+              bubble.x + Math.cos(ang) * (bubble.r * 0.55),
+              bubble.y + Math.sin(ang) * (bubble.r * 0.55),
+              mr,
+              "silk"
+            );
+            const newest = bubbles[bubbles.length - 1];
+            if (newest) {
+              newest.vx = Math.cos(ang) * 72;
+              newest.vy = Math.sin(ang) * 58 - 22;
+              newest.alpha = 0.85;
+            }
+          }
+        }
+
+        // Gentle shockwave nudging nearby bubbles + delayed chain pop
+        const blastR = bubble.r * 3.5 + 54;
+        const snapshot = [...bubbles];
+        for (const nb of snapshot) {
+          const dx = nb.x - bubble.x;
+          const dy = nb.y - bubble.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < blastR && dist > 1) {
+            const push = (1 - dist / blastR) * 140;
+            nb.vx += (dx / dist) * push;
+            nb.vy += (dy / dist) * push;
+            if (dist < bubble.r + nb.r + 52 && chainDepth < 6 && nb.type !== "aura") {
+              setTimeout(() => popBubble(nb, chainDepth + 1), 130 + Math.random() * 80);
+            }
+          }
+        }
+      }
+
+      /* ===================================================================
+         6. DRAWING — Iridescent Bubbles, Breath Ring & Swipe Trail
+         =================================================================== */
+      function drawBubble(b, timeSec) {
+        const theme = THEMES[currentTheme];
+        const wobbleX = 1 + Math.sin(timeSec * b.wobbleSpeed + b.wobblePhase) * b.wobbleAmp;
+        const wobbleY = 1 - Math.sin(timeSec * b.wobbleSpeed + b.wobblePhase) * b.wobbleAmp;
+
+        ctx.save();
+        ctx.globalAlpha = b.alpha;
+        ctx.translate(b.x, b.y);
+        ctx.scale(wobbleX, wobbleY);
+
+        if (b.type === "golden") {
+          // Warm Golden Dew Pearl
+          const grad = ctx.createRadialGradient(-b.r * 0.28, -b.r * 0.28, b.r * 0.08, 0, 0, b.r);
+          grad.addColorStop(0.0, "rgba(255, 253, 232, 0.85)");
+          grad.addColorStop(0.55, "rgba(255, 224, 138, 0.56)");
+          grad.addColorStop(0.92, "rgba(242, 186, 86, 0.42)");
+          grad.addColorStop(1.0, "rgba(255, 245, 200, 0.96)");
+          ctx.beginPath();
+          ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.shadowColor = "rgba(255, 214, 110, 0.72)";
+          ctx.shadowBlur = 18;
+          ctx.strokeStyle = "rgba(255, 246, 205, 0.95)";
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        } else {
+          // Standard Silk or Giant Aura Bubble
+          const [tintA, tintB] = theme.tints[b.tintIdx];
+          const grad = ctx.createRadialGradient(-b.r * 0.3, -b.r * 0.3, b.r * 0.1, 0, 0, b.r);
+          grad.addColorStop(0.0, "rgba(255, 255, 255, 0.20)");
+          grad.addColorStop(0.55, tintA);
+          grad.addColorStop(0.88, tintB);
+          grad.addColorStop(1.0, theme.rim);
+
+          ctx.beginPath();
+          ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Shimmering rainbow/iridescent rim gradient
+          const rimGrad = ctx.createLinearGradient(-b.r, -b.r, b.r, b.r);
+          rimGrad.addColorStop(0, theme.rimRainbow[0]);
+          rimGrad.addColorStop(0.5, theme.rimRainbow[1]);
+          rimGrad.addColorStop(1, theme.rimRainbow[2]);
+          ctx.strokeStyle = rimGrad;
+          ctx.lineWidth = b.type === "aura" ? 2.1 : Math.max(1.2, b.r * 0.048);
+          ctx.stroke();
+
+          // Inner floating sparkle core inside Giant Aura Bubbles
+          if (b.type === "aura") {
+            const sp = 0.75 + 0.25 * Math.sin(timeSec * 3 + b.wobblePhase);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+            ctx.shadowColor = "#ffffff";
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.arc(
+              Math.sin(timeSec * 1.4 + b.swayPhase) * (b.r * 0.16),
+              Math.cos(timeSec * 1.1 + b.swayPhase) * (b.r * 0.16),
+              4.2 * sp,
+              0, Math.PI * 2
+            );
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          }
+        }
+
+        // Soft bottom inner reflection arc
+        ctx.beginPath();
+        ctx.arc(0, 0, b.r * 0.82, 0.18 * Math.PI, 0.44 * Math.PI);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.56)";
+        ctx.lineWidth = Math.max(1.4, b.r * 0.062);
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        // Crisp curved top-left gloss highlight
+        ctx.save();
+        ctx.rotate(-0.62);
+        ctx.beginPath();
+        ctx.ellipse(-b.r * 0.12, -b.r * 0.56, b.r * 0.28, b.r * 0.11, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.fill();
+        ctx.restore();
+
+        // Tiny secondary specular dot
+        ctx.beginPath();
+        ctx.arc(-b.r * 0.46, -b.r * 0.16, Math.max(1.4, b.r * 0.072), 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawBreathGuide(dt) {
+        breathClock = (breathClock + dt) % BREATH_TOTAL;
+        let phaseLabel = "Inhale";
+        let progress = 0;
+
+        if (breathClock < BREATH_IN) {
+          phaseLabel = "Inhale";
+          const t = breathClock / BREATH_IN;
+          progress = 0.5 - 0.5 * Math.cos(t * Math.PI); // smooth ease in-out 0 -> 1
+        } else if (breathClock < BREATH_IN + BREATH_HOLD) {
+          phaseLabel = "Hold";
+          progress = 1;
+        } else {
+          phaseLabel = "Exhale";
+          const t = (breathClock - BREATH_IN - BREATH_HOLD) / BREATH_OUT;
+          progress = 0.5 + 0.5 * Math.cos(t * Math.PI); // smooth ease 1 -> 0
+        }
+
+        const cx = W * 0.5;
+        const cy = H * 0.48;
+        const minR = Math.min(W, H) * 0.14;
+        const maxR = Math.min(W, H) * 0.28;
+        const r = minR + (maxR - minR) * progress;
+        const theme = THEMES[currentTheme];
+
+        ctx.save();
+        // Translucent frosted breathing halo
+        const glow = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.15);
+        glow.addColorStop(0, "rgba(255, 255, 255, 0.20)");
+        glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 1.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Outer crisp mindfulness ring
+        ctx.strokeStyle = theme.breathRing;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Soft center guidance label
+        ctx.fillStyle = theme.breathText;
+        ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(phaseLabel, cx, cy);
+        ctx.restore();
+      }
+
+      /* ===================================================================
+         7. 60FPS PHYSICS & RENDER LOOP
+         =================================================================== */
+      let lastTime = performance.now();
+
+      function loop(now) {
+        const dt = Math.min(0.032, (now - lastTime) / 1000);
+        const timeSec = now * 0.001;
+        lastTime = now;
+
+        const theme = THEMES[currentTheme];
+        ctx.clearRect(0, 0, W, H);
+
+        // Depth-of-field drifting ambient bokeh light orbs
+        const maxDim = Math.max(W, H);
+        bokehOrbs.forEach((o, idx) => {
+          const ox = W * o.bx + Math.sin(timeSec * o.sx + o.p) * (W * 0.12);
+          const oy = H * o.by + Math.cos(timeSec * o.sy + o.p) * (H * 0.10);
+          const or = maxDim * o.r;
+          const bg = ctx.createRadialGradient(ox, oy, or * 0.05, ox, oy, or);
+          bg.addColorStop(0, theme.bokeh[idx]);
+          bg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.arc(ox, oy, or, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Mindfulness Breathing Ring when in Breath Mode
+        if (mode === "breath") {
+          drawBreathGuide(dt);
+        }
+
+        // Maintain ambient bubble stream
+        spawnTimer -= dt;
+        const cap = mode === "zen" ? (W < 600 ? 22 : 30) : mode === "breath" ? 12 : (W < 600 ? 15 : 22);
+        const interval = mode === "zen" ? 0.36 : mode === "breath" ? 0.95 : 0.68;
+        if (spawnTimer <= 0 && bubbles.length < cap) {
+          spawnBubble();
+          spawnTimer = interval + Math.random() * 0.35;
+        }
+
+        // Gentle bubble-to-bubble elastic nudging so they never awkwardly overlap
+        for (let i = 0; i < bubbles.length; i++) {
+          for (let j = i + 1; j < bubbles.length; j++) {
+            const a = bubbles[i];
+            const b = bubbles[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const distSq = dx * dx + dy * dy;
+            const minD = a.r + b.r + 4;
+            if (distSq < minD * minD && distSq > 0.001) {
+              const dist = Math.sqrt(distSq);
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const overlap = (minD - dist) * 0.25;
+              a.x -= nx * overlap; a.y -= ny * overlap;
+              b.x += nx * overlap; b.y += ny * overlap;
+              a.vx -= nx * 10 * dt;
+              b.vx += nx * 10 * dt;
+            }
+          }
+        }
+
+        // Update & draw bubbles
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+          const b = bubbles[i];
+          b.alpha = Math.min(mode === "breath" ? 0.72 : 1, b.alpha + dt * 1.6);
+          b.x += (b.vx + Math.sin(timeSec * b.swaySpeed + b.swayPhase) * 14) * dt;
+          b.y += b.vy * dt;
+          b.vx *= Math.pow(0.45, dt);
+
+          // In Breath mode, gently part bubbles around the center ring
+          if (mode === "breath") {
+            const dx = b.x - W * 0.5;
+            const dy = b.y - H * 0.48;
+            const d = Math.hypot(dx, dy);
+            const clearR = Math.min(W, H) * 0.24 + b.r;
+            if (d < clearR && d > 1) {
+              b.vx += (dx / d) * 45 * dt;
+            }
+          }
+
+          if (b.x - b.r < 6) {
+            b.x = 6 + b.r;
+            b.vx = Math.abs(b.vx) * 0.6;
+          } else if (b.x + b.r > W - 6) {
+            b.x = W - 6 - b.r;
+            b.vx = -Math.abs(b.vx) * 0.6;
+          }
+
+          drawBubble(b, timeSec);
+
+          if (b.y + b.r < -68) bubbles.splice(i, 1);
+        }
+
+        // Expanding frosted pop rings
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const rg = rings[i];
+          rg.r += (rg.maxR - rg.r) * Math.min(1, dt * 7.2);
+          rg.alpha -= dt * 1.6;
+          ctx.save();
+          ctx.strokeStyle = rg.gold ? "rgba(255, 232, 148, 0.92)" : theme.ring;
+          ctx.globalAlpha = Math.max(0, rg.alpha);
+          ctx.lineWidth = rg.gold ? 2.6 : 2;
+          ctx.beginPath();
+          ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+          if (rg.alpha <= 0) rings.splice(i, 1);
+        }
+
+        // Pastel dewdrop particles
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const sp = sparkles[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vx *= 0.96;
+          sp.vy *= 0.96;
+          sp.alpha -= sp.decay * dt;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, sp.alpha);
+          ctx.fillStyle = sp.color;
+          ctx.shadowColor = sp.color;
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          if (sp.alpha <= 0) sparkles.splice(i, 1);
+        }
+
+        // Luminous silky fingertip swipe trail
+        if (swipeTrail.length > 1) {
+          ctx.save();
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          for (let i = 1; i < swipeTrail.length; i++) {
+            const p0 = swipeTrail[i - 1];
+            const p1 = swipeTrail[i];
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.strokeStyle = theme.trail;
+            ctx.globalAlpha = p1.alpha * 0.65;
+            ctx.lineWidth = 2 + p1.alpha * 6;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        for (let i = swipeTrail.length - 1; i >= 0; i--) {
+          swipeTrail[i].alpha -= dt * 3.8;
+          if (swipeTrail[i].alpha <= 0) swipeTrail.splice(i, 1);
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      /* ===================================================================
+         8. TOUCH & SWIPE-TO-POP INTERACTION
+         =================================================================== */
+      function tryPopAt(x, y, extraRadius = 10) {
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+          const b = bubbles[i];
+          if (Math.hypot(x - b.x, y - b.y) <= b.r + extraRadius) {
+            popBubble(b, 0);
+            return true;
+          }
+        }
+        return false;
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        ensureAudio();
+        isSwiping = true;
+        swipeTrail.push({ x: e.clientX, y: e.clientY, alpha: 1 });
+        if (!tryPopAt(e.clientX, e.clientY, 12)) {
+          // Tapping empty space gently spawns a fresh bubble
+          spawnBubble(e.clientX, e.clientY, 22 + Math.random() * 18, "silk");
+          playLiquidPop(0, "silk");
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!isSwiping) return;
+        swipeTrail.push({ x: e.clientX, y: e.clientY, alpha: 0.9 });
+        if (swipeTrail.length > 20) swipeTrail.shift();
+        tryPopAt(e.clientX, e.clientY, 10);
+      });
+
+      window.addEventListener("pointerup", () => { isSwiping = false; });
+      window.addEventListener("pointercancel", () => { isSwiping = false; });
+
+      /* ===================================================================
+         9. UI CONTROLS
+         =================================================================== */
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentTheme = btn.dataset.themeBtn;
+          document.body.setAttribute("data-theme", currentTheme);
+          document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("active", b === btn));
+          updatePadAudio();
+          saveState();
+        });
+      });
+
+      document.querySelectorAll("[data-mode-btn]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          mode = btn.dataset.modeBtn;
+          document.querySelectorAll("[data-mode-btn]").forEach(b => b.classList.toggle("active", b === btn));
+          if (mode === "zen") triggerCalmShower();
+        });
+      });
+
+      showerBtn.addEventListener("click", triggerCalmShower);
+
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        soundOnIcon.style.display = soundOn ? "block" : "none";
+        soundOffIcon.style.display = soundOn ? "none" : "block";
+        if (soundOn) {
+          ensureAudio();
+          playLiquidPop(3, "silk");
+        }
+        updatePadAudio();
+      });
+
+      padBtn.addEventListener("click", () => {
+        padOn = !padOn;
+        padBtn.classList.toggle("pad-on", padOn);
+        ensureAudio();
+        updatePadAudio();
+        showToast(padOn ? "Ambient pad on" : "Ambient pad off");
+      });
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+
+      // Bootstrap
+      resize();
+      initBokeh();
+      const initialCount = W < 600 ? 10 : 15;
+      for (let i = 0; i < initialCount; i++) {
+        spawnBubble(
+          36 + Math.random() * Math.max(40, W - 72),
+          100 + Math.random() * Math.max(120, H - 180)
+        );
+      }
+      lastTime = performance.now();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
