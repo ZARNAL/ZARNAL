@@ -31,13 +31,43 @@ body[data-theme="matcha"] {
   --pill-active-bg:rgba(255,255,255,.9); --accent:#80ad89; --accent-glow:rgba(128,173,137,.42);
 }
 body[data-theme="midnight"] {
-  color-scheme:dark; --bg-top:#111323; --bg-mid:#24213b; --bg-bot:#342638;
-  --glass-bg:rgba(34,32,52,.62); --glass-bg-hover:rgba(52,48,73,.78);
-  --glass-border:rgba(255,255,255,.15); --glass-highlight:rgba(255,255,255,.17);
-  --glass-shadow:0 14px 38px -14px rgba(0,0,0,.48);
-  --text-primary:#fbf6ff; --text-secondary:rgba(242,232,250,.62);
-  --pill-active-bg:rgba(255,255,255,.16); --accent:#e6a9ce; --accent-glow:rgba(230,169,206,.4);
+  color-scheme:dark;
+  --bg-top:#07152e; --bg-mid:#111d3b; --bg-bot:#291d42;
+  --glass-bg:rgba(19,31,59,.66); --glass-bg-hover:rgba(37,48,82,.82);
+  --glass-border:rgba(192,202,255,.2); --glass-highlight:rgba(255,226,245,.2);
+  --glass-shadow:0 16px 42px -15px rgba(2,7,25,.66);
+  --text-primary:#fff4fb; --text-secondary:rgba(222,220,250,.68);
+  --pill-active-bg:rgba(245,190,224,.2); --accent:#ff9dce; --accent-glow:rgba(255,130,195,.48);
 }
+body[data-theme="midnight"] {
+  background:
+    radial-gradient(ellipse at 12% 16%,rgba(75,135,226,.24),transparent 42%),
+    radial-gradient(ellipse at 88% 78%,rgba(235,105,180,.2),transparent 40%),
+    radial-gradient(ellipse at 52% 112%,rgba(124,91,205,.2),transparent 44%),
+    linear-gradient(145deg,#07152e 0%,#101d3d 48%,#291b3d 100%);
+}
+body[data-theme="midnight"]::before {
+  width:58vmax;height:58vmax;top:-38vmax;right:-18vmax;
+  background:radial-gradient(circle,rgba(100,163,255,.2),rgba(100,163,255,.04) 38%,transparent 70%);
+}
+body[data-theme="midnight"]::after {
+  width:60vmax;height:60vmax;bottom:-42vmax;left:-20vmax;
+  background:radial-gradient(circle,rgba(255,132,198,.2),rgba(176,112,224,.07) 42%,transparent 72%);
+}
+body[data-theme="midnight"] .glass {
+  border-color:rgba(195,199,255,.2);
+  box-shadow:0 16px 40px -16px rgba(1,7,26,.58),inset 0 1px 0 rgba(255,226,246,.2);
+}
+body[data-theme="midnight"] .theme-dot-btn.active,
+body[data-theme="midnight"] .mode-btn.active {
+  background:linear-gradient(135deg,rgba(115,165,255,.24),rgba(255,143,202,.24));
+  box-shadow:0 2px 12px rgba(255,139,201,.16),inset 0 0 0 1px rgba(255,220,240,.2);
+}
+body[data-theme="midnight"] .shower-btn {
+  background:linear-gradient(135deg,rgba(112,160,255,.22),rgba(255,143,202,.22));
+  border:1px solid rgba(255,210,235,.16);
+}
+body[data-theme="midnight"] .swatch { box-shadow:0 0 12px rgba(255,151,208,.22),inset 0 1px 2px rgba(255,255,255,.72); }
 * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
 html,body { width:100%; height:100%; height:100dvh; overflow:hidden; }
 body {
@@ -294,22 +324,22 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
         },
         midnight: {
           bokeh: [
-            "rgba(88, 74, 198, 0.30)",
-            "rgba(48, 116, 198, 0.24)",
-            "rgba(128, 76, 182, 0.22)"
+            "rgba(93, 151, 255, 0.34)",
+            "rgba(255, 132, 197, 0.3)",
+            "rgba(174, 133, 255, 0.26)"
           ],
-          rim: "rgba(216, 238, 255, 0.68)",
-          rimRainbow: ["rgba(124, 232, 245, 0.75)", "rgba(188, 148, 255, 0.75)", "rgba(148, 210, 255, 0.75)"],
+          rim: "rgba(255, 225, 245, 0.82)",
+          rimRainbow: ["rgba(116, 190, 255, 0.86)", "rgba(255, 145, 207, 0.86)", "rgba(198, 157, 255, 0.82)"],
           tints: [
-            ["rgba(146, 164, 255, 0.30)", "rgba(112, 218, 242, 0.18)"],
-            ["rgba(210, 148, 255, 0.28)", "rgba(118, 168, 255, 0.18)"],
-            ["rgba(120, 232, 224, 0.26)", "rgba(164, 144, 255, 0.18)"]
+            ["rgba(103, 164, 255, 0.34)", "rgba(255, 145, 211, 0.22)"],
+            ["rgba(255, 151, 210, 0.32)", "rgba(153, 154, 255, 0.22)"],
+            ["rgba(147, 178, 255, 0.3)", "rgba(255, 190, 224, 0.22)"]
           ],
-          ring: "rgba(208, 238, 255, 0.82)",
-          breathText: "rgba(244, 248, 255, 0.86)",
-          breathRing: "rgba(124, 232, 245, 0.62)",
-          trail: "rgba(188, 236, 255, 0.72)",
-          sparkles: ["#ffffff", "#a8efff", "#d4c2ff", "#ffe8b8"],
+          ring: "rgba(255, 220, 242, 0.88)",
+          breathText: "rgba(250, 238, 255, 0.9)",
+          breathRing: "rgba(255, 145, 207, 0.72)",
+          trail: "rgba(202, 218, 255, 0.82)",
+          sparkles: ["#fff7fc", "#91caff", "#ffb4dc", "#d8c0ff"],
           droneFreq: 110.00, // A2
           scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99]
         }
