@@ -278,8 +278,8 @@
     .bg-current{background-color:currentColor}.bg-black\\/15{background:rgba(0,0,0,.15)}
     .bg-black\\/30{background:rgba(0,0,0,.30)}.bg-white\\/20{background:rgba(255,255,255,.2)}
     .bg-gradient-to-tr{background-image:linear-gradient(to top right,var(--tw-gradient-stops))}
-    .from-sky-300{--tw-gradient-stops:#7dd3fc,var(--tw-gradient-to,rgba(125,211,252,0))}
-    .via-violet-200{--tw-gradient-stops:#ddd6fe,var(--tw-gradient-to,rgba(221,214,254,0))}
+    .from-sky-300{--tw-gradient-from:#7dd3fc;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to,rgba(125,211,252,0))}
+    .via-violet-200{--tw-gradient-stops:var(--tw-gradient-from),#ddd6fe,var(--tw-gradient-to,rgba(221,214,254,0))}
     .to-rose-200{--tw-gradient-to:#fecdd3}
     .ring-1{box-shadow:0 0 0 1px var(--tw-ring-color,rgba(255,255,255,.8))}
     .ring-white\\/80{--tw-ring-color:rgba(255,255,255,.8)}
@@ -550,8 +550,9 @@
       var playAgainBtn = document.getElementById("playAgainBtn");
 
       if (!ctx || !nextCtx || !highestCtx) {
-        if (errorBanner && errorText) {
-          errorText.textContent = "This browser cannot start the game because Canvas 2D is unavailable.";
+        var canvasErrorText = document.getElementById("errorText");
+        if (errorBanner && canvasErrorText) {
+          canvasErrorText.textContent = "This browser cannot start the game because Canvas 2D is unavailable.";
           errorBanner.classList.add("visible");
         }
         return;
