@@ -1181,6 +1181,134 @@
       nav.glass-surface[aria-label="Theme switcher"] .seg-btn { min-width:42px;padding:0 5px;font-size:9px; }
     }
 
+  
+    /* ================================================================
+       TWILIGHT + MATCHA — refined Apple-inspired theme pass
+       Twilight intentionally remains a true dark appearance.
+       Matcha becomes a quieter, more sophisticated sage/ivory palette.
+       ================================================================ */
+    body[data-theme="twilight"] {
+      color-scheme: dark;
+      --bg-grad:
+        radial-gradient(ellipse at 14% 0%, rgba(105,132,190,.20) 0%, transparent 38%),
+        radial-gradient(ellipse at 92% 14%, rgba(135,105,170,.16) 0%, transparent 34%),
+        radial-gradient(ellipse at 48% 100%, rgba(53,76,112,.18) 0%, transparent 48%),
+        linear-gradient(155deg, #10141d 0%, #171d2a 52%, #1d1b29 100%);
+      --text-primary: #f4f6fb;
+      --text-secondary: rgba(226,232,243,.66);
+      --glass-bg: rgba(38,46,63,.66);
+      --glass-border: rgba(226,235,255,.16);
+      --glass-shadow: 0 14px 38px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.09);
+      --vessel-bg: linear-gradient(180deg, rgba(24,32,48,.86), rgba(29,31,48,.76));
+      --vessel-border: rgba(220,232,255,.18);
+      --pill-active-bg: rgba(244,247,255,.94);
+      --pill-active-text: #202838;
+      --btn-primary-bg: #eef2fa;
+      --btn-primary-text: #202838;
+      --danger-line: rgba(255,145,166,.48);
+      --danger-glow: #ff91a6;
+    }
+    body[data-theme="twilight"] .glass-surface {
+      -webkit-backdrop-filter: blur(24px) saturate(1.22);
+      backdrop-filter: blur(24px) saturate(1.22);
+    }
+    body[data-theme="twilight"] nav.glass-surface {
+      background: rgba(27,34,49,.76);
+      border-color: rgba(220,232,255,.14);
+    }
+    body[data-theme="twilight"] .seg-btn { color: rgba(232,237,248,.68); }
+    body[data-theme="twilight"] .seg-btn.active {
+      background: linear-gradient(180deg,#ffffff,#e9eef8);
+      color: #202838;
+      box-shadow: 0 3px 10px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    body[data-theme="twilight"] .icon-btn {
+      background: rgba(244,247,255,.075);
+      border-color: rgba(226,235,255,.14);
+      color: #f1f4fb;
+    }
+    body[data-theme="twilight"] .icon-btn:hover:not(:disabled) {
+      background: rgba(244,247,255,.13);
+      box-shadow: 0 8px 22px rgba(0,0,0,.2);
+    }
+    body[data-theme="twilight"] .app-shell > footer {
+      color: rgba(232,237,248,.66);
+      background: rgba(245,248,255,.045);
+      border-color: rgba(226,235,255,.09);
+    }
+    body[data-theme="twilight"] #pauseOverlay {
+      background: rgba(5,9,17,.38);
+    }
+    body[data-theme="twilight"] #gameOverModal {
+      background: rgba(5,9,17,.52);
+    }
+    body[data-theme="twilight"] #gameOverModal > div {
+      background: rgba(37,45,63,.94);
+      border: 1px solid rgba(231,238,252,.17);
+      color: #f4f6fb;
+    }
+
+    body[data-theme="matcha"] {
+      color-scheme: light;
+      --bg-grad:
+        radial-gradient(ellipse at 8% 0%, rgba(255,255,255,.98) 0%, transparent 42%),
+        radial-gradient(ellipse at 94% 13%, rgba(205,220,190,.42) 0%, transparent 39%),
+        radial-gradient(ellipse at 48% 100%, rgba(230,222,196,.30) 0%, transparent 46%),
+        linear-gradient(155deg, #f7f8f2 0%, #edf1e7 54%, #f4f0e5 100%);
+      --text-primary: #273329;
+      --text-secondary: rgba(43,57,45,.61);
+      --glass-bg: rgba(255,255,250,.72);
+      --glass-border: rgba(255,255,255,.94);
+      --glass-shadow: 0 12px 34px rgba(47,62,45,.075), inset 0 1px 0 rgba(255,255,255,.94);
+      --vessel-bg: linear-gradient(180deg,rgba(255,255,251,.72),rgba(237,244,230,.56));
+      --vessel-border: rgba(255,255,255,.96);
+      --pill-active-bg: #ffffff;
+      --pill-active-text: #273329;
+      --btn-primary-bg: #344638;
+      --btn-primary-text: #f7faf5;
+      --danger-line: rgba(207,117,102,.48);
+      --danger-glow: #d47768;
+    }
+    body[data-theme="matcha"] .glass-surface {
+      -webkit-backdrop-filter: blur(23px) saturate(1.22);
+      backdrop-filter: blur(23px) saturate(1.22);
+    }
+    body[data-theme="matcha"] nav.glass-surface {
+      background: rgba(250,251,246,.78);
+      border-color: rgba(255,255,255,.94);
+    }
+    body[data-theme="matcha"] .seg-btn { color: rgba(49,65,50,.62); }
+    body[data-theme="matcha"] .seg-btn.active {
+      background: linear-gradient(180deg,#ffffff,#f5f7f0);
+      color: #29382c;
+      box-shadow: 0 3px 9px rgba(50,68,48,.10), inset 0 1px 0 #fff;
+    }
+    body[data-theme="matcha"] .icon-btn {
+      background: rgba(255,255,255,.48);
+      border-color: rgba(255,255,255,.88);
+      color: #344638;
+    }
+    body[data-theme="matcha"] .icon-btn:hover:not(:disabled) {
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 8px 20px rgba(48,65,46,.10);
+    }
+    body[data-theme="matcha"] .app-shell > footer {
+      background: rgba(255,255,255,.28);
+      border-color: rgba(255,255,255,.48);
+      color: rgba(43,57,45,.65);
+    }
+    body[data-theme="matcha"] #pauseOverlay {
+      background: rgba(41,54,41,.13);
+    }
+    body[data-theme="matcha"] #gameOverModal {
+      background: rgba(39,51,40,.24);
+    }
+    body[data-theme="matcha"] #gameOverModal > div {
+      background: rgba(250,251,246,.96);
+      border: 1px solid rgba(255,255,255,.96);
+      color: #273329;
+    }
+
   </style>
 </head>
 <body data-theme="cloud">
