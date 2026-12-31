@@ -300,6 +300,240 @@
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     }
+
+    /* ================================================================
+       LUMA VISUAL REFINEMENT — calm, premium, Apple-inspired interface
+       Pure CSS only; no external assets or runtime dependencies.
+       ================================================================ */
+    :root, body[data-theme="cloud"] {
+      --bg-grad:
+        radial-gradient(ellipse at 12% 4%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 42%),
+        radial-gradient(ellipse at 88% 18%, rgba(224,213,255,.42) 0%, rgba(224,213,255,0) 40%),
+        linear-gradient(155deg,#f7f8fc 0%,#edf1f8 52%,#f8eff4 100%);
+      --glass-bg:rgba(255,255,255,.68);
+      --glass-border:rgba(255,255,255,.86);
+      --glass-shadow:0 10px 32px rgba(39,45,70,.075), inset 0 1px 0 rgba(255,255,255,.82);
+      --vessel-bg:linear-gradient(180deg,rgba(255,255,255,.62),rgba(247,249,255,.48));
+      --vessel-border:rgba(255,255,255,.9);
+      --btn-primary-bg:#20232d;
+      --btn-primary-text:#fff;
+    }
+    body[data-theme="twilight"] {
+      --bg-grad:
+        radial-gradient(ellipse at 12% 4%,rgba(100,116,180,.2),transparent 44%),
+        radial-gradient(ellipse at 88% 20%,rgba(150,104,190,.18),transparent 40%),
+        linear-gradient(155deg,#101522 0%,#171d31 55%,#21192d 100%);
+      --glass-bg:rgba(35,42,65,.68);
+      --glass-border:rgba(255,255,255,.13);
+      --glass-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08);
+      --vessel-bg:linear-gradient(180deg,rgba(20,27,46,.78),rgba(27,28,49,.66));
+      --vessel-border:rgba(255,255,255,.16);
+    }
+    body[data-theme="matcha"] {
+      --bg-grad:
+        radial-gradient(ellipse at 10% 5%,rgba(255,255,255,.95),transparent 42%),
+        radial-gradient(ellipse at 88% 18%,rgba(206,224,194,.38),transparent 42%),
+        linear-gradient(155deg,#f6f8f1 0%,#edf2e7 55%,#f7f3e8 100%);
+      --glass-bg:rgba(255,255,255,.7);
+      --glass-border:rgba(255,255,255,.9);
+      --glass-shadow:0 10px 32px rgba(43,61,43,.075),inset 0 1px 0 rgba(255,255,255,.86);
+      --vessel-bg:linear-gradient(180deg,rgba(255,255,255,.62),rgba(244,249,239,.5));
+      --vessel-border:rgba(255,255,255,.92);
+    }
+
+    html,body { min-height:100%; }
+    body {
+      letter-spacing:-.012em;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    .app-shell {
+      max-width:500px;
+      padding-left:clamp(12px,3.4vw,20px);
+      padding-right:clamp(12px,3.4vw,20px);
+      padding-top:max(14px,env(safe-area-inset-top));
+      padding-bottom:max(14px,env(safe-area-inset-bottom));
+      gap:clamp(9px,1.8vh,15px);
+    }
+    .glass-surface {
+      background:var(--glass-bg);
+      border:1px solid var(--glass-border);
+      box-shadow:var(--glass-shadow);
+      -webkit-backdrop-filter:blur(22px) saturate(1.35);
+      backdrop-filter:blur(22px) saturate(1.35);
+    }
+    .app-shell > header {
+      min-height:48px;
+      padding:2px 1px;
+    }
+    .app-shell > header > div:first-child {
+      gap:8px;
+    }
+    .app-shell > header > div:first-child > span:nth-child(2) {
+      font-size:20px;
+      font-weight:650;
+      letter-spacing:-.055em;
+    }
+    .app-shell > header > div:first-child > span:first-child {
+      width:11px;
+      height:11px;
+      box-shadow:0 0 0 4px rgba(255,255,255,.58),0 2px 9px rgba(130,150,220,.24);
+    }
+    nav.glass-surface {
+      padding:3px;
+      gap:2px;
+      border-radius:999px;
+    }
+    .seg-btn {
+      min-height:34px;
+      padding:0 12px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:550;
+      letter-spacing:-.01em;
+    }
+    .seg-btn.active {
+      box-shadow:0 2px 8px rgba(20,25,40,.09),inset 0 0 0 1px rgba(255,255,255,.55);
+    }
+    .app-shell > div:nth-of-type(1) {
+      gap:8px;
+    }
+    .app-shell > div:nth-of-type(1) > .glass-surface.rounded-2xl {
+      min-height:54px;
+      padding:7px 13px;
+      border-radius:18px;
+      gap:13px;
+    }
+    .app-shell > div:nth-of-type(1) > .glass-surface.rounded-2xl > div > div:first-child {
+      font-size:9px;
+      letter-spacing:.11em;
+      font-weight:650;
+      opacity:.75;
+    }
+    #scoreDisplay,#bestDisplay {
+      font-size:16px;
+      letter-spacing:-.045em;
+      line-height:1.25;
+    }
+    .icon-btn {
+      width:42px;
+      height:42px;
+      min-width:42px;
+      min-height:42px;
+      border-radius:15px;
+      border-color:rgba(255,255,255,.68);
+      transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s ease,box-shadow .18s ease;
+    }
+    .icon-btn:hover:not(:disabled) {
+      transform:translateY(-1px);
+      box-shadow:0 7px 18px rgba(40,45,70,.1);
+    }
+    .icon-btn:active:not(:disabled) { transform:scale(.94); }
+    #nextCanvas { width:31px;height:31px; }
+    .app-shell > div:nth-of-type(1) > div:nth-child(2) > div.glass-surface {
+      height:42px;
+      min-width:42px;
+      border-radius:15px;
+    }
+    .vessel-shell {
+      max-width:460px;
+      min-height:220px;
+      border-radius:32px;
+      border-width:1px;
+      box-shadow:
+        0 24px 55px -28px rgba(35,43,68,.25),
+        inset 0 1px 0 rgba(255,255,255,.72),
+        inset 0 -20px 40px rgba(140,155,190,.035);
+      isolation:isolate;
+    }
+    .vessel-shell::before {
+      content:"";
+      position:absolute;
+      z-index:1;
+      pointer-events:none;
+      inset:0;
+      border-radius:inherit;
+      background:linear-gradient(145deg,rgba(255,255,255,.2),transparent 28%,transparent 72%,rgba(255,255,255,.08));
+    }
+    #gameCanvas { position:relative;z-index:0; }
+    .app-shell > footer {
+      min-height:34px;
+      padding:4px 8px;
+      border-radius:18px;
+      background:rgba(255,255,255,.22);
+      border:1px solid rgba(255,255,255,.3);
+    }
+    body[data-theme="twilight"] .app-shell > footer {
+      background:rgba(255,255,255,.035);
+      border-color:rgba(255,255,255,.08);
+    }
+    .tier-dot { box-shadow:0 1px 4px rgba(35,40,60,.1); }
+    .btn-primary {
+      border:0;
+      box-shadow:0 8px 20px rgba(25,30,45,.16);
+      font-weight:600;
+    }
+    #pauseOverlay {
+      background:rgba(20,24,36,.12);
+      -webkit-backdrop-filter:blur(7px);
+      backdrop-filter:blur(7px);
+    }
+    #pauseOverlay > div {
+      min-width:190px;
+      padding:24px 28px;
+      border-radius:26px;
+    }
+    #pauseOverlay p {
+      font-size:15px;
+      letter-spacing:-.025em;
+    }
+    #gameOverModal {
+      background:rgba(18,22,34,.28);
+      -webkit-backdrop-filter:blur(12px);
+      backdrop-filter:blur(12px);
+    }
+    #gameOverModal > div {
+      border-radius:30px;
+      padding:26px;
+      box-shadow:0 24px 80px rgba(15,20,35,.2),inset 0 1px 0 rgba(255,255,255,.7);
+    }
+    #gameOverModal h2 {
+      letter-spacing:-.045em;
+      font-size:23px;
+    }
+    #playAgainBtn {
+      min-height:48px;
+      border-radius:16px;
+    }
+    button { font:inherit; }
+    button:focus-visible {
+      outline:3px solid rgba(89,142,230,.65);
+      outline-offset:3px;
+    }
+    @media (max-width:380px) {
+      .app-shell { gap:8px;padding-left:9px;padding-right:9px; }
+      .seg-btn { padding-left:9px;padding-right:9px;min-height:32px; }
+      .icon-btn,.app-shell > div:nth-of-type(1) > div:nth-child(2) > div.glass-surface {
+        width:38px;height:38px;min-width:38px;min-height:38px;
+      }
+      .app-shell > div:nth-of-type(1) > .glass-surface.rounded-2xl {
+        padding:6px 9px;gap:9px;
+      }
+    }
+    @media (max-height:520px) {
+      .app-shell { gap:5px;padding-top:max(5px,env(safe-area-inset-top));padding-bottom:max(5px,env(safe-area-inset-bottom)); }
+      .app-shell > header { min-height:36px; }
+      .seg-btn { min-height:28px; }
+      .app-shell > div:nth-of-type(1) > .glass-surface.rounded-2xl { min-height:42px;padding:4px 9px; }
+      .icon-btn,.app-shell > div:nth-of-type(1) > div:nth-child(2) > div.glass-surface {
+        width:34px;height:34px;min-width:34px;min-height:34px;
+      }
+      .vessel-shell { border-radius:24px; }
+      .app-shell > footer { min-height:27px; }
+    }
+    @media (prefers-reduced-transparency:reduce) {
+      .glass-surface { background:var(--glass-bg);-webkit-backdrop-filter:none;backdrop-filter:none; }
+    }
   </style>
 </head>
 <body data-theme="cloud">
