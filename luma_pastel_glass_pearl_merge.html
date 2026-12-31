@@ -799,7 +799,16 @@
                   break;
                 }
 
-                var dist = Math.sqrt(distSq) || 0.001;
+                var dist = Math.sqrt(distSq);
+                // Exact centre overlap has no usable geometric normal.
+                // Give the pair a deterministic separation direction instead of
+                // producing a zero normal and leaving the pearls interpenetrating.
+                if (dist < 0.0001) {
+                  var angle = (((a.id || 1) * 73856093) ^ ((b.id || 2) * 19349663)) % 6283 / 1000;
+                  dx = Math.cos(angle);
+                  dy = Math.sin(angle);
+                  dist = 1;
+                }
                 var nx = dx / dist;
                 var ny = dy / dist;
                 var overlap = Math.max(0, minDist - dist);
@@ -872,24 +881,24 @@
 
         for (var i = particles.length - 1; i >= 0; i--) {
           var pt = particles[i];
-          pt.x += pt.vx;
-          pt.y += pt.vy;
-          pt.vy += 0.06;
-          pt.alpha -= pt.decay;
+          pt.x += pt.vx * dt * 60;
+          pt.y += pt.vy * dt * 60;
+          pt.vy += 0.06 * dt * 60;
+          pt.alpha -= pt.decay * dt * 60;
           if (pt.alpha <= 0) particles.splice(i, 1);
         }
 
         for (var i = burstRings.length - 1; i >= 0; i--) {
           var br = burstRings[i];
-          br.r += (br.maxR - br.r) * 0.14;
-          br.alpha -= 0.032;
+          br.r += (br.maxR - br.r) * (1 - Math.pow(0.86, dt * 60));
+          br.alpha -= 0.032 * dt * 60;
           if (br.alpha <= 0) burstRings.splice(i, 1);
         }
 
         for (var i = floatingTexts.length - 1; i >= 0; i--) {
           var ft = floatingTexts[i];
-          ft.y += ft.vy;
-          ft.alpha -= 0.022;
+          ft.y += ft.vy * dt * 60;
+          ft.alpha -= 0.022 * dt * 60;
           if (ft.alpha <= 0) floatingTexts.splice(i, 1);
         }
 
@@ -960,6 +969,10 @@
         pauseOverlay.classList.add("hidden");
         pauseOverlay.classList.remove("flex");
         gameOver = false;
+        keysDown.left = false;
+        keysDown.right = false;
+        accumulator = 0;
+        lastTime = performance.now();
 
         scoreDisplay.textContent = "0";
         currentTier = randomSpawnTier();
@@ -1174,6 +1187,13 @@
         }
       });
 
+      window.addEventListener("blur", function () {
+        if (activePointerId !== null) {
+          try { canvas.releasePointerCapture(activePointerId); } catch (err) {}
+          activePointerId = null;
+        }
+      });
+
       window.addEventListener("keydown", function (e) {
         if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
           keysDown.left = true;
@@ -1279,6 +1299,20 @@
 
       pauseBtn.addEventListener("click", togglePause);
       resumeBtn.addEventListener("click", togglePause);
+
+      function clearHeldInput() {
+        keysDown.left = false;
+        keysDown.right = false;
+      }
+
+      // Prevent held movement keys after focus changes or interrupted input.
+      window.addEventListener("blur", clearHeldInput);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          clearHeldInput();
+          if (!gameOver && !isPaused) togglePause();
+        }
+      });
       restartBtn.addEventListener("click", resetGame);
       playAgainBtn.addEventListener("click", resetGame);
 
