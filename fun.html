@@ -61,7 +61,7 @@ html.night .icon{background:var(--tint-dark);border-color:rgba(255,255,255,.12);
 <main aria-label="Games">
 <a class="app rose" href="https://zarnal.github.io/ZARNAL/flipcoin.html"><span class="icon">🪙</span><span class="label">Flip Coin</span></a>
 <a class="app pink" href="https://zarnal.github.io/ZARNAL/mnswprgm.html"><span class="icon">💗</span><span class="label">Heart Collector</span></a>
-<a class="app sky" href="https://zarnal.github.io/ZARNAL/luma_pastel_glass_pearl_merge.html"><span class="icon">🫧</span><span class="label">Luma Collector</span></a>
+<a class="app sky" href="https://zarnal.github.io/ZARNAL/luma_pastel_glass_pearl_merge.html"><span class="icon">🦪</span><span class="label">Luma Collector</span></a>
 </main>
 <script>
 (()=>{"use strict";const root=document.documentElement,btn=document.getElementById("theme-toggle"),meta=document.getElementById("theme-color-meta");function setTheme(night,persist){root.classList.toggle("night",night);btn.setAttribute("aria-label",night?"Switch to day mode":"Switch to night mode");btn.setAttribute("aria-pressed",String(night));if(meta)meta.content=night?"#000000":"#f5f5f7";if(persist){try{localStorage.setItem("zarnal-theme",night?"night":"day")}catch(e){}}}setTheme(root.classList.contains("night"),false);btn.addEventListener("click",()=>setTheme(!root.classList.contains("night"),true))})();
