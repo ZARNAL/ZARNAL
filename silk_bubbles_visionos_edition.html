@@ -113,7 +113,6 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
   .mode-group { gap:1px;padding:2px; }
   .mode-btn { min-width:0;height:40px;padding-inline:clamp(8px,2.6vw,13px);font-size:11px; }
   .shower-btn { height:40px;padding-inline:12px; }
-  #padBtn { flex-basis:40px;width:40px;height:40px; }
 }
 @media (max-width:360px) {
   .top-bar { padding-inline:7px;gap:4px; }
@@ -128,8 +127,6 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
   .bottom-dock { gap:3px;padding:4px; }
   .mode-btn { height:38px;padding-inline:7px;font-size:10px; }
   .shower-btn { height:38px;padding-inline:9px;font-size:11px;gap:5px; }
-  #padBtn { flex-basis:36px;width:36px;height:36px; }
-  #padBtn svg { width:16px;height:16px; }
 }
 @media (max-height:520px) and (orientation:landscape) {
   .top-bar { padding-top:max(6px,env(safe-area-inset-top)); }
@@ -220,13 +217,6 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
           <circle cx="12" cy="17" r="3.8"></circle>
         </svg>
         <span class="shower-label">Shower</span>
-      </button>
-
-      <button id="padBtn" class="glass icon-btn" type="button" aria-label="Toggle ambient drone pad" aria-pressed="false" title="Ambient Pad On/Off">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"></path>
-          <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0" opacity="0.5"></path>
-        </svg>
       </button>
     </footer>
   </div>
@@ -341,7 +331,6 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
       const soundOnIcon = document.getElementById("soundOnIcon");
       const soundOffIcon = document.getElementById("soundOffIcon");
       const showerBtn = document.getElementById("showerBtn");
-      const padBtn = document.getElementById("padBtn");
 
       let W = window.innerWidth;
       let H = window.innerHeight;
@@ -406,10 +395,6 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
          =================================================================== */
       let audioCtx = null;
       let soundOn = true;
-      let padOn = false;
-      let padOsc1 = null;
-      let padOsc2 = null;
-      let padGain = null;
 
       function ensureAudio() {
         if (!audioCtx) {
@@ -420,44 +405,6 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
           audioCtx.resume().catch(() => {});
         }
       }
-
-      function updatePadAudio() {
-        if (!audioCtx) {
-          if (!padOn) return;
-          ensureAudio();
-        }
-        if (!audioCtx) return;
-
-        if (!padGain) {
-          const base = THEMES[currentTheme].droneFreq;
-          padOsc1 = audioCtx.createOscillator();
-          padOsc2 = audioCtx.createOscillator();
-          const filter = audioCtx.createBiquadFilter();
-          padGain = audioCtx.createGain();
-
-          padOsc1.type = "sine";
-          padOsc2.type = "triangle";
-          padOsc1.frequency.value = base;
-          padOsc2.frequency.value = base * 1.5;
-
-          filter.type = "lowpass";
-          filter.frequency.value = 320;
-          padGain.gain.value = 0.0001;
-
-          padOsc1.connect(filter);
-          padOsc2.connect(filter);
-          filter.connect(padGain).connect(audioCtx.destination);
-          padOsc1.start();
-          padOsc2.start();
-        }
-
-        const now = audioCtx.currentTime;
-        const base = THEMES[currentTheme].droneFreq;
-        padOsc1.frequency.setTargetAtTime(base, now, 0.7);
-        padOsc2.frequency.setTargetAtTime(base * 1.5, now, 0.7);
-        padGain.gain.setTargetAtTime((padOn && soundOn) ? 0.028 : 0.0001, now, 0.6);
-      }
-
       function playLiquidPop(chainStep = 0, type = "silk") {
         if (!soundOn) return;
         ensureAudio();
@@ -1073,7 +1020,6 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
           currentTheme = btn.dataset.themeBtn;
           document.body.setAttribute("data-theme", currentTheme);
           document.querySelectorAll("[data-theme-btn]").forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
-          updatePadAudio();
           saveState();
         });
       });
@@ -1097,18 +1043,7 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
           ensureAudio();
           playLiquidPop(3, "silk");
         }
-        updatePadAudio();
       });
-
-      padBtn.addEventListener("click", () => {
-        padOn = !padOn;
-        padBtn.setAttribute("aria-pressed", String(padOn));
-        padBtn.classList.toggle("pad-on", padOn);
-        ensureAudio();
-        updatePadAudio();
-        showToast(padOn ? "Ambient pad on" : "Ambient pad off");
-      });
-
       function resize() {
         W = window.innerWidth;
         H = window.innerHeight;
