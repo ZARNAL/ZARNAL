@@ -1,195 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f5f8">
-  <meta name="description" content="Playful mini games.">
-  <title>Fun</title>
-  <style>
-    :root {
-      color-scheme:light;
-      --page:#f7f5f8;
-      --ink:#292630;
-      --muted:#898391;
-      --glass:rgba(255,255,255,.66);
-      --glass-strong:rgba(255,255,255,.82);
-      --line:rgba(255,255,255,.86);
-      --accent:#d985aa;
-      --accent-soft:#f5e3ec;
-      --violet:#a998d2;
-      --shadow:0 18px 55px rgba(69,53,78,.09);
-      --shadow-hover:0 24px 64px rgba(69,53,78,.15);
-      --icon-bg:linear-gradient(145deg,rgba(255,255,255,.96),rgba(247,235,244,.8));
-      --focus:rgba(207,130,169,.4);
-    }
-    body.dark-mode {
-      color-scheme:dark;
-      --page:#1b1922;
-      --ink:#f4eff6;
-      --muted:#aaa1b2;
-      --glass:rgba(42,38,51,.72);
-      --glass-strong:rgba(49,44,59,.88);
-      --line:rgba(255,255,255,.1);
-      --accent:#e6a1c0;
-      --accent-soft:rgba(218,156,190,.14);
-      --violet:#c0afe8;
-      --shadow:0 18px 55px rgba(0,0,0,.22);
-      --shadow-hover:0 24px 64px rgba(0,0,0,.34);
-      --icon-bg:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
-      --focus:rgba(230,161,192,.45);
-    }
-    * {box-sizing:border-box}
-    html {min-height:100%;background:var(--page);-webkit-text-size-adjust:100%}
-    body {
-      min-height:100svh;margin:0;color:var(--ink);
-      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
-      -webkit-font-smoothing:antialiased;
-      background:
-        radial-gradient(ellipse at 8% 4%,rgba(255,207,225,.55),transparent 34%),
-        radial-gradient(ellipse at 94% 16%,rgba(218,207,246,.52),transparent 36%),
-        radial-gradient(ellipse at 50% 100%,rgba(255,232,225,.48),transparent 42%),
-        var(--page);
-      transition:background .3s ease,color .3s ease;
-    }
-    body.dark-mode {
-      background:
-        radial-gradient(ellipse at 8% 4%,rgba(145,91,133,.2),transparent 35%),
-        radial-gradient(ellipse at 94% 16%,rgba(105,91,151,.22),transparent 36%),
-        linear-gradient(145deg,#1b1922,#25212e 58%,#1b2029);
-    }
-    button,a {-webkit-tap-highlight-color:transparent}
-    a {color:inherit}
-    button {font:inherit}
-    :focus-visible {outline:3px solid var(--focus);outline-offset:4px}
-    .page-shell {width:min(100% - 36px,960px);margin:0 auto;padding:22px 0 max(36px,env(safe-area-inset-bottom))}
-    .topbar {display:flex;align-items:center;justify-content:space-between;min-height:48px}
-    .back-link,.theme-button {
-      min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
-      border:1px solid var(--line);border-radius:999px;background:var(--glass);
-      box-shadow:0 7px 24px rgba(58,45,68,.07),inset 0 1px 0 rgba(255,255,255,.7);
-      backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);
-      text-decoration:none;transition:transform .2s ease,background .2s ease,border-color .2s ease;
-    }
-    .back-link {padding:0 16px;font-size:.88rem;font-weight:620}
-    .back-link svg {width:17px;height:17px}
-    .theme-button {width:46px;padding:0;color:var(--ink);cursor:pointer}
-    .theme-button svg {width:19px;height:19px}
-    .intro {padding:clamp(46px,9vw,82px) 12px 34px;text-align:center}
-    .eyebrow {margin:0 0 13px;color:var(--accent);font-size:.7rem;font-weight:750;letter-spacing:.2em;text-transform:uppercase}
-    h1 {margin:0;font-size:clamp(2.25rem,7vw,3.65rem);line-height:1.04;letter-spacing:-.075em;font-weight:720}
-    h1 .spark {color:var(--accent);font-weight:500}
-    .intro-copy {max-width:360px;margin:15px auto 0;color:var(--muted);font-size:clamp(.92rem,2.5vw,1.02rem);line-height:1.6}
-    .section-heading {display:flex;align-items:center;justify-content:space-between;margin:0 2px 16px}
-    .section-heading h2 {margin:0;font-size:.78rem;font-weight:720;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-    .section-count {font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
-    .games-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-    .game-card {
-      min-height:0;padding:0;gap:9px;overflow:visible;border:0;border-radius:0;
-      background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
-      justify-content:flex-start;
-    }
-    .game-card:before,.game-card:after,.game-arrow {display:none}
-    .icon-tile {
-      width:clamp(58px,9vw,78px);height:clamp(58px,9vw,78px);border:0;
-      border-radius:22%;color:white;background:linear-gradient(145deg,#f6b7d0,#d77da8);
-      box-shadow:0 7px 17px rgba(73,49,76,.16),inset 0 1px 1px rgba(255,255,255,.55);
-      transition:transform .18s ease,filter .18s ease;
-    }
-    .game-card:nth-child(2) .icon-tile {color:white;background:linear-gradient(145deg,#c5b7f0,#8876c8)}
-    .game-card:nth-child(3) .icon-tile {color:white;background:linear-gradient(145deg,#f5a9bd,#d65d88)}
-    .game-card:nth-child(4) .icon-tile {color:white;background:linear-gradient(145deg,#a9c6e8,#6d91c3)}
-    .icon-tile svg {width:43%;height:43%}
-    .emoji-icon {font-family:system-ui,sans-serif;font-size:clamp(29px,5vw,39px);line-height:1}
-    .game-name {position:relative;z-index:1;font-size:clamp(.68rem,2.3vw,.78rem);font-weight:550;letter-spacing:-.015em;line-height:1.25;max-width:100%;}
-    .game-card:active {transform:scale(.92);box-shadow:none}
-    
-    body.dark-mode .icon-tile {box-shadow:0 8px 20px rgba(0,0,0,.3),inset 0 1px 1px rgba(255,255,255,.25)}
-    @media(hover:hover) and (pointer:fine) {
-      .game-card:hover {transform:translateY(-3px);box-shadow:none}
-      .game-card:hover .icon-tile {transform:scale(1.06);filter:brightness(1.04)}
-    }
-    @media(max-width:360px) {
-      .page-shell {width:calc(100% - 24px)}
-      .games-grid {gap:25px 6px}
-      .icon-tile {width:58px;height:58px;border-radius:14px}
-      .game-name {position:relative;z-index:1;font-size:clamp(.68rem,2.3vw,.78rem);font-weight:550;letter-spacing:-.015em;line-height:1.25;max-width:100%;}
-    }
-
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7" id="theme-color-meta">
+<meta name="color-scheme" content="light dark">
+<title>ZARNAL · Fun</title>
+<style>
+:root{color-scheme:light;--bg:#f5f5f7;--text:#1d1d1f;--muted:#6e6e73;--glass:rgba(255,255,255,.72);--border:rgba(0,0,0,.06);--accent:#0071e3;--spring:cubic-bezier(.22,1,.36,1);--bounce:cubic-bezier(.34,1.56,.64,1)}
+html.night{color-scheme:dark;--bg:#000;--text:#f5f5f7;--muted:#a1a1a6;--glass:rgba(28,28,30,.76);--border:rgba(255,255,255,.1);--accent:#0a84ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:var(--text);background:radial-gradient(60% 45% at 12% 0%,rgba(120,170,255,.22),transparent 70%),radial-gradient(50% 40% at 92% 18%,rgba(215,160,255,.2),transparent 70%),var(--bg);background-attachment:fixed;transition:background-color .35s var(--spring),color .35s var(--spring);overflow-x:hidden}
+html.night body{background:radial-gradient(55% 45% at 15% 0%,rgba(65,115,255,.18),transparent 70%),radial-gradient(50% 40% at 88% 20%,rgba(160,85,255,.14),transparent 70%),#000}
+a,button{font:inherit}
+header{position:sticky;top:0;z-index:5;height:calc(62px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 62px 0;display:flex;align-items:center;justify-content:center;background:var(--glass);border-bottom:1px solid var(--border);backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%)}
+.brand{font-size:1.02rem;font-weight:750;letter-spacing:.09em}
+.back{position:absolute;left:15px;top:calc(50% + env(safe-area-inset-top)/2);transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--text);text-decoration:none}
+.back:active{background:rgba(128,128,128,.14);transform:translateY(-50%) scale(.92)}
+.back svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle{position:absolute;right:15px;top:calc(50% + env(safe-area-inset-top)/2);transform:translateY(-50%);width:46px;height:26px;padding:0;border:1px solid rgba(0,0,0,.08);border-radius:999px;background:linear-gradient(135deg,#60a5fa,#93c5fd);cursor:pointer;overflow:hidden;box-shadow:inset 0 1.5px 4px rgba(0,0,0,.12),0 2px 8px rgba(96,165,250,.25);transition:background .45s var(--spring),transform .25s var(--spring)}
+html.night .theme-toggle{background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:rgba(255,255,255,.16)}
+.theme-toggle:active{transform:translateY(-50%) scale(.94)}
+.sky-clouds,.sky-stars{position:absolute;inset:0;pointer-events:none;transition:opacity .35s,transform .5s var(--spring)}
+.sky-clouds:before,.sky-clouds:after{content:"";position:absolute;background:rgba(255,255,255,.9);border-radius:99px}
+.sky-clouds:before{width:11px;height:5px;right:6px;bottom:5px;box-shadow:-4px -3px 0 -1px rgba(255,255,255,.7)}
+.sky-clouds:after{width:7px;height:3px;right:12px;top:5px}
+.sky-stars{opacity:0;transform:translateY(-8px)}
+.sky-stars:before{content:"";position:absolute;left:8px;top:6px;width:2px;height:2px;border-radius:50%;background:white;box-shadow:7px 9px white,12px 2px rgba(255,255,255,.7),2px 10px rgba(255,255,255,.65)}
+html.night .sky-clouds{opacity:0;transform:translateY(10px)}
+html.night .sky-stars{opacity:1;transform:none}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:linear-gradient(145deg,#fef08a,#f59e0b);box-shadow:0 1.5px 5px rgba(0,0,0,.2),0 0 8px rgba(250,204,21,.65),inset 0 1px 1px rgba(255,255,255,.8);transition:transform .5s var(--bounce),background .4s}
+html.night .toggle-thumb{transform:translateX(20px) rotate(360deg);background:linear-gradient(145deg,#f8fafc,#cbd5e1);box-shadow:0 1.5px 6px rgba(0,0,0,.45),0 0 10px rgba(226,232,240,.45)}
+main{width:100%;max-width:760px;margin:0 auto;padding:34px 24px 50px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 16px;align-content:start}
+.app{min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px;padding:4px;border-radius:20px;color:inherit;text-decoration:none;text-align:center;user-select:none;animation:appear .45s var(--spring) both}
+.app:focus-visible{outline:2.5px solid var(--accent);outline-offset:4px}
+.app:active .icon{transform:scale(.9)}
+@keyframes appear{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.icon{width:72px;height:72px;flex-shrink:0;display:grid;place-items:center;border-radius:22px;border:1px solid rgba(255,255,255,.8);font-size:2.15rem;line-height:1;background:var(--tint);box-shadow:0 10px 22px -6px var(--glow),0 2px 6px rgba(0,0,0,.05),inset 0 1px 1px rgba(255,255,255,.95);transition:transform .35s var(--spring),box-shadow .35s var(--spring)}
+html.night .icon{background:var(--tint-dark);border-color:rgba(255,255,255,.12);box-shadow:0 12px 24px -6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.15)}
+.rose{--tint:linear-gradient(155deg,#fff1f5,#ffe0ea);--tint-dark:linear-gradient(155deg,#3b1e29,#24131a);--glow:rgba(244,63,94,.22)}
+.violet{--tint:linear-gradient(155deg,#f5f3ff,#ede9fe);--tint-dark:linear-gradient(155deg,#2e2047,#1c132b);--glow:rgba(139,92,246,.22)}
+.pink{--tint:linear-gradient(155deg,#fdf2f8,#fce7f3);--tint-dark:linear-gradient(155deg,#3b1c30,#24111d);--glow:rgba(236,72,153,.22)}
+.sky{--tint:linear-gradient(155deg,#f0f9ff,#dbeafe);--tint-dark:linear-gradient(155deg,#1b2c42,#121c2b);--glow:rgba(59,130,246,.22)}
+.label{max-width:13ch;color:var(--text);font-size:.82rem;font-weight:500;letter-spacing:-.01em;line-height:1.25;overflow-wrap:anywhere}
+@media(hover:hover) and (pointer:fine){.app:hover .icon{transform:translateY(-5px) scale(1.06);box-shadow:0 18px 32px -8px var(--glow),0 4px 10px rgba(0,0,0,.08),inset 0 1px 1px rgba(255,255,255,.95)}}
+@media(max-width:700px){header{height:calc(58px + env(safe-area-inset-top));backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}main{padding:27px 12px 36px;gap:25px 6px}.app{gap:7px;padding:2px}.icon{width:clamp(54px,15.5vw,68px);height:clamp(54px,15.5vw,68px);border-radius:19px;font-size:clamp(1.75rem,6.8vw,2.15rem)}.label{font-size:clamp(.68rem,2.7vw,.8rem);max-width:12ch}}
+@media(max-width:350px){main{padding:22px 8px;gap:20px 2px}.icon{width:49px;height:49px;border-radius:16px;font-size:1.65rem}.label{font-size:.64rem}.theme-toggle{right:10px;width:42px;height:24px}.toggle-thumb{width:16px;height:16px}html.night .toggle-thumb{transform:translateX(18px) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>
+(()=>{try{const saved=localStorage.getItem("zarnal-theme");const dark=saved?saved==="night":matchMedia("(prefers-color-scheme: dark)").matches;if(dark)document.documentElement.classList.add("night")}catch(e){}})();
+</script>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="topbar">
-      <a href="https://zarnal.github.io/ZARNAL/zrnl.html" class="back-link" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7M8 12h12"/></svg>
-        
-      </a>
-      <button class="theme-button" id="themeToggle" type="button" aria-label="Switch to dark appearance" aria-pressed="false" title="Change appearance">
-        <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-      </button>
-    </header>
-
-    <section class="intro" aria-labelledby="pageTitle">
-      <h1 id="pageTitle">Fun</h1>
-      </section>
-
-    <section aria-labelledby="gamesTitle">
-      <main class="games-grid">
-        <a class="game-card" href="https://zarnal.github.io/ZARNAL/flipcoin.html">
-          <span class="game-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-          <span class="icon-tile emoji-icon" aria-hidden="true">🪙</span>
-          <span class="game-name">Flip Coin</span>
-        </a>
-
-        <a class="game-card" href="https://zarnal.github.io/ZARNAL/flipthecard.html">
-          <span class="game-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-          <span class="icon-tile emoji-icon" aria-hidden="true">🃏</span>
-          <span class="game-name">Flip Card</span>
-        </a>
-
-        <a class="game-card" href="https://zarnal.github.io/ZARNAL/mnswprgm.html">
-          <span class="game-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-          <span class="icon-tile emoji-icon" aria-hidden="true">💗</span>
-          <span class="game-name">Heart Collector</span>
-        </a>
-
-        <a class="game-card" href="https://zarnal.github.io/ZARNAL/luma_pastel_glass_pearl_merge.html">
-          <span class="game-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-          <span class="icon-tile emoji-icon" aria-hidden="true">🫧</span>
-          <span class="game-name">Luma Collector</span>
-        </a>
-      </main>
-    </section>
-
-    </div>
-
-  <script>
-    (() => {
-      const body = document.body;
-      const toggle = document.getElementById('themeToggle');
-      const icon = document.getElementById('themeIcon');
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-
-      const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
-      const moon = '<path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.7 8.7 0 1 0 20.2 15.4Z"/>';
-
-      function applyTheme(dark, save = true) {
-        body.classList.toggle('dark-mode', dark);
-        toggle.setAttribute('aria-pressed', String(dark));
-        toggle.setAttribute('aria-label', dark ? 'Switch to light appearance' : 'Switch to dark appearance');
-        icon.innerHTML = dark ? moon : sun;
-        metaTheme.setAttribute('content', dark ? '#1b1922' : '#f7f5f8');
-        if (save) {
-          try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (_) {}
-        }
-      }
-
-      let initialDark = false;
-      try { initialDark = localStorage.getItem('theme') === 'dark'; } catch (_) {}
-      applyTheme(initialDark, false);
-      toggle.addEventListener('click', () => applyTheme(!body.classList.contains('dark-mode')));
-    })();
-  </script>
+<header>
+<a class="back" href="https://zarnal.github.io/ZARNAL/zrnl.html" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7M8 12h12"/></svg></a>
+<span class="brand">ZARNAL</span>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to night mode" aria-pressed="false" title="Day / night mode"><span class="sky-clouds"></span><span class="sky-stars"></span><span class="toggle-thumb"></span></button>
+</header>
+<main aria-label="Games">
+<a class="app rose" href="https://zarnal.github.io/ZARNAL/flipcoin.html"><span class="icon">🪙</span><span class="label">Flip Coin</span></a>
+<a class="app violet" href="https://zarnal.github.io/ZARNAL/flipthecard.html"><span class="icon">🃏</span><span class="label">Flip Card</span></a>
+<a class="app pink" href="https://zarnal.github.io/ZARNAL/mnswprgm.html"><span class="icon">💗</span><span class="label">Heart Collector</span></a>
+<a class="app sky" href="https://zarnal.github.io/ZARNAL/luma_pastel_glass_pearl_merge.html"><span class="icon">🫧</span><span class="label">Luma Collector</span></a>
+</main>
+<script>
+(()=>{"use strict";const root=document.documentElement,btn=document.getElementById("theme-toggle"),meta=document.getElementById("theme-color-meta");function setTheme(night,persist){root.classList.toggle("night",night);btn.setAttribute("aria-label",night?"Switch to day mode":"Switch to night mode");btn.setAttribute("aria-pressed",String(night));if(meta)meta.content=night?"#000000":"#f5f5f7";if(persist){try{localStorage.setItem("zarnal-theme",night?"night":"day")}catch(e){}}}setTheme(root.classList.contains("night"),false);btn.addEventListener("click",()=>setTheme(!root.classList.contains("night"),true))})();
+</script>
 </body>
 </html>
