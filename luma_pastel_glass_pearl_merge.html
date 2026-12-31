@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f3f1fb" />
   <title>Luma — Pastel Glass Pearl Merge</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,21 +16,21 @@
 
   <style>
     /* =====================================================================
-       THEME TOKENS — Lightweight visionOS-inspired palettes
+       THEME TOKENS — GPU-safe translucent Apple-inspired surfaces
        ===================================================================== */
     :root, body[data-theme="cloud"] {
       --bg-grad: linear-gradient(155deg, #f3f1fb 0%, #e7eef9 50%, #f9ebf2 100%);
       --text-primary: #1c1c21;
       --text-secondary: rgba(28, 28, 33, 0.58);
-      --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.9);
-      --glass-shadow: 0 8px 24px -8px rgba(70, 65, 110, 0.14);
-      --vessel-bg: rgba(255, 255, 255, 0.48);
-      --vessel-border: rgba(255, 255, 255, 0.92);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --glass-shadow: 0 6px 20px -8px rgba(70, 65, 110, 0.14);
+      --vessel-bg: rgba(255, 255, 255, 0.56);
+      --vessel-border: rgba(255, 255, 255, 0.95);
       --pill-active-bg: #ffffff;
       --pill-active-text: #1c1c21;
-      --danger-line: rgba(244, 114, 146, 0.45);
-      --danger-glow: rgba(244, 114, 146, 0.9);
+      --danger-line: rgba(244, 114, 146, 0.48);
+      --danger-glow: rgba(244, 114, 146, 0.92);
       --btn-primary-bg: #1c1c21;
       --btn-primary-text: #ffffff;
     }
@@ -35,15 +38,15 @@
     body[data-theme="twilight"] {
       --bg-grad: linear-gradient(155deg, #0d1022 0%, #191d3a 52%, #241736 100%);
       --text-primary: #f5f6fb;
-      --text-secondary: rgba(245, 246, 251, 0.62);
-      --glass-bg: rgba(30, 35, 62, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.48);
-      --vessel-bg: rgba(18, 22, 42, 0.62);
-      --vessel-border: rgba(255, 255, 255, 0.2);
-      --pill-active-bg: rgba(255, 255, 255, 0.2);
+      --text-secondary: rgba(245, 246, 251, 0.64);
+      --glass-bg: rgba(30, 35, 64, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+      --vessel-bg: rgba(18, 22, 42, 0.68);
+      --vessel-border: rgba(255, 255, 255, 0.22);
+      --pill-active-bg: rgba(255, 255, 255, 0.22);
       --pill-active-text: #ffffff;
-      --danger-line: rgba(255, 128, 166, 0.45);
+      --danger-line: rgba(255, 128, 166, 0.48);
       --danger-glow: rgba(255, 110, 155, 0.95);
       --btn-primary-bg: #ffffff;
       --btn-primary-text: #121526;
@@ -52,16 +55,16 @@
     body[data-theme="matcha"] {
       --bg-grad: linear-gradient(155deg, #f2f5ec 0%, #e4eedd 50%, #f5f0e0 100%);
       --text-primary: #1f261e;
-      --text-secondary: rgba(31, 38, 30, 0.58);
-      --glass-bg: rgba(252, 253, 248, 0.74);
-      --glass-border: rgba(255, 255, 255, 0.92);
-      --glass-shadow: 0 8px 24px -8px rgba(64, 86, 62, 0.14);
-      --vessel-bg: rgba(248, 251, 242, 0.52);
-      --vessel-border: rgba(255, 255, 255, 0.92);
+      --text-secondary: rgba(31, 38, 30, 0.6);
+      --glass-bg: rgba(252, 253, 248, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 6px 20px -8px rgba(64, 86, 62, 0.14);
+      --vessel-bg: rgba(248, 251, 242, 0.60);
+      --vessel-border: rgba(255, 255, 255, 0.95);
       --pill-active-bg: #ffffff;
       --pill-active-text: #1f261e;
-      --danger-line: rgba(226, 125, 110, 0.48);
-      --danger-glow: rgba(226, 108, 92, 0.9);
+      --danger-line: rgba(226, 125, 110, 0.5);
+      --danger-glow: rgba(226, 108, 92, 0.92);
       --btn-primary-bg: #263324;
       --btn-primary-text: #f7faf5;
     }
@@ -69,8 +72,9 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
       -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
     html, body {
@@ -78,64 +82,65 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      height: 100dvh;
       overflow: hidden;
+      position: fixed;
+      inset: 0;
       overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
       background: var(--bg-grad);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
     }
 
-    /* App Shell with Safe-Area Insets */
+    /* Main App Shell with Safe-Area Insets */
     .app-shell {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
       width: 100%;
       height: 100%;
-      height: 100dvh;
-      max-width: 480px;
+      max-width: 460px;
       margin: 0 auto;
-      padding:
-        max(10px, env(safe-area-inset-top))
-        max(12px, env(safe-area-inset-right))
-        max(10px, env(safe-area-inset-bottom))
-        max(12px, env(safe-area-inset-left));
-      gap: 8px;
+      padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)) 10px;
+      box-sizing: border-box;
+      gap: 7px;
     }
 
-    /* Lightweight frosted surface (single blur layer on HUD only) */
+    /* Lightweight translucent frosted surface (zero heavy nested blur lag) */
     .glass-surface {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
     }
 
     .seg-btn {
       color: var(--text-secondary);
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.18s ease, color 0.18s ease;
       cursor: pointer;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .seg-btn.active {
       background: var(--pill-active-bg);
       color: var(--pill-active-text);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      min-width: 40px;
-      min-height: 40px;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
       border-radius: 9999px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.14s ease, opacity 0.14s ease;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
     .icon-btn:active:not(:disabled) {
       transform: scale(0.92);
@@ -145,17 +150,18 @@
       cursor: default;
     }
 
-    /* Non-collapsing Game Vessel (NO nested backdrop-filter over canvas) */
+    /* Guaranteed Non-Collapsing Game Vessel */
     .vessel-shell {
-      position: relative;
       flex: 1 1 auto;
-      min-height: 260px;
+      min-height: 220px;
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
+      position: relative;
+      margin: 0 auto;
       background: var(--vessel-bg);
       border: 1.5px solid var(--vessel-border);
-      border-radius: 32px;
-      box-shadow: 0 20px 44px -18px rgba(40, 36, 72, 0.2);
+      border-radius: 28px;
+      box-shadow: 0 16px 36px -18px rgba(40, 36, 72, 0.22);
       overflow: hidden;
     }
 
@@ -187,7 +193,7 @@
     }
 
     .tier-dot {
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      transition: transform 0.28s ease, opacity 0.28s ease;
     }
     .tier-dot.locked {
       opacity: 0.28;
@@ -201,51 +207,82 @@
     .btn-primary {
       background: var(--btn-primary-bg);
       color: var(--btn-primary-text);
-      transition: opacity 0.15s ease, transform 0.15s ease;
+      transition: opacity 0.14s ease, transform 0.14s ease;
     }
     .btn-primary:active {
       transform: scale(0.96);
+    }
+
+    /* Dismissible Runtime Error Banner (hidden unless JS error occurs) */
+    #errorBanner {
+      display: none;
+      position: fixed;
+      top: max(8px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      z-index: 9999;
+      background: rgba(185, 28, 28, 0.94);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.35;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #errorBanner.visible {
+      display: flex;
     }
   </style>
 </head>
 <body data-theme="cloud">
 
+  <!-- Runtime Error Banner (only visible if window.onerror fires) -->
+  <div id="errorBanner" role="alert">
+    <span id="errorText" class="break-words"></span>
+    <button type="button" id="errorDismissBtn" class="px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-semibold shrink-0 cursor-pointer">✕</button>
+  </div>
+
   <div class="app-shell">
-    <!-- Top Header: Brand + Theme Switcher -->
-    <header class="w-full max-w-[440px] flex items-center justify-between gap-2 shrink-0">
-      <div class="flex items-center gap-2 pl-1">
-        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-300 via-violet-200 to-rose-200 ring-1 ring-white/80"></span>
-        <span class="text-base font-semibold tracking-tight">Luma</span>
-        <span id="comboBadge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full glass-surface text-rose-500">×2</span>
+    <!-- Top Header: Brand + Combo + Theme Switcher -->
+    <header class="w-full max-w-[420px] flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 pl-0.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-300 via-violet-200 to-rose-200 ring-1 ring-white/80 shrink-0"></span>
+        <span class="text-[15px] font-semibold tracking-tight truncate">Luma</span>
+        <span id="comboBadge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full glass-surface text-rose-500 shrink-0">×2</span>
       </div>
 
-      <nav class="glass-surface rounded-full p-1 flex items-center gap-0.5" aria-label="Atmosphere theme">
-        <button type="button" data-theme-btn="cloud" class="seg-btn active text-[11px] font-medium px-2.5 py-1.5 rounded-full">Cloud</button>
-        <button type="button" data-theme-btn="twilight" class="seg-btn text-[11px] font-medium px-2.5 py-1.5 rounded-full">Twilight</button>
-        <button type="button" data-theme-btn="matcha" class="seg-btn text-[11px] font-medium px-2.5 py-1.5 rounded-full">Matcha</button>
+      <nav class="glass-surface rounded-full p-0.5 flex items-center gap-0.5 shrink-0" aria-label="Theme switcher">
+        <button type="button" data-theme-btn="cloud" class="seg-btn active text-[11px] font-medium px-2.5 rounded-full">Cloud</button>
+        <button type="button" data-theme-btn="twilight" class="seg-btn text-[11px] font-medium px-2.5 rounded-full">Twilight</button>
+        <button type="button" data-theme-btn="matcha" class="seg-btn text-[11px] font-medium px-2.5 rounded-full">Matcha</button>
       </nav>
     </header>
 
-    <!-- HUD Dock: Score / Best + Next + 40px Action Buttons -->
-    <div class="w-full max-w-[440px] flex items-center justify-between gap-2 shrink-0">
-      <div class="glass-surface rounded-2xl px-3 py-1.5 flex items-center gap-3">
+    <!-- Compact HUD Dock: Score / Best + Next Pearl + >=38px Action Buttons -->
+    <div class="w-full max-w-[420px] flex items-center justify-between gap-1.5 shrink-0">
+      <div class="glass-surface rounded-2xl px-2.5 py-1 flex items-center gap-2.5 shrink-0">
         <div class="leading-tight">
-          <div class="text-[10px] font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Score</div>
-          <div id="scoreDisplay" class="text-sm font-semibold tabular-nums">0</div>
+          <div class="text-[9px] font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Score</div>
+          <div id="scoreDisplay" class="text-[13px] font-semibold tabular-nums">0</div>
         </div>
-        <div class="w-px h-6 bg-current opacity-15"></div>
+        <div class="w-px h-5 bg-current opacity-15"></div>
         <div class="leading-tight">
-          <div class="text-[10px] font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Best</div>
-          <div id="bestDisplay" class="text-sm font-semibold tabular-nums">0</div>
+          <div class="text-[9px] font-medium uppercase tracking-wider" style="color: var(--text-secondary);">Best</div>
+          <div id="bestDisplay" class="text-[13px] font-semibold tabular-nums">0</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5">
-        <div class="glass-surface rounded-full px-1.5 h-[40px] flex items-center justify-center" title="Next pearl">
-          <canvas id="nextCanvas" width="44" height="44" class="w-7 h-7"></canvas>
+      <div class="flex items-center gap-1 shrink-0">
+        <!-- Next Pearl Preview -->
+        <div class="glass-surface rounded-full px-1 h-[38px] min-w-[38px] flex items-center justify-center" title="Next pearl">
+          <canvas id="nextCanvas" width="44" height="44" class="w-7 h-7 block"></canvas>
         </div>
 
-        <button type="button" id="nudgeBtn" class="relative glass-surface icon-btn" aria-label="Shake Vessel" title="Shake / Nudge">
+        <!-- Shake / Nudge Button with Cooldown Ring -->
+        <button type="button" id="nudgeBtn" class="relative glass-surface icon-btn" aria-label="Shake vessel" title="Shake">
           <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 36 36">
             <circle id="nudgeRing" cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-dasharray="100.53" stroke-dashoffset="100.53" stroke-linecap="round" opacity="0.55"></circle>
@@ -258,7 +295,8 @@
           </svg>
         </button>
 
-        <button type="button" id="pauseBtn" class="glass-surface icon-btn" aria-label="Pause Game" title="Pause / Resume">
+        <!-- Pause / Resume Button -->
+        <button type="button" id="pauseBtn" class="glass-surface icon-btn" aria-label="Pause game" title="Pause">
           <svg id="pauseIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="6" y="4" width="4" height="16" rx="1"></rect>
             <rect x="14" y="4" width="4" height="16" rx="1"></rect>
@@ -268,7 +306,8 @@
           </svg>
         </button>
 
-        <button type="button" id="soundBtn" class="glass-surface icon-btn" aria-label="Toggle Sound" title="Sound On/Off">
+        <!-- Sound Toggle Button -->
+        <button type="button" id="soundBtn" class="glass-surface icon-btn" aria-label="Toggle sound" title="Sound">
           <svg id="soundIconOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -281,7 +320,8 @@
           </svg>
         </button>
 
-        <button type="button" id="restartBtn" class="glass-surface icon-btn" aria-label="Restart Game" title="Restart">
+        <!-- Restart Button -->
+        <button type="button" id="restartBtn" class="glass-surface icon-btn" aria-label="Restart game" title="Restart">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
             <path d="M3 3v5h5"></path>
@@ -290,7 +330,7 @@
       </div>
     </div>
 
-    <!-- Main Game Vessel -->
+    <!-- Main Game Canvas Vessel -->
     <main id="vesselContainer" class="vessel-shell">
       <canvas id="gameCanvas"></canvas>
 
@@ -303,9 +343,9 @@
       </div>
     </main>
 
-    <!-- Live-Unlocking 8-Tier Evolution Legend -->
-    <footer class="w-full max-w-[440px] flex items-center justify-between px-2 shrink-0">
-      <div id="tierLegend" class="flex items-center justify-between w-full gap-1.5" aria-label="Pearl evolution tiers"></div>
+    <!-- Bottom 8-Tier Evolution Legend Strip -->
+    <footer class="w-full max-w-[420px] flex items-center justify-between px-1.5 shrink-0 min-h-[28px]">
+      <div id="tierLegend" class="flex items-center justify-between w-full gap-1" aria-label="Pearl evolution tiers"></div>
     </footer>
   </div>
 
@@ -313,17 +353,17 @@
   <div id="gameOverModal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-black/30">
     <div class="glass-surface rounded-[28px] p-6 w-full max-w-xs text-center">
       <div class="w-16 h-16 mx-auto mb-3 flex items-center justify-center">
-        <canvas id="highestPearlCanvas" width="128" height="128" class="w-16 h-16"></canvas>
+        <canvas id="highestPearlCanvas" width="128" height="128" class="w-16 h-16 block"></canvas>
       </div>
       <h2 class="text-xl font-semibold tracking-tight mb-1">Moment Complete</h2>
       <p id="highestPearlName" class="text-xs font-medium mb-4" style="color: var(--text-secondary);">Highest pearl reached</p>
 
       <div class="grid grid-cols-2 gap-2.5 mb-5">
-        <div class="rounded-2xl py-3 px-2" style="background: rgba(128,128,150,0.1);">
+        <div class="rounded-2xl py-3 px-2" style="background: rgba(128,128,150,0.12);">
           <div class="text-[10px] uppercase tracking-wider font-medium mb-0.5" style="color: var(--text-secondary);">Score</div>
           <div id="finalScore" class="text-xl font-semibold tabular-nums">0</div>
         </div>
-        <div class="rounded-2xl py-3 px-2" style="background: rgba(128,128,150,0.1);">
+        <div class="rounded-2xl py-3 px-2" style="background: rgba(128,128,150,0.12);">
           <div class="text-[10px] uppercase tracking-wider font-medium mb-0.5" style="color: var(--text-secondary);">Best</div>
           <div id="finalBest" class="text-xl font-semibold tabular-nums">0</div>
         </div>
@@ -336,13 +376,36 @@
   </div>
 
   <script>
-    (() => {
+    /* =====================================================================
+       GLOBAL ERROR HANDLER — Instant mobile debugging if anything throws
+       ===================================================================== */
+    window.onerror = function (message, source, lineno, colno) {
+      try {
+        var banner = document.getElementById("errorBanner");
+        var text = document.getElementById("errorText");
+        if (banner && text) {
+          text.textContent = "Error: " + message + (lineno ? " (line " + lineno + ")" : "");
+          banner.classList.add("visible");
+        }
+      } catch (e) {}
+      return false;
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
       "use strict";
+
+      var errorBanner = document.getElementById("errorBanner");
+      var errorDismissBtn = document.getElementById("errorDismissBtn");
+      if (errorDismissBtn && errorBanner) {
+        errorDismissBtn.addEventListener("click", function () {
+          errorBanner.classList.remove("visible");
+        });
+      }
 
       /* ===================================================================
          1. PEARL TIERS & PENTATONIC CHIMES
          =================================================================== */
-      const PEARL_TIERS = [
+      var PEARL_TIERS = [
         { name: "Dew",      radius: 17, score: 2,   core: "#ffffff", mid: "#d8eefc", edge: "#9cc9f0", glow: "rgba(156, 201, 240, 0.45)" },
         { name: "Blush",    radius: 23, score: 4,   core: "#fff5f8", mid: "#fbcce0", edge: "#ef9ab9", glow: "rgba(239, 154, 185, 0.48)" },
         { name: "Apricot",  radius: 30, score: 8,   core: "#fff8f1", mid: "#ffd5b5", edge: "#f5a47d", glow: "rgba(245, 164, 125, 0.48)" },
@@ -353,13 +416,13 @@
         { name: "Radiant",  radius: 76, score: 256, core: "#fffdf4", mid: "#ffe3a8", edge: "#e7b4ff", glow: "rgba(255, 214, 150, 0.65)", radiant: true }
       ];
 
-      const CHIME_NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
+      var CHIME_NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
 
       function safeLoadBest() {
         try {
-          const val = parseInt(localStorage.getItem("luma_best_score") || "0", 10);
-          return Number.isFinite(val) && val >= 0 ? val : 0;
-        } catch {
+          var val = parseInt(localStorage.getItem("luma_best_score") || "0", 10);
+          return isFinite(val) && val >= 0 ? val : 0;
+        } catch (e) {
           return 0;
         }
       }
@@ -367,7 +430,7 @@
       function safeSaveBest(val) {
         try {
           localStorage.setItem("luma_best_score", String(val));
-        } catch {}
+        } catch (e) {}
       }
 
       function safeVibrate(ms) {
@@ -375,11 +438,11 @@
           if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
             navigator.vibrate(ms);
           }
-        } catch {}
+        } catch (e) {}
       }
 
       function randomSpawnTier() {
-        const r = Math.random();
+        var r = Math.random();
         if (r < 0.34) return 0;
         if (r < 0.64) return 1;
         if (r < 0.86) return 2;
@@ -389,46 +452,46 @@
       /* ===================================================================
          2. DOM & CANVAS REFERENCES
          =================================================================== */
-      const vesselContainer = document.getElementById("vesselContainer");
-      const canvas = document.getElementById("gameCanvas");
-      const ctx = canvas.getContext("2d");
+      var vesselContainer = document.getElementById("vesselContainer");
+      var canvas = document.getElementById("gameCanvas");
+      var ctx = canvas.getContext("2d");
 
-      const nextCanvas = document.getElementById("nextCanvas");
-      const nextCtx = nextCanvas.getContext("2d");
+      var nextCanvas = document.getElementById("nextCanvas");
+      var nextCtx = nextCanvas.getContext("2d");
 
-      const highestPearlCanvas = document.getElementById("highestPearlCanvas");
-      const highestCtx = highestPearlCanvas.getContext("2d");
+      var highestPearlCanvas = document.getElementById("highestPearlCanvas");
+      var highestCtx = highestPearlCanvas.getContext("2d");
 
-      const scoreDisplay = document.getElementById("scoreDisplay");
-      const bestDisplay = document.getElementById("bestDisplay");
-      const comboBadge = document.getElementById("comboBadge");
-      const soundBtn = document.getElementById("soundBtn");
-      const soundIconOn = document.getElementById("soundIconOn");
-      const soundIconOff = document.getElementById("soundIconOff");
-      const nudgeBtn = document.getElementById("nudgeBtn");
-      const nudgeRing = document.getElementById("nudgeRing");
-      const pauseBtn = document.getElementById("pauseBtn");
-      const pauseIcon = document.getElementById("pauseIcon");
-      const playIcon = document.getElementById("playIcon");
-      const pauseOverlay = document.getElementById("pauseOverlay");
-      const resumeBtn = document.getElementById("resumeBtn");
-      const restartBtn = document.getElementById("restartBtn");
-      const tierLegend = document.getElementById("tierLegend");
+      var scoreDisplay = document.getElementById("scoreDisplay");
+      var bestDisplay = document.getElementById("bestDisplay");
+      var comboBadge = document.getElementById("comboBadge");
+      var soundBtn = document.getElementById("soundBtn");
+      var soundIconOn = document.getElementById("soundIconOn");
+      var soundIconOff = document.getElementById("soundIconOff");
+      var nudgeBtn = document.getElementById("nudgeBtn");
+      var nudgeRing = document.getElementById("nudgeRing");
+      var pauseBtn = document.getElementById("pauseBtn");
+      var pauseIcon = document.getElementById("pauseIcon");
+      var playIcon = document.getElementById("playIcon");
+      var pauseOverlay = document.getElementById("pauseOverlay");
+      var resumeBtn = document.getElementById("resumeBtn");
+      var restartBtn = document.getElementById("restartBtn");
+      var tierLegend = document.getElementById("tierLegend");
 
-      const gameOverModal = document.getElementById("gameOverModal");
-      const finalScore = document.getElementById("finalScore");
-      const finalBest = document.getElementById("finalBest");
-      const highestPearlName = document.getElementById("highestPearlName");
-      const playAgainBtn = document.getElementById("playAgainBtn");
+      var gameOverModal = document.getElementById("gameOverModal");
+      var finalScore = document.getElementById("finalScore");
+      var finalBest = document.getElementById("finalBest");
+      var highestPearlName = document.getElementById("highestPearlName");
+      var playAgainBtn = document.getElementById("playAgainBtn");
 
-      let width = 360;
-      let height = 520;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let radiusScale = 1;
-      let dangerLineY = 100;
-      const WALL_PAD = 6;
-      const SPAWN_Y = 44;
-      const NUDGE_CIRC = 100.53;
+      var width = 340;
+      var height = 460;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var radiusScale = 1;
+      var dangerLineY = 96;
+      var WALL_PAD = 6;
+      var SPAWN_Y = 42;
+      var NUDGE_CIRC = 100.53;
 
       function getScaledRadius(tierIndex) {
         return PEARL_TIERS[tierIndex].radius * radiusScale;
@@ -437,96 +500,98 @@
       /* ===================================================================
          3. SAFE WEB AUDIO API
          =================================================================== */
-      let audioCtx = null;
-      let audioUnlocked = false;
-      let soundEnabled = true;
+      var audioCtx = null;
+      var audioUnlocked = false;
+      var soundEnabled = true;
 
       function unlockAudio() {
         try {
           if (!audioUnlocked) {
-            const AC = window.AudioContext || window.webkitAudioContext;
+            var AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) return;
             audioCtx = new AC();
             audioUnlocked = true;
           }
           if (audioCtx && audioCtx.state === "suspended") {
-            audioCtx.resume().catch(() => {});
+            audioCtx.resume().catch(function () {});
           }
-        } catch {
+        } catch (e) {
           audioCtx = null;
         }
       }
 
-      function playMergeChime(tierIndex, combo = 1) {
+      function playMergeChime(tierIndex, combo) {
         if (!soundEnabled || !audioCtx) return;
         try {
           if (audioCtx.state === "suspended") return;
-          const now = audioCtx.currentTime;
-          const boost = Math.pow(1.06, Math.min(combo - 1, 6));
-          const freq = CHIME_NOTES[Math.min(tierIndex, CHIME_NOTES.length - 1)] * boost;
+          var now = audioCtx.currentTime;
+          var c = combo || 1;
+          var boost = Math.pow(1.06, Math.min(c - 1, 6));
+          var freq = CHIME_NOTES[Math.min(tierIndex, CHIME_NOTES.length - 1)] * boost;
 
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, now);
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(0.13, now + 0.012);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
-          osc.connect(gain).connect(audioCtx.destination);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
           osc.start(now);
-          osc.stop(now + 0.9);
-        } catch {}
+          osc.stop(now + 0.85);
+        } catch (e) {}
       }
 
       /* ===================================================================
          4. GAME STATE
          =================================================================== */
-      let pearls = [];
-      let particles = [];
-      let burstRings = [];
-      let floatingTexts = [];
-      let nextId = 1;
+      var pearls = [];
+      var particles = [];
+      var burstRings = [];
+      var floatingTexts = [];
+      var nextId = 1;
 
-      let score = 0;
-      let bestScore = safeLoadBest();
-      let highestTier = 0;
-      let unlockedTiers = new Set([0, 1, 2, 3]);
+      var score = 0;
+      var bestScore = safeLoadBest();
+      var highestTier = 0;
+      var unlockedTiers = new Set([0, 1, 2, 3]);
 
-      let currentTier = randomSpawnTier();
-      let nextTier = randomSpawnTier();
-      let previewPop = 1;
-      let aimX = width * 0.5;
-      let dropCooldown = 0;
-      let nudgeCooldown = 0;
-      const NUDGE_COOLDOWN_MAX = 2.4;
+      var currentTier = randomSpawnTier();
+      var nextTier = randomSpawnTier();
+      var previewPop = 1;
+      var aimX = width * 0.5;
+      var dropCooldown = 0;
+      var nudgeCooldown = 0;
+      var NUDGE_COOLDOWN_MAX = 2.4;
 
-      let comboCount = 0;
-      let comboTimer = 0;
-      let overflowTimer = 0;
-      const OVERFLOW_LIMIT = 2.4;
-      let isPaused = false;
-      let gameOver = false;
+      var comboCount = 0;
+      var comboTimer = 0;
+      var overflowTimer = 0;
+      var OVERFLOW_LIMIT = 2.4;
+      var isPaused = false;
+      var gameOver = false;
 
-      const keysDown = { left: false, right: false };
-      const FIXED_DT = 1 / 60;
-      let accumulator = 0;
+      var keysDown = { left: false, right: false };
+      var FIXED_DT = 1 / 60;
+      var accumulator = 0;
 
       bestDisplay.textContent = bestScore.toLocaleString();
 
       /* ===================================================================
          5. RENDERING HELPERS
          =================================================================== */
-      function drawGlassPearl(targetCtx, x, y, r, tierIndex, alpha = 1, pulse = 1) {
-        const t = PEARL_TIERS[tierIndex];
-        const drawR = r * pulse;
-        if (!Number.isFinite(drawR) || drawR <= 0.5) return;
+      function drawGlassPearl(targetCtx, x, y, r, tierIndex, alpha, pulse) {
+        var t = PEARL_TIERS[tierIndex];
+        var drawR = r * (pulse == null ? 1 : pulse);
+        if (!isFinite(drawR) || drawR <= 0.5) return;
 
         targetCtx.save();
-        targetCtx.globalAlpha = alpha;
+        targetCtx.globalAlpha = alpha == null ? 1 : alpha;
         targetCtx.translate(x, y);
 
         // Main spherical gradient
-        const grad = targetCtx.createRadialGradient(
+        var grad = targetCtx.createRadialGradient(
           -drawR * 0.32, -drawR * 0.34, drawR * 0.08,
           0, 0, drawR
         );
@@ -539,15 +604,15 @@
         targetCtx.fillStyle = grad;
         targetCtx.fill();
 
-        // Glass rim border
-        targetCtx.strokeStyle = "rgba(255, 255, 255, 0.78)";
+        // Crisp glass rim
+        targetCtx.strokeStyle = "rgba(255, 255, 255, 0.8)";
         targetCtx.lineWidth = Math.max(1, drawR * 0.04);
         targetCtx.stroke();
 
-        // Radiant inner glow for top tier
+        // Radiant inner halo for tier 8
         if (t.radiant) {
-          const halo = targetCtx.createRadialGradient(0, 0, drawR * 0.1, 0, 0, drawR * 0.65);
-          halo.addColorStop(0, "rgba(255, 255, 255, 0.85)");
+          var halo = targetCtx.createRadialGradient(0, 0, drawR * 0.1, 0, 0, drawR * 0.65);
+          halo.addColorStop(0, "rgba(255, 255, 255, 0.88)");
           halo.addColorStop(1, "rgba(255, 255, 255, 0)");
           targetCtx.beginPath();
           targetCtx.arc(0, 0, drawR * 0.65, 0, Math.PI * 2);
@@ -560,11 +625,11 @@
         targetCtx.rotate(-0.55);
         targetCtx.beginPath();
         targetCtx.ellipse(-drawR * 0.14, -drawR * 0.52, drawR * 0.33, drawR * 0.15, 0, 0, Math.PI * 2);
-        targetCtx.fillStyle = "rgba(255, 255, 255, 0.84)";
+        targetCtx.fillStyle = "rgba(255, 255, 255, 0.85)";
         targetCtx.fill();
         targetCtx.restore();
 
-        // Tiny secondary dot
+        // Secondary dot
         targetCtx.beginPath();
         targetCtx.arc(-drawR * 0.44, -drawR * 0.16, Math.max(1.2, drawR * 0.06), 0, Math.PI * 2);
         targetCtx.fillStyle = "rgba(255, 255, 255, 0.72)";
@@ -580,30 +645,32 @@
 
       function renderTierLegend() {
         tierLegend.innerHTML = "";
-        PEARL_TIERS.forEach((tier, i) => {
-          const wrap = document.createElement("div");
+        PEARL_TIERS.forEach(function (tier, i) {
+          var wrap = document.createElement("div");
           wrap.className = "flex items-center justify-center flex-1";
-          const dot = document.createElement("span");
-          const sz = 10 + i * 2;
-          dot.className = `tier-dot ${unlockedTiers.has(i) ? "unlocked" : "locked"}`;
-          dot.style.width = `${sz}px`;
-          dot.style.height = `${sz}px`;
+          var dot = document.createElement("span");
+          var sz = 10 + i * 2;
+          dot.className = "tier-dot " + (unlockedTiers.has(i) ? "unlocked" : "locked");
+          dot.style.width = sz + "px";
+          dot.style.height = sz + "px";
           dot.style.borderRadius = "9999px";
-          dot.style.background = `radial-gradient(circle at 32% 30%, ${tier.core}, ${tier.mid} 55%, ${tier.edge})`;
-          dot.style.border = "1px solid rgba(255,255,255,0.75)";
+          dot.style.background = "radial-gradient(circle at 32% 30%, " + tier.core + ", " + tier.mid + " 55%, " + tier.edge + ")";
+          dot.style.border = "1px solid rgba(255,255,255,0.78)";
+          dot.title = tier.name;
           wrap.appendChild(dot);
           tierLegend.appendChild(wrap);
         });
       }
 
       function spawnMergeEffects(x, y, tierIndex, combo) {
-        const t = PEARL_TIERS[tierIndex];
-        const count = 10 + tierIndex * 2;
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-          const speed = 1.4 + Math.random() * 2.8;
+        var t = PEARL_TIERS[tierIndex];
+        var count = 10 + tierIndex * 2;
+        for (var i = 0; i < count; i++) {
+          var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          var speed = 1.4 + Math.random() * 2.6;
           particles.push({
-            x, y,
+            x: x,
+            y: y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - 0.5,
             r: 2 + Math.random() * 3,
@@ -613,16 +680,18 @@
           });
         }
         burstRings.push({
-          x, y,
+          x: x,
+          y: y,
           r: getScaledRadius(tierIndex) * 0.6,
           maxR: getScaledRadius(tierIndex) * 2.1,
           alpha: 0.7,
           color: t.mid
         });
-        const pts = t.score * combo;
+        var pts = t.score * combo;
         floatingTexts.push({
-          x, y: y - 10,
-          text: combo > 1 ? `+${pts} ×${combo}` : `+${pts}`,
+          x: x,
+          y: y - 10,
+          text: combo > 1 ? "+" + pts + " ×" + combo : "+" + pts,
           alpha: 1,
           vy: -1.1
         });
@@ -631,11 +700,11 @@
       /* ===================================================================
          6. FIXED-TIMESTEP PHYSICS (8 SUB-STEPS + SAFE MERGE FLAGS)
          =================================================================== */
-      const GRAVITY = 1360;
-      const RESTITUTION = 0.22;
-      const WALL_FRICTION = 0.98;
-      const AIR_DAMPING = 0.994;
-      const SUBSTEPS = 8;
+      var GRAVITY = 1360;
+      var RESTITUTION = 0.22;
+      var WALL_FRICTION = 0.98;
+      var AIR_DAMPING = 0.994;
+      var SUBSTEPS = 8;
 
       function clampPearlToJar(p) {
         if (p.x - p.r < WALL_PAD) {
@@ -658,10 +727,10 @@
         if (isPaused) return;
 
         if (!gameOver) {
-          const speed = 320;
+          var speed = 320;
           if (keysDown.left) aimX -= speed * dt;
           if (keysDown.right) aimX += speed * dt;
-          const rCur = getScaledRadius(currentTier);
+          var rCur = getScaledRadius(currentTier);
           aimX = Math.max(WALL_PAD + rCur, Math.min(width - WALL_PAD - rCur, aimX));
         }
 
@@ -669,7 +738,7 @@
 
         if (nudgeCooldown > 0) {
           nudgeCooldown = Math.max(0, nudgeCooldown - dt);
-          const ratio = nudgeCooldown / NUDGE_COOLDOWN_MAX;
+          var ratio = nudgeCooldown / NUDGE_COOLDOWN_MAX;
           nudgeRing.style.strokeDashoffset = String(NUDGE_CIRC * (1 - ratio));
           if (nudgeCooldown === 0) {
             nudgeBtn.disabled = false;
@@ -687,12 +756,12 @@
 
         previewPop += (1 - previewPop) * Math.min(1, dt * 14);
 
-        const subDt = dt / SUBSTEPS;
-        const mergeQueue = [];
+        var subDt = dt / SUBSTEPS;
+        var mergeQueue = [];
 
-        for (let s = 0; s < SUBSTEPS; s++) {
-          for (let i = 0; i < pearls.length; i++) {
-            const p = pearls[i];
+        for (var s = 0; s < SUBSTEPS; s++) {
+          for (var i = 0; i < pearls.length; i++) {
+            var p = pearls[i];
             if (p.merged) continue;
             p.vy += GRAVITY * subDt;
             p.vx *= Math.pow(AIR_DAMPING, subDt * 60);
@@ -704,17 +773,17 @@
             clampPearlToJar(p);
           }
 
-          for (let i = 0; i < pearls.length; i++) {
-            const a = pearls[i];
+          for (var i = 0; i < pearls.length; i++) {
+            var a = pearls[i];
             if (a.merged) continue;
-            for (let j = i + 1; j < pearls.length; j++) {
-              const b = pearls[j];
+            for (var j = i + 1; j < pearls.length; j++) {
+              var b = pearls[j];
               if (b.merged) continue;
 
-              const dx = b.x - a.x;
-              const dy = b.y - a.y;
-              const distSq = dx * dx + dy * dy;
-              const minDist = a.r + b.r;
+              var dx = b.x - a.x;
+              var dy = b.y - a.y;
+              var distSq = dx * dx + dy * dy;
+              var minDist = a.r + b.r;
 
               if (distSq < minDist * minDist) {
                 if (a.tier === b.tier && a.tier < PEARL_TIERS.length - 1) {
@@ -730,18 +799,18 @@
                   break;
                 }
 
-                const dist = Math.sqrt(distSq) || 0.001;
-                const nx = dx / dist;
-                const ny = dy / dist;
-                const overlap = Math.max(0, minDist - dist);
+                var dist = Math.sqrt(distSq) || 0.001;
+                var nx = dx / dist;
+                var ny = dy / dist;
+                var overlap = Math.max(0, minDist - dist);
 
-                const massA = Math.max(1, a.r * a.r);
-                const massB = Math.max(1, b.r * b.r);
-                const totalMass = massA + massB;
-                const ratioA = massB / totalMass;
-                const ratioB = massA / totalMass;
+                var massA = Math.max(1, a.r * a.r);
+                var massB = Math.max(1, b.r * b.r);
+                var totalMass = massA + massB;
+                var ratioA = massB / totalMass;
+                var ratioB = massA / totalMass;
 
-                const corr = overlap * 0.94;
+                var corr = overlap * 0.94;
                 a.x -= nx * corr * ratioA;
                 a.y -= ny * corr * ratioA;
                 b.x += nx * corr * ratioB;
@@ -750,11 +819,11 @@
                 clampPearlToJar(a);
                 clampPearlToJar(b);
 
-                const rvx = b.vx - a.vx;
-                const rvy = b.vy - a.vy;
-                const vn = rvx * nx + rvy * ny;
+                var rvx = b.vx - a.vx;
+                var rvy = b.vy - a.vy;
+                var vn = rvx * nx + rvy * ny;
                 if (vn < 0) {
-                  const jImp = -(1 + RESTITUTION) * vn / (1 / massA + 1 / massB);
+                  var jImp = -(1 + RESTITUTION) * vn / (1 / massA + 1 / massB);
                   a.vx -= (jImp * nx) / massA;
                   a.vy -= (jImp * ny) / massA;
                   b.vx += (jImp * nx) / massB;
@@ -766,16 +835,17 @@
         }
 
         if (mergeQueue.length > 0) {
-          pearls = pearls.filter(p => !p.merged);
-          for (const m of mergeQueue) {
+          pearls = pearls.filter(function (p) { return !p.merged; });
+          for (var k = 0; k < mergeQueue.length; k++) {
+            var m = mergeQueue[k];
             comboCount = comboTimer > 0 ? Math.min(comboCount + 1, 8) : 1;
             comboTimer = 1.65;
             if (comboCount > 1) {
-              comboBadge.textContent = `×${comboCount}`;
+              comboBadge.textContent = "×" + comboCount;
               comboBadge.classList.remove("hidden");
             }
-            const newR = getScaledRadius(m.tier);
-            const np = {
+            var newR = getScaledRadius(m.tier);
+            var np = {
               id: nextId++,
               tier: m.tier,
               x: Math.max(WALL_PAD + newR, Math.min(width - WALL_PAD - newR, m.x)),
@@ -800,8 +870,8 @@
           }
         }
 
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const pt = particles[i];
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var pt = particles[i];
           pt.x += pt.vx;
           pt.y += pt.vy;
           pt.vy += 0.06;
@@ -809,25 +879,26 @@
           if (pt.alpha <= 0) particles.splice(i, 1);
         }
 
-        for (let i = burstRings.length - 1; i >= 0; i--) {
-          const br = burstRings[i];
+        for (var i = burstRings.length - 1; i >= 0; i--) {
+          var br = burstRings[i];
           br.r += (br.maxR - br.r) * 0.14;
           br.alpha -= 0.032;
           if (br.alpha <= 0) burstRings.splice(i, 1);
         }
 
-        for (let i = floatingTexts.length - 1; i >= 0; i--) {
-          const ft = floatingTexts[i];
+        for (var i = floatingTexts.length - 1; i >= 0; i--) {
+          var ft = floatingTexts[i];
           ft.y += ft.vy;
           ft.alpha -= 0.022;
           if (ft.alpha <= 0) floatingTexts.splice(i, 1);
         }
 
         // Velocity-gated overflow check
-        let isOverflowing = false;
-        for (const p of pearls) {
-          const speedPerFrame = Math.hypot(p.vx, p.vy) * FIXED_DT;
-          if (p.age > 1.8 && speedPerFrame < 1.2 && (p.y - p.r) < dangerLineY) {
+        var isOverflowing = false;
+        for (var i = 0; i < pearls.length; i++) {
+          var pr = pearls[i];
+          var speedPerFrame = Math.hypot(pr.vx, pr.vy) * FIXED_DT;
+          if (pr.age > 1.8 && speedPerFrame < 1.2 && (pr.y - pr.r) < dangerLineY) {
             isOverflowing = true;
             break;
           }
@@ -860,7 +931,7 @@
         gameOver = true;
         finalScore.textContent = score.toLocaleString();
         finalBest.textContent = bestScore.toLocaleString();
-        highestPearlName.textContent = `Highest pearl: ${PEARL_TIERS[highestTier].name}`;
+        highestPearlName.textContent = "Highest pearl: " + PEARL_TIERS[highestTier].name;
         highestCtx.clearRect(0, 0, highestPearlCanvas.width, highestPearlCanvas.height);
         drawGlassPearl(highestCtx, 64, 64, 46, highestTier, 1, 1);
         gameOverModal.classList.remove("hidden");
@@ -904,12 +975,13 @@
          8. RENDER LOOP
          =================================================================== */
       function findGhostLandingY(dropX, r) {
-        let landingY = height - WALL_PAD - r;
-        for (const p of pearls) {
-          const dx = Math.abs(dropX - p.x);
-          const minDist = r + p.r;
+        var landingY = height - WALL_PAD - r;
+        for (var i = 0; i < pearls.length; i++) {
+          var p = pearls[i];
+          var dx = Math.abs(dropX - p.x);
+          var minDist = r + p.r;
           if (dx < minDist) {
-            const yCandidate = p.y - Math.sqrt(minDist * minDist - dx * dx);
+            var yCandidate = p.y - Math.sqrt(minDist * minDist - dx * dx);
             if (yCandidate < landingY) landingY = yCandidate;
           }
         }
@@ -919,8 +991,8 @@
       function render() {
         ctx.clearRect(0, 0, width, height);
 
-        const styles = getComputedStyle(document.body);
-        const dangerRatio = Math.min(1, overflowTimer / OVERFLOW_LIMIT);
+        var styles = getComputedStyle(document.body);
+        var dangerRatio = Math.min(1, overflowTimer / OVERFLOW_LIMIT);
 
         // Overflow warning dashed line
         ctx.save();
@@ -943,15 +1015,15 @@
 
         // Aim guide, ghost preview & hovering pearl
         if (!gameOver && !isPaused) {
-          const r = getScaledRadius(currentTier);
-          const clampedX = Math.max(WALL_PAD + r, Math.min(width - WALL_PAD - r, aimX));
-          const ghostY = findGhostLandingY(clampedX, r);
+          var r = getScaledRadius(currentTier);
+          var clampedX = Math.max(WALL_PAD + r, Math.min(width - WALL_PAD - r, aimX));
+          var ghostY = findGhostLandingY(clampedX, r);
 
           ctx.save();
           ctx.beginPath();
           ctx.moveTo(clampedX, SPAWN_Y + r * 0.8);
           ctx.lineTo(clampedX, Math.max(SPAWN_Y + r * 0.8, ghostY - r * 0.9));
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.36)";
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.38)";
           ctx.lineWidth = 1.25;
           ctx.stroke();
 
@@ -959,7 +1031,7 @@
             ctx.beginPath();
             ctx.setLineDash([4, 4]);
             ctx.arc(clampedX, ghostY, Math.max(4, r - 1), 0, Math.PI * 2);
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.44)";
             ctx.lineWidth = 1.2;
             ctx.stroke();
           }
@@ -969,12 +1041,14 @@
         }
 
         // Physics pearls
-        for (const p of pearls) {
+        for (var i = 0; i < pearls.length; i++) {
+          var p = pearls[i];
           drawGlassPearl(ctx, p.x, p.y, p.r, p.tier, 1, p.pulse);
         }
 
         // Burst rings
-        for (const br of burstRings) {
+        for (var i = 0; i < burstRings.length; i++) {
+          var br = burstRings[i];
           ctx.save();
           ctx.globalAlpha = Math.max(0, br.alpha);
           ctx.beginPath();
@@ -986,7 +1060,8 @@
         }
 
         // Particles
-        for (const pt of particles) {
+        for (var i = 0; i < particles.length; i++) {
+          var pt = particles[i];
           ctx.save();
           ctx.globalAlpha = Math.max(0, pt.alpha);
           ctx.beginPath();
@@ -997,8 +1072,9 @@
         }
 
         // Floating scores
-        const textColor = styles.getPropertyValue("--text-primary").trim();
-        for (const ft of floatingTexts) {
+        var textColor = styles.getPropertyValue("--text-primary").trim();
+        for (var i = 0; i < floatingTexts.length; i++) {
+          var ft = floatingTexts[i];
           ctx.save();
           ctx.globalAlpha = Math.max(0, ft.alpha);
           ctx.font = "600 13px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
@@ -1009,9 +1085,9 @@
         }
       }
 
-      let lastTime = performance.now();
+      var lastTime = performance.now();
       function loop(now) {
-        const frameDt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+        var frameDt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
         lastTime = now;
         accumulator += frameDt;
         while (accumulator >= FIXED_DT) {
@@ -1023,13 +1099,13 @@
       }
 
       /* ===================================================================
-         9. POINTER-EVENTS-ONLY INPUT (NO DUPLICATE TOUCH HANDLERS)
+         9. POINTER-EVENTS-ONLY INPUT (SINGLE activePointerId GUARD)
          =================================================================== */
       function dropPearl() {
         if (gameOver || isPaused || dropCooldown > 0) return;
         unlockAudio();
-        const r = getScaledRadius(currentTier);
-        const clampedX = Math.max(WALL_PAD + r, Math.min(width - WALL_PAD - r, aimX));
+        var r = getScaledRadius(currentTier);
+        var clampedX = Math.max(WALL_PAD + r, Math.min(width - WALL_PAD - r, aimX));
 
         pearls.push({
           id: nextId++,
@@ -1038,7 +1114,7 @@
           y: SPAWN_Y,
           vx: (Math.random() - 0.5) * 6,
           vy: 15,
-          r,
+          r: r,
           pulse: 1.08,
           age: 0,
           merged: false
@@ -1053,33 +1129,37 @@
       }
 
       function updateAimFromClientX(clientX) {
-        const rect = canvas.getBoundingClientRect();
+        var rect = canvas.getBoundingClientRect();
         if (rect.width <= 0) return;
-        const r = getScaledRadius(currentTier);
-        const rawX = (clientX - rect.left) * (width / rect.width);
+        var r = getScaledRadius(currentTier);
+        var rawX = (clientX - rect.left) * (width / rect.width);
         aimX = Math.max(WALL_PAD + r, Math.min(width - WALL_PAD - r, rawX));
       }
 
-      let activePointerId = null;
+      var activePointerId = null;
 
-      canvas.addEventListener("pointerdown", (e) => {
+      canvas.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        if (activePointerId !== null) return;
         unlockAudio();
         activePointerId = e.pointerId;
-        try { canvas.setPointerCapture(e.pointerId); } catch {}
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
         updateAimFromClientX(e.clientX);
         if (e.pointerType === "mouse") {
           dropPearl();
         }
       });
 
-      canvas.addEventListener("pointermove", (e) => {
+      canvas.addEventListener("pointermove", function (e) {
+        e.preventDefault();
         if (activePointerId !== null && e.pointerId !== activePointerId) return;
         updateAimFromClientX(e.clientX);
       });
 
-      canvas.addEventListener("pointerup", (e) => {
-        if (activePointerId !== null && e.pointerId !== activePointerId) return;
-        try { canvas.releasePointerCapture(e.pointerId); } catch {}
+      canvas.addEventListener("pointerup", function (e) {
+        e.preventDefault();
+        if (activePointerId !== e.pointerId) return;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
         activePointerId = null;
         if (e.pointerType !== "mouse") {
           updateAimFromClientX(e.clientX);
@@ -1087,13 +1167,14 @@
         }
       });
 
-      canvas.addEventListener("pointercancel", (e) => {
+      canvas.addEventListener("pointercancel", function (e) {
+        e.preventDefault();
         if (activePointerId === e.pointerId) {
           activePointerId = null;
         }
       });
 
-      window.addEventListener("keydown", (e) => {
+      window.addEventListener("keydown", function (e) {
         if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
           keysDown.left = true;
         } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
@@ -1106,7 +1187,7 @@
         }
       });
 
-      window.addEventListener("keyup", (e) => {
+      window.addEventListener("keyup", function (e) {
         if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
           keysDown.left = false;
         } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
@@ -1115,63 +1196,62 @@
       });
 
       /* ===================================================================
-         10. HiDPI RESIZE OBSERVER + FALLBACK WINDOW RESIZE
+         10. NEVER-FAIL CANVAS SIZING (IMMEDIATE + RESIZE + ORIENTATION + 150ms)
          =================================================================== */
       function resizeCanvas() {
-        const rect = vesselContainer.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return;
+        var rect = vesselContainer.getBoundingClientRect();
+        var oldW = width;
 
-        const oldW = width;
-        width = rect.width;
-        height = rect.height;
+        width = Math.max(240, rect.width || 0);
+        height = Math.max(240, rect.height || 0);
         dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        radiusScale = Math.min(1, Math.max(0.76, width / 410));
-        dangerLineY = Math.max(92, Math.min(118, height * 0.19));
+        radiusScale = Math.min(1, Math.max(0.74, width / 400));
+        dangerLineY = Math.max(88, Math.min(116, height * 0.19));
 
         if (oldW > 0 && pearls.length > 0) {
-          const sx = width / oldW;
-          for (const p of pearls) {
-            p.r = getScaledRadius(p.tier);
-            p.x *= sx;
-            clampPearlToJar(p);
+          var sx = width / oldW;
+          for (var i = 0; i < pearls.length; i++) {
+            pearls[i].r = getScaledRadius(pearls[i].tier);
+            pearls[i].x *= sx;
+            clampPearlToJar(pearls[i]);
           }
         }
 
-        const rCur = getScaledRadius(currentTier);
+        var rCur = getScaledRadius(currentTier);
         aimX = Math.max(WALL_PAD + rCur, Math.min(width - WALL_PAD - rCur, aimX));
       }
 
-      if (typeof ResizeObserver !== "undefined") {
-        const ro = new ResizeObserver(() => resizeCanvas());
-        ro.observe(vesselContainer);
-      }
       window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("orientationchange", function () {
+        setTimeout(resizeCanvas, 150);
+      });
 
       /* ===================================================================
          11. UI CONTROLS
          =================================================================== */
-      document.querySelectorAll("[data-theme-btn]").forEach(btn => {
-        btn.addEventListener("click", () => {
+      var themeBtns = document.querySelectorAll("[data-theme-btn]");
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
           document.body.setAttribute("data-theme", btn.dataset.themeBtn);
-          document.querySelectorAll("[data-theme-btn]").forEach(b => {
+          themeBtns.forEach(function (b) {
             b.classList.toggle("active", b === btn);
           });
         });
       });
 
-      soundBtn.addEventListener("click", () => {
+      soundBtn.addEventListener("click", function () {
         soundEnabled = !soundEnabled;
         soundIconOn.classList.toggle("hidden", !soundEnabled);
         soundIconOff.classList.toggle("hidden", soundEnabled);
         if (soundEnabled) unlockAudio();
       });
 
-      nudgeBtn.addEventListener("click", () => {
+      nudgeBtn.addEventListener("click", function () {
         if (gameOver || isPaused || nudgeCooldown > 0) return;
         unlockAudio();
         nudgeCooldown = NUDGE_COOLDOWN_MAX;
@@ -1181,9 +1261,9 @@
         void vesselContainer.offsetWidth;
         vesselContainer.classList.add("vessel-nudge");
 
-        for (const p of pearls) {
-          p.vx += (Math.random() - 0.5) * 180;
-          p.vy -= 95 + Math.random() * 130;
+        for (var i = 0; i < pearls.length; i++) {
+          pearls[i].vx += (Math.random() - 0.5) * 180;
+          pearls[i].vy -= 95 + Math.random() * 130;
         }
         safeVibrate(15);
       });
@@ -1206,12 +1286,13 @@
          12. BOOTSTRAP
          =================================================================== */
       resizeCanvas();
+      setTimeout(resizeCanvas, 150);
       aimX = width * 0.5;
       renderNextPreview();
       renderTierLegend();
       lastTime = performance.now();
       requestAnimationFrame(loop);
-    })();
+    });
   </script>
 </body>
 </html>
