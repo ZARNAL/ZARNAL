@@ -220,6 +220,145 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
+  
+    /* Calm Apple-inspired glass finish */
+    :root {
+      --bg:#f7f5f8;
+      --bg-glow:rgba(238,174,201,.28);
+      --surface:rgba(255,255,255,.58);
+      --surface-border:rgba(255,255,255,.82);
+      --text:#302b35;
+      --muted:#938a98;
+      --accent:#d982a7;
+      --accent-strong:#b98bc9;
+      --coin:#fffdf9;
+      --coin-edge:#e5c8d1;
+      --coin-ink:#a66e87;
+      --shadow:0 30px 90px rgba(75,58,81,.12);
+      --button-text:#fff;
+      --focus:rgba(207,130,169,.35);
+    }
+    [data-theme="dark"] {
+      --bg:#1c1a22;
+      --bg-glow:rgba(172,119,159,.22);
+      --surface:rgba(43,39,51,.66);
+      --surface-border:rgba(255,255,255,.12);
+      --text:#f5f0f6;
+      --muted:#b5aab9;
+      --accent:#e5a0bf;
+      --accent-strong:#bda2dc;
+      --coin:#f5e9e9;
+      --coin-edge:#b998aa;
+      --coin-ink:#86566f;
+      --shadow:0 30px 90px rgba(0,0,0,.34);
+      --button-text:#29212c;
+      --focus:rgba(229,160,191,.4);
+    }
+    body {
+      position:relative;
+      isolation:isolate;
+      background:
+        radial-gradient(ellipse at 12% 8%,rgba(255,210,225,.62),transparent 34%),
+        radial-gradient(ellipse at 90% 18%,rgba(222,211,247,.58),transparent 36%),
+        radial-gradient(ellipse at 52% 100%,rgba(255,232,226,.58),transparent 42%),
+        var(--bg);
+    }
+    body::before,body::after {
+      content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;
+      filter:blur(2px);opacity:.65;
+    }
+    body::before {width:240px;height:240px;left:-130px;top:38%;background:rgba(242,190,213,.22)}
+    body::after {width:300px;height:300px;right:-170px;bottom:4%;background:rgba(190,177,231,.2)}
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse at 12% 8%,rgba(151,93,132,.25),transparent 35%),
+        radial-gradient(ellipse at 90% 18%,rgba(104,88,151,.25),transparent 36%),
+        linear-gradient(145deg,#1c1a22,#25212e 58%,#1b2029);
+    }
+    .topbar {top:max(18px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right))}
+    .back-button,.theme-toggle {
+      border:1px solid rgba(255,255,255,.78);
+      background:rgba(255,255,255,.52);
+      box-shadow:0 8px 28px rgba(70,54,77,.08),inset 0 1px 0 rgba(255,255,255,.9);
+      backdrop-filter:blur(26px) saturate(1.5);
+      -webkit-backdrop-filter:blur(26px) saturate(1.5);
+      transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,border-color .22s;
+    }
+    [data-theme="dark"] .back-button,[data-theme="dark"] .theme-toggle {
+      border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.07);
+    }
+    .back-button:hover,.theme-toggle:hover {transform:translateY(-2px);background:rgba(255,255,255,.76)}
+    .game {
+      position:relative;
+      width:min(100%,430px);
+      padding:clamp(28px,7vw,42px) clamp(21px,6vw,36px) 30px;
+      border:1px solid rgba(255,255,255,.82);
+      border-radius:36px;
+      background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,249,252,.48) 54%,rgba(246,242,255,.52));
+      box-shadow:0 32px 100px rgba(94,72,99,.13),inset 0 1px 0 rgba(255,255,255,.92);
+      backdrop-filter:blur(34px) saturate(1.55);
+      -webkit-backdrop-filter:blur(34px) saturate(1.55);
+    }
+    .game::before {
+      content:"";position:absolute;left:12%;right:12%;top:0;height:1px;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent);
+    }
+    [data-theme="dark"] .game {
+      border-color:rgba(255,255,255,.12);
+      background:linear-gradient(145deg,rgba(54,47,64,.78),rgba(37,35,51,.72));
+      box-shadow:0 32px 100px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .eyebrow {font-size:.66rem;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+    h1 {font-size:clamp(1.9rem,7vw,2.35rem);font-weight:650;letter-spacing:-.06em}
+    h1 span {color:var(--accent);font-weight:500}
+    .subtitle {margin:12px auto 25px;max-width:260px;font-size:.9rem;line-height:1.55}
+    .coin-stage {
+      min-height:230px;margin:0 0 12px;
+      border-radius:28px;
+      background:radial-gradient(ellipse at center,rgba(255,255,255,.32),transparent 68%);
+    }
+    .coin {
+      width:clamp(160px,43vw,184px);
+      border:7px solid var(--coin-edge);
+      background:
+        radial-gradient(circle at 30% 22%,rgba(255,255,255,1),transparent 34%),
+        radial-gradient(circle at 72% 78%,rgba(218,190,207,.2),transparent 44%),
+        linear-gradient(145deg,#fffefa,#f8edf0 58%,#eee2f1);
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,.9),
+        inset 0 -9px 20px rgba(139,94,119,.11),
+        0 22px 42px rgba(99,70,94,.18),
+        0 4px 10px rgba(255,255,255,.8);
+    }
+    .coin::before {inset:10px;border:1.5px solid rgba(166,110,135,.32)}
+    .coin::after {
+      content:"";position:absolute;inset:17px;border-radius:50%;
+      border:1px solid rgba(255,255,255,.72);pointer-events:none;
+    }
+    .coin-face {gap:7px;font-size:.82rem;letter-spacing:.18em;color:var(--coin-ink)}
+    .coin-symbol {font-size:3.6rem;font-weight:400;text-shadow:0 3px 12px rgba(175,112,147,.16)}
+    .result {font-size:1.42rem;font-weight:680;letter-spacing:-.045em;margin:10px 0 5px}
+    .result.heads {color:#ce789d}
+    .result.tails {color:#9c88c7}
+    .hint {font-size:.82rem;margin-bottom:21px}
+    .flip-button {
+      min-height:54px;border-radius:18px;
+      background:linear-gradient(115deg,#d98eae,#b49acb);
+      box-shadow:0 10px 24px rgba(177,124,165,.22),inset 0 1px 0 rgba(255,255,255,.34);
+      font-size:.96rem;font-weight:650;letter-spacing:-.01em;
+    }
+    .flip-button:hover:not(:disabled) {
+      filter:brightness(1.035);box-shadow:0 14px 28px rgba(177,124,165,.26);
+    }
+    .footer-note {font-size:.72rem;opacity:.78;margin-top:18px}
+    @media(max-width:380px) {
+      .game {border-radius:29px;padding-top:27px}
+      .coin-stage {min-height:205px}
+    }
+    @media(hover:none) {
+      .back-button:hover,.theme-toggle:hover,.flip-button:hover:not(:disabled) {transform:none}
+    }
+
   </style>
 </head>
 <body>
