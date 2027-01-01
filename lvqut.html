@@ -4,245 +4,301 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <style>
-:root{color-scheme:light;--ink:#352b39;--muted:#8c8290;--glass:rgba(255,255,255,.58);--line:rgba(255,255,255,.78);--shadow:0 22px 60px rgba(104,65,91,.12)}
+:root{color-scheme:light;--ink:#302633;--muted:#8c818d;--rose:#a85f7e;--rose-soft:#d99ab5;--surface:rgba(255,255,255,.66);--surface-strong:rgba(255,255,255,.84);--stroke:rgba(255,255,255,.88);--shadow:0 18px 48px rgba(77,48,67,.085)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{min-height:100%;background:#f7eff3}
-body{min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);overflow-x:hidden;transition:background .5s ease,color .35s ease;background:radial-gradient(ellipse at 12% 8%,rgba(255,214,229,.8),transparent 38%),radial-gradient(ellipse at 88% 24%,rgba(218,220,255,.72),transparent 34%),linear-gradient(145deg,#fbf7f8,#f0edf5 58%,#f9eef2)}
-.background-wrapper{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.7),transparent 60%)}
-.content-wrapper{min-height:100vh;display:flex;justify-content:center;position:relative;padding:clamp(16px,4vw,38px) 0 56px}
-.container{width:min(100% - 32px,760px);padding:0}
-.header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:34px}
-h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.45rem,4vw,2.15rem);font-weight:400;letter-spacing:-.045em;text-align:center;color:#98506f;line-height:1.2}
-.back-btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.48);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 5px 18px rgba(91,61,79,.07);color:#8f5872;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
-.back-btn{justify-self:start;gap:7px;padding:10px 14px;border-radius:999px;font-size:.88rem;font-weight:600}
+html{min-height:100%;background:#f7f2f5;scroll-behavior:smooth}
+body{min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);overflow-x:hidden;background:radial-gradient(ellipse at 8% 0%,rgba(255,218,231,.72),transparent 36%),radial-gradient(ellipse at 92% 16%,rgba(218,220,255,.62),transparent 34%),linear-gradient(145deg,#fbf8fa 0%,#f2eff5 55%,#f8f0f3 100%);transition:background .45s ease,color .3s ease}
+.background-wrapper{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.7),transparent 62%)}
+.content-wrapper{min-height:100vh;display:flex;justify-content:center;padding:clamp(18px,4vw,42px) 0 max(42px,env(safe-area-inset-bottom))}
+.container{width:min(100% - 36px,740px)}
+.header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:28px}
+.back-btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid rgba(255,255,255,.82);background:rgba(255,255,255,.52);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 5px 18px rgba(91,61,79,.06);color:#87566d;transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.back-btn{justify-self:start;gap:7px;padding:10px 14px;border-radius:999px;font-size:.84rem;font-weight:600}
 .theme-toggle{justify-self:end;width:42px;height:42px;border-radius:50%;cursor:pointer}
-.back-btn:hover,.theme-toggle:hover{transform:translateY(-2px);background:rgba(255,255,255,.78);box-shadow:0 9px 24px rgba(91,61,79,.12)}
+.back-btn:hover,.theme-toggle:hover{transform:translateY(-2px);background:rgba(255,255,255,.86);box-shadow:0 9px 24px rgba(91,61,79,.11)}
 .material-icons{font-size:20px}
-.header:after{content:"";grid-column:1/-1;width:46px;height:3px;border-radius:8px;background:linear-gradient(90deg,#e7a6bf,#c4b5ed);justify-self:center;margin-top:8px;opacity:.75}
-.search-bar{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--line);border-radius:20px;background:var(--glass);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:var(--shadow);margin:0 0 22px}
-.search-bar input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:11px 13px;color:var(--ink);font:500 .96rem Inter,sans-serif}
+.brand{text-align:center;min-width:0}
+.brand-mark{display:block;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#ad8297;margin-bottom:6px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.55rem,4vw,2.2rem);font-weight:400;letter-spacing:-.045em;color:#75475f;line-height:1.12}
+.intro{text-align:center;max-width:470px;margin:0 auto 28px}
+.intro p{margin-top:9px;color:#897d89;font-size:.9rem;line-height:1.65}
+.toolbar{padding:10px;border:1px solid rgba(255,255,255,.82);border-radius:22px;background:var(--surface);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);box-shadow:var(--shadow);margin-bottom:18px}
+.search-row{display:flex;align-items:center;gap:9px}
+.search-field{display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:0 12px}
+.search-field .material-icons{color:#a58b9a;font-size:19px}
+.search-bar input{width:100%;min-width:0;border:0;outline:0;background:transparent;padding:12px 0;color:var(--ink);font:500 .93rem Inter,sans-serif}
 .search-bar input::placeholder{color:#a69aa5}
-.search-bar button{border:0;border-radius:14px;padding:11px 17px;background:linear-gradient(135deg,#bd7895,#a86b91);color:#fff;font:600 .86rem Inter,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 5px 14px rgba(168,107,145,.2);transition:transform .2s ease,filter .2s ease}
+.search-bar button{border:1px solid rgba(255,255,255,.58);border-radius:14px;padding:11px 16px;background:linear-gradient(135deg,#b87996,#986784);color:#fff;font:600 .83rem Inter,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 5px 13px rgba(152,103,132,.17);transition:transform .2s ease,filter .2s ease,background .2s ease}
 .search-bar button:hover{transform:translateY(-1px);filter:brightness(1.05)}
-.quote-card{position:relative;margin:0 0 14px;padding:23px 22px 19px;border:1px solid rgba(255,255,255,.8);border-radius:22px;background:rgba(255,255,255,.56);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 12px 34px rgba(104,65,91,.075);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;animation:cardIn .45s ease both}
-.quote-card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(104,65,91,.12);border-color:rgba(255,255,255,.98)}
-.quote-card p:first-child{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.12rem,2.7vw,1.35rem);line-height:1.55;letter-spacing:-.018em;color:#604456;padding-right:112px;margin-bottom:12px;overflow-wrap:anywhere}
-.quote-card .language{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#a58b9a}
-.actions{position:absolute;right:17px;top:17px;display:flex;gap:5px;padding:4px;border-radius:999px;background:rgba(248,241,246,.72);border:1px solid rgba(255,255,255,.8)}
-.action-btn{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#9c8492;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
-.action-btn:hover{background:#fff;color:#b45d83;transform:scale(1.06)}
+.search-bar button[aria-pressed=true]{background:linear-gradient(135deg,#806a91,#6e668e)}
+.results-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 5px 1px;color:#978b97;font-size:.75rem}
+.results-meta strong{font-weight:700;color:#806b7b}
+#quotes{display:grid;gap:13px}
+.quote-card{position:relative;min-width:0;padding:23px 22px 18px;border:1px solid rgba(255,255,255,.88);border-radius:22px;background:rgba(255,255,255,.61);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:0 10px 30px rgba(91,61,79,.055);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;animation:cardIn .35s ease both}
+.quote-card:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(91,61,79,.095);border-color:#fff}
+.quote-card:before{content:"“";position:absolute;top:13px;left:17px;font-family:Georgia,serif;font-size:2.4rem;line-height:1;color:rgba(183,125,153,.22);pointer-events:none}
+.quote-text{position:relative;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.13rem,2.5vw,1.35rem);line-height:1.55;letter-spacing:-.018em;color:#55404d;overflow-wrap:anywhere;padding:7px 112px 0 3px}
+.quote-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}
+.language{font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a18495}
+.actions{display:flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:rgba(248,242,246,.78);border:1px solid rgba(255,255,255,.9)}
+.action-btn{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#988492;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}
+.action-btn:hover{background:#fff;color:#a9577d;transform:scale(1.05)}
+.action-btn.is-favorite{color:#c45d86}
 .action-btn .material-icons{font-size:18px}
-.toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;padding:12px 18px;border-radius:999px;background:rgba(49,37,51,.88);color:#fff;font-size:.86rem;box-shadow:0 10px 30px rgba(0,0,0,.18);backdrop-filter:blur(16px);animation:toastIn .25s ease}
-.text-center{text-align:center;padding:28px 12px}.heart{display:none}
-body.dark{color:#f0e8f0;color-scheme:dark;background:radial-gradient(ellipse at 12% 0%,rgba(93,58,91,.38),transparent 38%),radial-gradient(ellipse at 88% 24%,rgba(46,67,105,.34),transparent 38%),linear-gradient(145deg,#10111d,#171827 55%,#201827)}
-.dark .background-wrapper{background:radial-gradient(ellipse at 50% 0%,rgba(115,82,122,.13),transparent 60%)}
-.dark h1{color:#f0c3d5}
-.dark .back-btn,.dark .theme-toggle{color:#e8bdd0;background:rgba(40,37,55,.62);border-color:rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.dark .back-btn:hover,.dark .theme-toggle:hover{background:rgba(57,48,70,.8)}
-.dark .search-bar{background:rgba(34,33,49,.64);border-color:rgba(255,255,255,.11);box-shadow:0 20px 55px rgba(0,0,0,.2)}
-.dark .search-bar input{color:#f1eaf2}.dark .search-bar input::placeholder{color:#91899b}
-.dark .search-bar button{background:linear-gradient(135deg,#a96b8d,#796a9e);box-shadow:0 5px 16px rgba(0,0,0,.2)}
-.dark .quote-card{background:rgba(35,34,51,.62);border-color:rgba(255,255,255,.1);box-shadow:0 14px 38px rgba(0,0,0,.19)}
-.dark .quote-card:hover{border-color:rgba(242,190,216,.2);box-shadow:0 18px 44px rgba(0,0,0,.28)}
-.dark .quote-card p:first-child{color:#f0dce8}.dark .quote-card .language{color:#a99aac}
-.dark .actions{background:rgba(20,20,32,.58);border-color:rgba(255,255,255,.09)}
-.dark .action-btn{color:#b8a6b9}.dark .action-btn:hover{background:rgba(255,255,255,.1);color:#f2bcd4}
-.dark .text-center{color:#c9bdcf!important}
-@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.empty-state{padding:38px 20px;text-align:center;border:1px solid rgba(255,255,255,.8);border-radius:22px;background:var(--surface);color:#887b89;box-shadow:var(--shadow)}
+.empty-state .material-icons{display:block;font-size:27px;color:#c18aa4;margin-bottom:10px}
+.empty-state strong{display:block;color:#594754;font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;font-weight:400;margin-bottom:6px}
+.empty-state p{font-size:.85rem;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;padding:12px 18px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(45,35,48,.9);color:#fff;font-size:.84rem;box-shadow:0 10px 30px rgba(0,0,0,.18);backdrop-filter:blur(18px);animation:toastIn .22s ease}
+body.dark{color:#eee7f0;color-scheme:dark;background:radial-gradient(ellipse at 8% 0%,rgba(94,59,89,.35),transparent 38%),radial-gradient(ellipse at 94% 18%,rgba(51,68,111,.3),transparent 37%),linear-gradient(145deg,#0e111b 0%,#171827 58%,#211925 100%)}
+.dark .background-wrapper{background:radial-gradient(ellipse at 50% 0%,rgba(140,103,145,.12),transparent 62%)}
+.dark .brand-mark{color:#b99bad}.dark h1{color:#f0cadb}.dark .intro p{color:#a69aaa}
+.dark .back-btn,.dark .theme-toggle{color:#e6c1d1;background:rgba(38,37,53,.68);border-color:rgba(255,255,255,.1);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.dark .back-btn:hover,.dark .theme-toggle:hover{background:rgba(57,49,70,.86)}
+.dark .toolbar{background:rgba(31,31,47,.68);border-color:rgba(255,255,255,.1);box-shadow:0 18px 48px rgba(0,0,0,.2)}
+.dark .search-field .material-icons{color:#a995ac}.dark .search-bar input{color:#f0eaf2}.dark .search-bar input::placeholder{color:#92899c}
+.dark .search-bar button{background:linear-gradient(135deg,#a16b8c,#756b9b);border-color:rgba(255,255,255,.1);box-shadow:0 5px 15px rgba(0,0,0,.2)}
+.dark .search-bar button[aria-pressed=true]{background:linear-gradient(135deg,#756384,#5e6085)}
+.dark .results-meta{color:#92899b}.dark .results-meta strong{color:#d7c4d4}
+.dark .quote-card{background:rgba(34,34,51,.68);border-color:rgba(255,255,255,.09);box-shadow:0 13px 34px rgba(0,0,0,.2)}
+.dark .quote-card:hover{border-color:rgba(235,190,214,.2);box-shadow:0 17px 40px rgba(0,0,0,.28)}
+.dark .quote-card:before{color:rgba(229,164,198,.18)}.dark .quote-text{color:#f0dfe9}
+.dark .language{color:#b19bad}.dark .actions{background:rgba(18,19,31,.58);border-color:rgba(255,255,255,.08)}
+.dark .action-btn{color:#b5a6b9}.dark .action-btn:hover{background:rgba(255,255,255,.1);color:#f0bfd5}.dark .action-btn.is-favorite{color:#f09ab9}
+.dark .empty-state{background:rgba(34,34,51,.68);border-color:rgba(255,255,255,.09);color:#b5a9bb}.dark .empty-state strong{color:#f0dfe9}.dark .empty-state .material-icons{color:#d394b2}
+@keyframes cardIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(max-width:600px){
-.content-wrapper{padding:18px 0 36px}.container{width:calc(100% - 28px)}
-.header{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-bottom:24px}
-h1{font-size:clamp(1.12rem,5vw,1.5rem);white-space:normal}
-.back-btn{padding:9px 11px;font-size:.8rem;gap:4px}.back-btn .material-icons{font-size:18px}
-.theme-toggle{width:40px;height:40px}.header:after{margin-top:5px}
-.search-bar{gap:6px;padding:7px;border-radius:17px;margin-bottom:16px}
-.search-bar input{padding:10px 8px;font-size:.88rem}
-.search-bar button{padding:10px 12px;font-size:.8rem;border-radius:12px}
-.quote-card{padding:19px 17px 15px;margin-bottom:11px;border-radius:19px}
-.quote-card p:first-child{padding-right:0;font-size:1.13rem;line-height:1.5;margin-bottom:14px}
-.actions{position:static;display:inline-flex;margin-top:1px;padding:3px;gap:4px}
-.action-btn{width:36px;height:36px}.quote-card .language{font-size:.7rem}
+.content-wrapper{padding:15px 0 max(30px,env(safe-area-inset-bottom))}.container{width:calc(100% - 28px)}
+.header{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;margin-bottom:23px}
+.back-btn{width:40px;height:40px;padding:0;font-size:0;gap:0}.back-btn .material-icons{font-size:20px}
+.theme-toggle{width:40px;height:40px}
+h1{font-size:clamp(1.42rem,6vw,1.8rem)}
+.intro{margin-bottom:21px}.intro p{font-size:.83rem;margin-top:7px}
+.toolbar{padding:8px;border-radius:19px;margin-bottom:14px}
+.search-row{gap:5px}.search-field{padding:0 7px;gap:6px}.search-bar input{font-size:.87rem;padding:11px 0}
+.search-bar button{padding:10px 12px;font-size:.78rem;border-radius:12px}
+.results-meta{padding:9px 4px 1px;font-size:.7rem}
+#quotes{gap:10px}
+.quote-card{padding:19px 16px 14px;border-radius:19px}
+.quote-text{padding:7px 0 0 2px;font-size:1.12rem;line-height:1.52}
+.quote-footer{margin-top:13px;align-items:center}
+.actions{gap:3px}.action-btn{width:36px;height:36px}
 }
-@media(max-width:360px){.back-btn{font-size:0;padding:9px}.back-btn .material-icons{font-size:20px}h1{font-size:1.08rem}.search-bar button{padding:10px}.quote-card{padding:17px 14px}}
+@media(max-width:350px){.container{width:calc(100% - 22px)}.search-bar button{padding:9px 10px}.quote-card{padding:17px 14px 13px}.quote-text{font-size:1.06rem}}
+@media(hover:none){.quote-card:hover,.back-btn:hover,.theme-toggle:hover{transform:none;box-shadow:inherit}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 
 
-    <div class="background-wrapper"></div>
-    <div class="content-wrapper">
+    <div class="background-wrapper" aria-hidden="true"></div>
+    <main class="content-wrapper">
         <div class="container">
-            <div class="header">
-                <a href="https://zarnal.github.io/ZARNAL/zrnl" class="back-btn" aria-label="Go back to homepage">
-                    <span class="material-icons">arrow_back</span> Back
+            <header class="header">
+                <a href="https://zarnal.github.io/ZARNAL/zrnl" class="back-btn" aria-label="Back to home">
+                    <span class="material-icons" aria-hidden="true">arrow_back</span>
                 </a>
-                <h1>Love, in little words</h1>
-                <button class="theme-toggle" aria-label="Toggle dark mode">
-                    <span class="material-icons">dark_mode</span>
+                <div class="brand">
+                    <span class="brand-mark">A little collection</span>
+                    <h1>Love, in little words</h1>
+                </div>
+                <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+                    <span class="material-icons" aria-hidden="true">dark_mode</span>
                 </button>
-            </div>
-            <div class="search-bar">
-                <input type="text" id="search" placeholder="Search quotes or languages..." aria-label="Search quotes">
-                <button id="toggle-favorites" aria-label="Show favorite quotes">Favorites</button>
-            </div>
-            <div id="quotes"></div>
+            </header>
+            <section class="intro" aria-label="Introduction">
+                <p>Small words. Soft moments. Feelings worth keeping.</p>
+            </section>
+            <section class="toolbar search-bar" aria-label="Find quotes">
+                <div class="search-row">
+                    <label class="search-field" for="search">
+                        <span class="material-icons" aria-hidden="true">search</span>
+                        <input type="search" id="search" placeholder="Find a quote or language…" autocomplete="off" aria-label="Search quotes">
+                    </label>
+                    <button id="toggle-favorites" type="button" aria-label="Show favorite quotes" aria-pressed="false">♡ Favorites</button>
+                </div>
+                <div class="results-meta"><span id="results-count">All quotes</span><strong id="view-label">THE COLLECTION</strong></div>
+            </section>
+            <section id="quotes" aria-live="polite" aria-label="Quotes"></section>
         </div>
-    </div>
+    </main>
 
     <script>
         // State
         const embeddedQuotes = [{"language":"English","quote":"You had me at hello 😘"},{"language":"English","quote":"Is your name Wi-Fi? I’m feeling a connection 📶"},{"language":"English","quote":"Do you have a map? I’m lost in your eyes 🗺️"},{"language":"English","quote":"If I could rearrange the alphabet, I’d put U and I together 🔠"},{"language":"English","quote":"Are you a magician? Everyone disappears when you’re around ✨"},{"language":"English","quote":"Is it hot in here, or is it just you? 🔥"},{"language":"English","quote":"I’m not a photographer, but I picture us together 📸"},{"language":"English","quote":"Your smile’s a black hole, pulling me in 🌌"},{"language":"English","quote":"Love at first sight, or should I walk by again? 😍"},{"language":"English","quote":"If I were a cat, I’d spend all nine lives with you 🐾"},{"language":"English","quote":"You’ve been running through my mind all day 🏃‍♂️"},{"language":"English","quote":"Are you French? Because *Eiffel* for you 🗼"},{"language":"English","quote":"I’m a snowflake, and I’ve fallen for you ❄️"},{"language":"English","quote":"Your eyes are an ocean, I’m lost at sea 🌊"},{"language":"English","quote":"Is your heart a prison? I’m ready to be locked up 🔒"},{"language":"English","quote":"You’re a dictionary, adding meaning to my life 📖"},{"language":"English","quote":"If you were a vegetable, you’d be a *cute-cumber* 🥒"},{"language":"English","quote":"I’m no mathematician, but I can add us together ➕"},{"language":"English","quote":"Are you a star? You light up my night 🌟"},{"language":"English","quote":"My heart says it’s you or nobody 💖"},{"language":"English","quote":"Got a Band-Aid? I scraped my knee falling for you 🩹"},{"language":"English","quote":"You’re a thief, you stole my heart 💰"},{"language":"English","quote":"If kisses were snowflakes, I’d send a blizzard ❄️"},{"language":"English","quote":"Are you an angel? Heaven’s missing one 😇"},{"language":"English","quote":"I’d never play chess with you; I’d hate to check you ♟️"},{"language":"English","quote":"Your name’s Google? You’re everything I search for 🔍"},{"language":"English","quote":"I’m not drunk, just intoxicated by you 🍷"},{"language":"English","quote":"You’re so sweet, you’re giving me a toothache 🍬"},{"language":"English","quote":"A star for every thought of you? I’d have a galaxy 🌠"},{"language":"English","quote":"Are you a loan? You’ve got my interest 💸"},{"language":"English","quote":"Your smile wakes me up, no coffee needed ☕"},{"language":"English","quote":"You’re the spark my heart’s been waiting for ⚡️"},{"language":"English","quote":"If love’s a crime, I’d serve life for you 🚨"},{"language":"English","quote":"You’re my favorite distraction 😜"},{"language":"English","quote":"Is your heart a museum? It’s a work of art 🎨"},{"language":"English","quote":"You’re a melody stuck in my head 🎶"},{"language":"English","quote":"My heart’s GPS leads to you 📍"},{"language":"English","quote":"You’re a sparkler in my dull world 🎇"},{"language":"English","quote":"Are you a book? I can’t stop reading you 📚"},{"language":"English","quote":"Your laugh’s my favorite song 🎵"},{"language":"English","quote":"I’d climb mountains just for your smile 🏔️"},{"language":"English","quote":"You’re the cherry on my sundae 🍒"},{"language":"English","quote":"My heart’s a puzzle, you’re the missing piece 🧩"},{"language":"English","quote":"You’re a sunrise in my darkest days 🌅"},{"language":"English","quote":"Are you a dream? I don’t want to wake up 😴"},{"language":"English","quote":"Your eyes twinkle brighter than stars ✨"},{"language":"English","quote":"I’d pause my game for you 🎮"},{"language":"English","quote":"You’re the sugar in my tea 🍵"},{"language":"English","quote":"My heart beats your name 🥁"},{"language":"English","quote":"You’re my happy ending 📖"},{"language":"Hindi","quote":"Tumhari muskaan meri duniya roshan karti hai 😊"},{"language":"Hindi","quote":"Kya tum Wi-Fi ho? Mujhe connection lag raha hai 📶"},{"language":"Hindi","quote":"Tumhari aankhon mein doob jana chahta hoon 🌊"},{"language":"Hindi","quote":"Dil se dil ka safar tumse shuru hota hai 💖"},{"language":"Hindi","quote":"Tum mere dil ka password ho 🔒"},{"language":"Hindi","quote":"Kya tum jadoogar ho? Sab gayab ho jate hain ✨"},{"language":"Hindi","quote":"Tum itni sundar ho, dil sambhalta nahi 😍"},{"language":"Hindi","quote":"Teri ek ada pe main fida ho gaya 😘"},{"language":"Hindi","quote":"Tum meri subah ki wajah ho ☀️"},{"language":"Hindi","quote":"Kya tum chand se utri ho? Itni chamak! 🌙"},{"language":"Hindi","quote":"Tera naam meri har dua mein hai 🙏"},{"language":"Hindi","quote":"Tum meri dhadkan ban gaye ho ❤️"},{"language":"Hindi","quote":"Ek muskaan de do, dil free mein le lo 😜"},{"language":"Hindi","quote":"Tumhari aankhein samundar, main tairna nahi janta 🌊"},{"language":"Hindi","quote":"Tera chehra kitna pyara, dil harta hai 😊"},{"language":"Hindi","quote":"Tum meri sapno ki shehzadi ho 👑"},{"language":"Hindi","quote":"Dil ka button sirf tum dabati ho 🎛️"},{"language":"Hindi","quote":"Tum meri zindagi ka Wi-Fi ho 📡"},{"language":"Hindi","quote":"Teri baaton mein jadoo, dil chura leti ho 🪄"},{"language":"Hindi","quote":"Tum chhoti si baat, meri badi wajah ho 💞"},{"language":"Hindi","quote":"Tera hasna meri zindagi ka playlist hai 🎶"},{"language":"Hindi","quote":"Tum meri coffee, subah tumse shuru hoti hai ☕"},{"language":"Hindi","quote":"Teri jhalak se dil ka current lagta hai ⚡️"},{"language":"Hindi","quote":"Tum meri love story ka hero/heroine ho 🎬"},{"language":"Hindi","quote":"Tera naam meri saans mein hai 🌬️"},{"language":"Hindi","quote":"Tum mere dil ka Google ho 🔍"},{"language":"Hindi","quote":"Teri muskaan meri battery charge karti hai 🔋"},{"language":"Hindi","quote":"Tum mere dil ke VIP ho 🎟️"},{"language":"Hindi","quote":"Teri baatein meri zindagi ka music hain 🎵"},{"language":"Hindi","quote":"Tum se har din Valentine’s Day hai 💝"},{"language":"Hindi","quote":"Tera chehra meri zindagi ka wallpaper hai 🖼️"},{"language":"Hindi","quote":"Tum meri zindagi ka ek hi solution ho 🧩"},{"language":"Hindi","quote":"Teri aankhon ka nasha chadh gaya hai 🍷"},{"language":"Hindi","quote":"Tum meri wajah se dil dhadakta hai 🥁"},{"language":"Hindi","quote":"Teri ek smile meri duniya badal deti hai 🌍"},{"language":"Hindi","quote":"Tum meri zindagi ki selfie ho 📸"},{"language":"Hindi","quote":"Tera naam meri har khushi ka raaz hai 😊"},{"language":"Hindi","quote":"Tum mere dil ka trending topic ho 📈"},{"language":"Hindi","quote":"Teri baaton se dil ka signal full ho jata hai 📡"},{"language":"Hindi","quote":"Tum meri zindagi ka filter ho, sab sundar lagta hai 🖌️"},{"language":"Hindi","quote":"Teri aankhein meri favorite story hain 📖"},{"language":"Hindi","quote":"Tum mere dil ka screenshot ho 📷"},{"language":"Hindi","quote":"Tera hasna meri zindagi ka highlight hai 🌟"},{"language":"Hindi","quote":"Tum meri wajah se har pal pyara hai ⏰"},{"language":"Hindi","quote":"Teri muskaan meri zindagi ka emoji hai 😊"},{"language":"Hindi","quote":"Tum mere dil ka notification ho 🔔"},{"language":"Hindi","quote":"Teri baatein meri zindagi ka status hain 📱"},{"language":"Hindi","quote":"Tum meri zindagi ka perfect shot ho 🎥"},{"language":"Hindi","quote":"Tera chehra meri har dua ka jawab hai 🙏"},{"language":"Hindi","quote":"Tum mere dil kaVol forever hashtag ho #️⃣"}];
         let quotes = embeddedQuotes.slice();
         let favorites = [];
-        try { favorites = JSON.parse(localStorage.getItem('favorites') || '[]') || []; } catch (e) { favorites = []; }
+        try {
+            const stored = JSON.parse(localStorage.getItem('favorites') || '[]');
+            favorites = Array.isArray(stored) ? stored.filter(item => typeof item === 'string') : [];
+        } catch (e) { favorites = []; }
         let showFavorites = false;
 
-        // DOM Elements
         const quotesContainer = document.getElementById('quotes');
         const searchInput = document.getElementById('search');
         const favoritesBtn = document.getElementById('toggle-favorites');
         const themeToggle = document.querySelector('.theme-toggle');
+        const resultsCount = document.getElementById('results-count');
+        const viewLabel = document.getElementById('view-label');
 
-        // Show toast notification
         function showToast(message) {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
             const toast = document.createElement('div');
             toast.className = 'toast';
+            toast.setAttribute('role', 'status');
             toast.textContent = message;
             document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 1500);
+            window.setTimeout(() => toast.remove(), 1700);
         }
 
-        // Create falling heart animations
-        function createHeart() {
-            const heart = document.createElement('div');
-            heart.className = 'heart';
-            heart.innerHTML = '♥';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
-            document.body.appendChild(heart);
-            setTimeout(() => heart.remove(), 7000);
+        function saveFavorites() {
+            try { localStorage.setItem('favorites', JSON.stringify(favorites)); }
+            catch (e) { showToast('Favorites could not be saved on this device'); }
         }
-        // Falling-heart loop removed for a calmer, distraction-free experience.
 
-        // Toggle dark mode
-        function toggleDarkMode() {
-            const isDark = document.body.classList.toggle('dark');
-            themeToggle.innerHTML = '<span class="material-icons">' + (isDark ? 'light_mode' : 'dark_mode') + '</span>';
+        function setTheme(isDark) {
+            document.body.classList.toggle('dark', isDark);
+            themeToggle.innerHTML = '<span class="material-icons" aria-hidden="true">' + (isDark ? 'light_mode' : 'dark_mode') + '</span>';
             themeToggle.setAttribute('aria-pressed', String(isDark));
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light appearance' : 'Switch to dark appearance');
             try { localStorage.setItem('darkMode', String(isDark)); } catch (e) {}
         }
 
-        // Load initial dark mode state
-        window.onload = () => {
-            const savedTheme = (() => { try { return localStorage.getItem('darkMode'); } catch (e) { return null; } })();
-            if (savedTheme === 'true') document.body.classList.add('dark');
-            themeToggle.innerHTML = '<span class="material-icons">' + (document.body.classList.contains('dark') ? 'light_mode' : 'dark_mode') + '</span>';
-            themeToggle.setAttribute('aria-pressed', String(document.body.classList.contains('dark')));
-            renderQuotes();
-        };
+        function toggleDarkMode() {
+            setTheme(!document.body.classList.contains('dark'));
+        }
 
-        // Render quotes
+        async function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+            const helper = document.createElement('textarea');
+            helper.value = text;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'fixed';
+            helper.style.opacity = '0';
+            document.body.appendChild(helper);
+            helper.select();
+            const copied = document.execCommand('copy');
+            helper.remove();
+            if (!copied) throw new Error('Copy unavailable');
+        }
+
+        function createActionButton(action, icon, label, quote, active) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'action-btn' + (active ? ' is-favorite' : '');
+            button.dataset.action = action;
+            button.dataset.quote = quote;
+            button.setAttribute('aria-label', label);
+            if (action === 'favorite') button.setAttribute('aria-pressed', String(!!active));
+            const glyph = document.createElement('span');
+            glyph.className = 'material-icons';
+            glyph.setAttribute('aria-hidden', 'true');
+            glyph.textContent = icon;
+            button.appendChild(glyph);
+            return button;
+        }
+
         function renderQuotes() {
-            quotesContainer.innerHTML = '';
-            const filteredQuotes = showFavorites
-                ? quotes.filter(q => favorites.includes(q.quote))
-                : quotes.filter(q =>
-                      q.quote.toLowerCase().includes(searchInput.value.toLowerCase()) ||
-                      q.language.toLowerCase().includes(searchInput.value.toLowerCase())
-                  );
+            const term = searchInput.value.trim().toLocaleLowerCase();
+            const filtered = quotes.filter(q => {
+                const matchesSearch = q.quote.toLocaleLowerCase().includes(term) || q.language.toLocaleLowerCase().includes(term);
+                const matchesFavorite = !showFavorites || favorites.includes(q.quote);
+                return matchesSearch && matchesFavorite;
+            });
 
-            if (filteredQuotes.length === 0) {
-                quotesContainer.innerHTML = `<p class="text-center" style="color: ${document.body.classList.contains('dark') ? '#bbb' : '#666'}">
-                    ${showFavorites ? 'No favorite quotes found.' : 'No matching quotes found.'}
-                </p>`;
+            quotesContainer.replaceChildren();
+            resultsCount.textContent = filtered.length + (filtered.length === 1 ? ' quote' : ' quotes');
+            viewLabel.textContent = showFavorites ? 'SAVED FAVORITES' : 'THE COLLECTION';
+            favoritesBtn.textContent = showFavorites ? '♡ All quotes' : '♡ Favorites';
+            favoritesBtn.setAttribute('aria-pressed', String(showFavorites));
+            favoritesBtn.setAttribute('aria-label', showFavorites ? 'Show all quotes' : 'Show favorite quotes');
+
+            if (!filtered.length) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-state';
+                const icon = document.createElement('span');
+                icon.className = 'material-icons';
+                icon.textContent = showFavorites ? 'favorite_border' : 'search_off';
+                const heading = document.createElement('strong');
+                heading.textContent = showFavorites ? 'Nothing saved just yet' : 'No matching words';
+                const detail = document.createElement('p');
+                detail.textContent = showFavorites ? 'Tap the heart on a quote to keep it close.' : 'Try another word or language.';
+                empty.append(icon, heading, detail);
+                quotesContainer.appendChild(empty);
                 return;
             }
 
-            filteredQuotes.forEach((q, i) => {
-                const card = document.createElement('div');
+            filtered.forEach(q => {
+                const isFavorite = favorites.includes(q.quote);
+                const card = document.createElement('article');
                 card.className = 'quote-card';
-                card.innerHTML = `
-                    <p>"${q.quote}"</p>
-                    <p class="language">— ${q.language}</p>
-                    <div class="actions">
-                        <button class="action-btn favorite-btn" data-quote="${q.quote}" aria-label="${favorites.includes(q.quote) ? 'Remove from' : 'Add to'} favorites">
-                            <span class="material-icons">${favorites.includes(q.quote) ? 'favorite' : 'favorite_border'}</span>
-                        </button>
-                        <button class="action-btn share-btn" data-quote="${q.quote}" aria-label="Share quote">
-                            <span class="material-icons">share</span>
-                        </button>
-                        <button class="action-btn copy-btn" data-quote="${q.quote}" aria-label="Copy quote">
-                            <span class="material-icons">content_copy</span>
-                        </button>
-                    </div>
-                `;
+
+                const quoteText = document.createElement('p');
+                quoteText.className = 'quote-text';
+                quoteText.textContent = q.quote;
+
+                const footer = document.createElement('div');
+                footer.className = 'quote-footer';
+                const language = document.createElement('p');
+                language.className = 'language';
+                language.textContent = q.language;
+
+                const actions = document.createElement('div');
+                actions.className = 'actions';
+                actions.append(
+                    createActionButton('favorite', isFavorite ? 'favorite' : 'favorite_border', isFavorite ? 'Remove from favorites' : 'Add to favorites', q.quote, isFavorite),
+                    createActionButton('share', 'ios_share', 'Share quote', q.quote, false),
+                    createActionButton('copy', 'content_copy', 'Copy quote', q.quote, false)
+                );
+                footer.append(language, actions);
+                card.append(quoteText, footer);
                 quotesContainer.appendChild(card);
-            });
-
-            // Add event listeners for buttons
-            document.querySelectorAll('.favorite-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const quote = btn.dataset.quote;
-                    if (favorites.includes(quote)) {
-                        favorites = favorites.filter(f => f !== quote);
-                        showToast('Removed from favorites');
-                    } else {
-                        favorites.push(quote);
-                        showToast('Added to favorites');
-                    }
-                    localStorage.setItem('favorites', JSON.stringify(favorites));
-                    renderQuotes();
-                });
-            });
-
-            document.querySelectorAll('.copy-btn').forEach(btn => {
-                btn.addEventListener('click', async () => {
-                    try {
-                        await navigator.clipboard.writeText(btn.dataset.quote);
-                        btn.innerHTML = '<span class="material-icons">check</span>';
-                        showToast('Quote copied!');
-                        setTimeout(() => btn.innerHTML = '<span class="material-icons">content_copy</span>', 1500);
-                    } catch (err) {
-                        console.error('Copy failed:', err);
-                        showToast('Copy failed!');
-                    }
-                });
-            });
-
-            document.querySelectorAll('.share-btn').forEach(btn => {
-                btn.addEventListener('click', async () => {
-                    const quote = btn.dataset.quote;
-                    try {
-                        if (navigator.share) {
-                            await navigator.share({ title: 'Romantic Love Quote', text: quote });
-                            btn.innerHTML = '<span class="material-icons">check</span>';
-                            showToast('Quote shared!');
-                            setTimeout(() => btn.innerHTML = '<span class="material-icons">share</span>', 1500);
-                        } else {
-                            await navigator.clipboard.writeText(quote);
-                            btn.innerHTML = '<span class="material-icons">check</span>';
-                            showToast('Quote copied!');
-                            setTimeout(() => btn.innerHTML = '<span class="material-icons">share</span>', 1500);
-                        }
-                    } catch (err) {
-                        console.error('Share failed:', err);
-                        showToast('Share failed!');
-                    }
-                });
             });
         }
 
-        // All quotes are embedded in this HTML; no external sheet/API request is needed.
-
-        // Event listeners
+        themeToggle.addEventListener('click', toggleDarkMode);
         searchInput.addEventListener('input', renderQuotes);
         favoritesBtn.addEventListener('click', () => {
             showFavorites = !showFavorites;
-            favoritesBtn.textContent = showFavorites ? 'All Quotes' : 'Favorites';
-            favoritesBtn.setAttribute('aria-label', showFavorites ? 'Show all quotes' : 'Show favorite quotes');
             renderQuotes();
         });
-        themeToggle.addEventListener('click', toggleDarkMode);
-        // Initialize from embedded quote data
+
+        quotesContainer.addEventListener('click', async event => {
+            const button = event.target.closest('button[data-action]');
+            if (!button) return;
+            const quote = button.dataset.quote;
+            const action = button.dataset.action;
+
+            if (action === 'favorite') {
+                favorites = favorites.includes(quote) ? favorites.filter(item => item !== quote) : [...favorites, quote];
+                saveFavorites();
+                renderQuotes();
+                showToast(favorites.includes(quote) ? 'Saved to favorites' : 'Removed from favorites');
+                return;
+            }
+
+            if (action === 'copy') {
+                try { await copyText(quote); showToast('Quote copied'); }
+                catch (e) { showToast('Could not copy this quote'); }
+                return;
+            }
+
+            if (action === 'share') {
+                try {
+                    if (navigator.share) await navigator.share({ title: 'A little love quote', text: quote });
+                    else { await copyText(quote); showToast('Quote copied to share'); return; }
+                    showToast('Ready to share');
+                } catch (e) {
+                    if (e.name !== 'AbortError') showToast('Sharing is unavailable right now');
+                }
+            }
+        });
+
+        const savedTheme = (() => { try { return localStorage.getItem('darkMode'); } catch (e) { return null; } })();
+        setTheme(savedTheme === 'true');
         renderQuotes();
 </script>
