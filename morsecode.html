@@ -2,222 +2,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Morse Atelier — ZARNAL</title>
     <style>
-:root{color-scheme:light;--ink:#202124;--muted:#85858d;--surface:rgba(255,255,255,.76);--surface-strong:rgba(255,255,255,.9);--stroke:rgba(255,255,255,.9);--accent:#e46b98;--accent-deep:#c94f80;--field:rgba(247,247,250,.88);--shadow:0 28px 80px rgba(34,34,54,.10)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;padding:26px 18px;display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 10% 0%,#fce8f0 0,transparent 38%),radial-gradient(ellipse at 100% 100%,#e9edfb 0,transparent 40%),#f5f5f7;transition:background .35s,color .35s}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.3),transparent 45%,rgba(255,255,255,.18))}
-body.dark-mode{color:#f5f5f7;color-scheme:dark;background:radial-gradient(ellipse at 8% 0%,rgba(80,49,91,.48),transparent 38%),radial-gradient(ellipse at 100% 100%,rgba(37,61,104,.52),transparent 42%),#101522}
-.container{position:relative;width:min(100%,540px);padding:30px clamp(20px,5vw,38px) 34px;margin:auto;border:1px solid var(--stroke);border-radius:30px;background:var(--surface);box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.85);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);animation:enter .5s ease-out both}
-body.dark-mode .container{--surface:rgba(25,30,47,.76);--surface-strong:rgba(31,37,56,.92);--stroke:rgba(255,255,255,.11);--field:rgba(255,255,255,.055);--shadow:0 30px 90px rgba(0,0,0,.34);box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.09)}
-@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.container>div:first-child{display:flex;align-items:center;justify-content:space-between;margin:0 0 30px!important}
-button{font-family:inherit;cursor:pointer;transition:transform .18s ease,background .2s ease,box-shadow .2s ease}
-button:active{transform:scale(.97)}
-.back-button{display:inline-flex;align-items:center;gap:5px;padding:9px 13px;margin:0 0 0 0!important;border:1px solid rgba(120,120,130,.12);border-radius:999px;background:rgba(255,255,255,.58);color:#55545c;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.035)}
-.back-button:before{content:"";width:8px;height:8px;border-left:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);margin-right:1px}
-body.dark-mode .back-button{color:#e7e7ee;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.09)}
-.theme-toggle{display:flex;align-items:center;margin:0!important}
-.toggle-switch{position:relative;display:flex;align-items:center;justify-content:space-between;width:54px;height:31px;padding:0 7px;border:1px solid rgba(120,120,130,.12);border-radius:30px;background:rgba(120,120,130,.13);cursor:pointer;backdrop-filter:blur(12px)}
-.toggle-switch:before{content:"";position:absolute;left:2px;top:2px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.16);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.toggle-switch .sun,.toggle-switch .moon{z-index:1;font-size:12px;line-height:1}
-input[type=checkbox]:checked+.toggle-switch:before{transform:translateX(23px);background:#d8d9f5}
-input[type=checkbox]{position:absolute;width:1px;height:1px;opacity:0}
-input[type=checkbox]:focus-visible+.toggle-switch{outline:3px solid rgba(228,107,152,.35);outline-offset:3px}
-h1{margin:0;text-align:center;font-size:clamp(30px,7vw,38px);line-height:1.12;font-weight:700;letter-spacing:-1.55px;color:var(--ink)}
-body.dark-mode h1{color:#f5f5f7}
-.container:has(h1):after{content:"Translate between text and Morse code";display:block;margin:9px 0 28px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.005em}
-.dropdown{position:relative;display:flex;align-items:center;gap:9px;margin:0 0 26px}
-.dropdown select{appearance:none;min-width:0;flex:1;height:49px;padding:0 42px 0 15px;border:1px solid rgba(120,120,130,.13);border-radius:14px;background:var(--surface-strong);color:inherit;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.025);outline:none;cursor:pointer}
-.dropdown:after{content:"";position:absolute;right:75px;top:19px;width:7px;height:7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);pointer-events:none}
-.dropdown select:focus,textarea:focus{border-color:rgba(228,107,152,.65);box-shadow:0 0 0 4px rgba(228,107,152,.12)}
-.swap-button{flex:0 0 49px;width:49px;height:49px;padding:0;border:1px solid rgba(228,107,152,.18);border-radius:14px;background:rgba(228,107,152,.11);display:grid;place-items:center;box-shadow:none}
-.swap-button:hover{background:rgba(228,107,152,.18)}
-.swap-button svg{width:20px;height:20px;fill:var(--accent-deep)}
-body.dark-mode .swap-button{background:rgba(236,139,179,.12);border-color:rgba(236,139,179,.16)}
-body.dark-mode .swap-button svg{fill:#f09abb}
-.converter{display:flex;flex-direction:column}
-.section{margin:0}
-h2{margin:0 0 10px;color:var(--ink);font-size:14px;font-weight:650;letter-spacing:-.1px}
-body.dark-mode h2{color:#ededf3}
-textarea{display:block;width:100%;height:124px;min-height:110px;padding:15px 16px;border:1px solid rgba(120,120,130,.12);border-radius:15px;background:var(--field);color:inherit;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;resize:vertical;outline:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.018);transition:border .2s,box-shadow .2s,background .2s}
-textarea::placeholder{color:#a0a0a8}
-body.dark-mode textarea::placeholder{color:#858b9c}
-#textToMorseSection textarea+textarea,#morseToTextSection textarea+textarea{margin-top:10px;background:rgba(232,229,239,.48)}
-body.dark-mode #textToMorseSection textarea+textarea,body.dark-mode #morseToTextSection textarea+textarea{background:rgba(139,147,180,.09)}
-.copy-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:13px;padding:12px 18px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:14px;font-weight:650;letter-spacing:.005em;box-shadow:0 5px 13px rgba(201,79,128,.18)}
-.copy-button:hover{background:var(--accent-deep);box-shadow:0 7px 17px rgba(201,79,128,.22)}
-.copy-button:after{content:"";width:13px;height:13px;border:1.5px solid currentColor;border-radius:3px;box-shadow:3px -3px 0 -1px var(--accent);transform:translate(1px,1px)}
-.copy-button.copied{background:#30a879;box-shadow:0 5px 14px rgba(48,168,121,.18)}
-.copy-button.copied:after{content:"✓";width:auto;height:auto;border:0;box-shadow:none;transform:none}
-/* Midnight blue + rose pink dark appearance */
-body.dark-mode{color:#f7f4fb;background:radial-gradient(ellipse at 12% 5%,rgba(236,91,157,.20),transparent 34%),radial-gradient(ellipse at 92% 88%,rgba(69,111,196,.24),transparent 40%),linear-gradient(145deg,#080f20 0%,#101a35 48%,#17152e 100%)}
-body.dark-mode .container{--surface:rgba(18,29,54,.76);--surface-strong:rgba(24,38,67,.88);--stroke:rgba(167,190,255,.15);--field:rgba(10,20,42,.62);--shadow:0 28px 85px rgba(0,0,0,.42);background:linear-gradient(145deg,rgba(27,43,74,.78),rgba(16,25,48,.78));border-color:rgba(175,194,255,.16);box-shadow:0 28px 85px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.10),0 0 38px rgba(83,111,190,.08)}
-body.dark-mode h1{background:linear-gradient(105deg,#ff9bc4 0%,#f276ad 45%,#b5a7ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
-body.dark-mode .container:has(h1):after{color:#a9b4cf}
-body.dark-mode .back-button{background:rgba(120,151,211,.10);color:#e8edff;border-color:rgba(173,193,255,.15);box-shadow:0 4px 15px rgba(0,0,0,.12)}
-body.dark-mode .toggle-switch{background:rgba(234,115,171,.15);border-color:rgba(255,160,202,.2)}
-body.dark-mode .toggle-switch:before{background:linear-gradient(145deg,#ffc0dc,#ed78ad);box-shadow:0 2px 12px rgba(242,111,170,.35)}
-body.dark-mode input[type=checkbox]:checked+.toggle-switch:before{background:linear-gradient(145deg,#ffc4df,#ed8ab8)}
-body.dark-mode .dropdown select{background:rgba(20,35,64,.92);border-color:rgba(164,187,255,.16);color:#f5f3fb;box-shadow:0 5px 18px rgba(0,0,0,.12)}
-body.dark-mode .dropdown:after{border-color:#f39ac0}
-body.dark-mode .swap-button{background:linear-gradient(145deg,rgba(232,111,166,.22),rgba(119,126,211,.2));border-color:rgba(245,151,194,.24);box-shadow:0 7px 20px rgba(0,0,0,.15)}
-body.dark-mode .swap-button svg{fill:#ff9fc7}
-body.dark-mode h2{color:#f7eaf3}
-body.dark-mode textarea{background:rgba(8,18,39,.68);border-color:rgba(163,185,245,.16);color:#f8f5fc;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
-body.dark-mode textarea:focus{border-color:rgba(246,137,185,.7);box-shadow:0 0 0 4px rgba(236,105,165,.14),0 5px 20px rgba(0,0,0,.12)}
-body.dark-mode textarea::placeholder{color:#8998b7}
-body.dark-mode #textToMorseSection textarea+textarea,body.dark-mode #morseToTextSection textarea+textarea{background:rgba(39,35,68,.62);border-color:rgba(207,155,222,.15)}
-body.dark-mode .copy-button{background:linear-gradient(105deg,#ee78aa,#cf6da9);color:#fff;box-shadow:0 8px 22px rgba(225,91,157,.23)}
-body.dark-mode .copy-button:hover{background:linear-gradient(105deg,#fa8dbb,#dc7ab7);box-shadow:0 10px 26px rgba(225,91,157,.30)}
-body.dark-mode .copy-button.copied{background:linear-gradient(105deg,#36b889,#55c7a0);box-shadow:0 8px 20px rgba(48,168,121,.2)}
-@media(max-width:480px){body{display:block;padding:12px 10px;padding-top:max(12px,env(safe-area-inset-top))}.container{width:100%;margin:8px auto;padding:22px 17px 24px;border-radius:25px}.container>div:first-child{margin-bottom:25px!important}.container:has(h1):after{margin-bottom:24px}.dropdown{gap:8px;margin-bottom:23px}.dropdown select{height:47px;padding-left:12px;font-size:13px}.dropdown:after{right:69px;top:18px}.swap-button{flex-basis:47px;width:47px;height:47px}textarea{height:116px;min-height:105px;padding:13px 14px;font-size:15px}.copy-button{min-height:46px}}
+:root{color-scheme:light;--ink:#20212a;--muted:#858793;--surface:rgba(255,255,255,.76);--stroke:rgba(255,255,255,.86);--field:rgba(247,247,250,.88);--accent:#e46b98;--accent-deep:#c94f80}
+*{box-sizing:border-box}html{min-height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;padding:24px 16px;display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 10% 0%,#fce8f0,transparent 38%),radial-gradient(ellipse at 100% 100%,#e9edfb,transparent 40%),#f5f5f7;transition:background .3s,color .3s}
+.container{position:relative;width:min(100%,540px);padding:28px clamp(18px,5vw,38px) 26px;margin:auto;border:1px solid var(--stroke);border-radius:30px;background:var(--surface);box-shadow:0 24px 70px rgba(34,34,54,.11),inset 0 1px rgba(255,255,255,.85);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%)}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}button,select,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .16s,background .2s,box-shadow .2s}button:active{transform:scale(.97)}
+.back-button{min-height:44px;display:inline-flex;align-items:center;gap:9px;padding:0 14px;border:1px solid rgba(120,120,130,.13);border-radius:999px;background:rgba(255,255,255,.62);color:#55545c;font-size:13px;font-weight:650}.back-button:before{content:"";width:8px;height:8px;border-left:1.8px solid;border-bottom:1.8px solid;transform:rotate(45deg)}
+.theme-toggle{position:relative;display:flex}.theme-toggle input{position:absolute;width:1px;height:1px;opacity:0}.toggle-switch{position:relative;display:flex;align-items:center;justify-content:space-between;width:58px;height:38px;padding:0 8px;border:1px solid rgba(120,120,130,.13);border-radius:30px;background:rgba(120,120,130,.13);cursor:pointer}.toggle-switch:before{content:"";position:absolute;left:3px;top:3px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0002;transition:transform .24s}.toggle-switch span{z-index:1;font-size:12px}.theme-toggle input:checked+.toggle-switch:before{transform:translateX(20px);background:linear-gradient(145deg,#ffc4df,#ed8ab8)}
+h1{margin:0;text-align:center;font-size:clamp(30px,7vw,39px);line-height:1.12;font-weight:720;letter-spacing:-1.6px}.subtitle{margin:9px 0 27px;text-align:center;color:var(--muted);font-size:13px}
+.dropdown{display:flex;gap:9px;margin-bottom:25px}.select-wrap{position:relative;flex:1;min-width:0}.select-wrap:after{content:"";position:absolute;right:17px;top:19px;width:7px;height:7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);pointer-events:none}.dropdown select{appearance:none;width:100%;height:50px;padding:0 40px 0 15px;border:1px solid #8883;border-radius:14px;background:rgba(255,255,255,.9);color:inherit;font-size:14px;font-weight:620;cursor:pointer}
+.swap-button{flex:0 0 50px;height:50px;border:1px solid #e46b9833;border-radius:14px;background:#e46b981c;display:grid;place-items:center}.swap-button svg{width:21px;height:21px;fill:var(--accent-deep)}
+.section h2{margin:0 0 10px;font-size:14px;font-weight:680}textarea{display:block;width:100%;height:122px;min-height:105px;padding:14px 15px;border:1px solid #8883;border-radius:15px;background:var(--field);color:inherit;font-size:16px;line-height:1.55;resize:vertical;outline:none;transition:border .2s,box-shadow .2s}textarea::placeholder{color:#a0a0a8}textarea+textarea{margin-top:10px;background:rgba(232,229,239,.48)}textarea[readonly]{cursor:text}
+.copy-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:13px;padding:12px 18px;border:0;border-radius:14px;background:var(--accent);color:white;font-size:14px;font-weight:680;box-shadow:0 5px 13px #c94f8030}.copy-button:hover{background:var(--accent-deep)}.copy-button.copied{background:#30a879}.status{min-height:18px;margin:9px 2px 0;color:var(--muted);font-size:12px;text-align:center}
+button:focus-visible,select:focus-visible,textarea:focus-visible,.theme-toggle input:focus-visible+.toggle-switch{outline:3px solid #e46b9860;outline-offset:3px}select:focus,textarea:focus{border-color:#e46b98b3;box-shadow:0 0 0 4px #e46b981f}
+body.dark-mode{color-scheme:dark;color:#f7f4fb;background:radial-gradient(ellipse at 12% 5%,#ec5b9d33,transparent 34%),radial-gradient(ellipse at 92% 88%,#456fc43d,transparent 40%),linear-gradient(145deg,#080f20,#101a35 48%,#17152e)}
+body.dark-mode .container{--surface:rgba(18,29,54,.78);--stroke:rgba(167,190,255,.16);--field:rgba(10,20,42,.65);background:linear-gradient(145deg,#1b2b4ac9,#101930d1);border-color:var(--stroke);box-shadow:0 28px 85px #0006,inset 0 1px #ffffff1a,0 0 38px #536fbe14}
+body.dark-mode h1{background:linear-gradient(105deg,#ff9bc4,#f276ad 45%,#b5a7ff);background-clip:text;-webkit-background-clip:text;color:transparent}body.dark-mode .subtitle,body.dark-mode .status{color:#a9b4cf}body.dark-mode .back-button{background:#7897d31a;color:#e8edff;border-color:#adc1ff26}
+body.dark-mode .toggle-switch{background:#ea73ab26;border-color:#ffa0ca33}body.dark-mode .dropdown select{background:#142340eb;border-color:#a4bbff29;color:#f5f3fb}body.dark-mode .select-wrap:after{border-color:#f39ac0}body.dark-mode .swap-button{background:linear-gradient(145deg,#e86fa638,#777ed133);border-color:#f597c23d}body.dark-mode .swap-button svg{fill:#ff9fc7}body.dark-mode .section h2{color:#f7eaf3}
+body.dark-mode textarea{background:#081227ad;border-color:#a3b9f529;color:#f8f5fc}body.dark-mode textarea+textarea{background:#2723449e;border-color:#cf9bde26}body.dark-mode textarea::placeholder{color:#8998b7}body.dark-mode .copy-button{background:linear-gradient(105deg,#ee78aa,#cf6da9);box-shadow:0 8px 22px #e15b9d3b}body.dark-mode .copy-button:hover{background:linear-gradient(105deg,#fa8dbb,#dc7ab7)}body.dark-mode .copy-button.copied{background:linear-gradient(105deg,#36b889,#55c7a0)}
+@media(max-width:480px){body{display:block;padding:12px 10px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}.container{width:100%;margin:8px auto;padding:21px 16px 22px;border-radius:25px}.topbar{margin-bottom:24px}.dropdown{gap:8px;margin-bottom:22px}.dropdown select,.swap-button{height:49px}.swap-button{flex-basis:49px}textarea{height:116px;padding:13px 14px}.copy-button{min-height:51px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 
 
     <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-            <button class="back-button" onclick="window.location.href='https://zarnal.github.io/ZARNAL/zrnl.html'">Back</button>
-            <div class="theme-toggle">
-                <input type="checkbox" id="theme-switch" onchange="toggleTheme()">
-                <label for="theme-switch" class="toggle-switch">
-                    <span class="sun">☀️</span>
-                    <span class="moon">🌙</span>
-                </label>
-            </div>
-        </div>
-        <h1>Morse Atelier</h1>
-        <div class="dropdown">
-            <select id="conversionType">
-                <option value="textToMorse">Text to Morse Code</option>
-                <option value="morseToText">Morse Code to Text</option>
-            </select>
-            <button class="swap-button" onclick="swapConversionType()">
-                <svg viewBox="0 0 24 24">
-                    <path d="M9 3L5 6.99h3V14h2V6.99h3L9 3zm6 14.01V10h-2v7.01h-3L15 21l4-3.99h-3z"></path>
-                </svg>
-            </button>
-        </div>
-        <div class="converter">
-            <div class="section" id="textToMorseSection">
-                <h2>Write Your Heart</h2>
-                <textarea id="textInput" placeholder="Pour your feelings here..."></textarea>
-                <textarea id="morseOutput" placeholder="Your secret code awaits..."></textarea>
-                <button class="copy-button" onclick="copyToClipboard('morseOutput', this)">Copy Secret Code</button>
-            </div>
-            <div class="section" id="morseToTextSection" style="display: none;">
-                <h2>Decode the Whisper</h2>
-                <textarea id="morseInput" placeholder="Enter the secret code..."></textarea>
-                <textarea id="textOutput" placeholder="The message reveals itself..."></textarea>
-                <button class="copy-button" onclick="copyToClipboard('textOutput', this)">Copy Message</button>
-            </div>
-        </div>
-    </div>
-    <script>
-        const morseCode = {
-            'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',
-            'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',
-            'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',
-            'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',
-            'Y': '-.--', 'Z': '--..', '1': '.----', '2': '..---', '3': '...--',
-            '4': '....-', '5': '.....', '6': '-....', '7': '--...', '8': '---..',
-            '9': '----.', '0': '-----', '.': '.-.-.-', ',': '--..--', '?': '..--..',
-            "'": '.----.', '!': '-.-.--', '/': '-..-.', '(': '-.--.', ')': '-.--.-',
-            '&': '.-...', ':': '---...', ';': '-.-.-.', '=': '-...-', '+': '.-.-.',
-            '-': '-....-', '_': '..--.-', '"': '.-..-.', '@': '.--.-', ' ': '/'
-        };
-
-        function convertTextToMorse() {
-            const text = document.getElementById('textInput').value.toUpperCase();
-            const morse = text.split('').map(char => morseCode[char] || '').join(' ');
-            document.getElementById('morseOutput').value = morse;
-        }
-
-        function convertMorseToText() {
-            const morse = document.getElementById('morseInput').value.trim();
-            const text = morse.split(' ').map(code => Object.keys(morseCode).find(key => morseCode[key] === code) || '').join('');
-            document.getElementById('textOutput').value = text;
-        }
-
-        function convertMorseToTextReverse() {
-            const morse = document.getElementById('morseOutput').value.trim();
-            const text = morse.split(' ').map(code => Object.keys(morseCode).find(key => morseCode[key] === code) || '').join('');
-            document.getElementById('textInput').value = text;
-        }
-
-        function convertTextToMorseReverse() {
-            const text = document.getElementById('textOutput').value.toUpperCase();
-            const morse = text.split('').map(char => morseCode[char] || '').join(' ');
-            document.getElementById('morseInput').value = morse;
-        }
-
-        function copyToClipboard(elementId, button) {
-            const element = document.getElementById(elementId);
-            const originalText = button.textContent;
-            const textarea = document.createElement('textarea');
-            textarea.value = element.value;
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                button.textContent = 'Copied!';
-                button.classList.add('copied');
-                setTimeout(() => {
-                    button.textContent = originalText;
-                    button.classList.remove('copied');
-                }, 1500);
-            } catch (err) {
-                alert('Failed to copy!');
-            }
-            document.body.removeChild(textarea);
-        }
-
-        function swapConversionType() {
-            const select = document.getElementById('conversionType');
-            const textInput = document.getElementById('textInput');
-            const morseOutput = document.getElementById('morseOutput');
-            const morseInput = document.getElementById('morseInput');
-            const textOutput = document.getElementById('textOutput');
-
-            // Store current values
-            const textVal = textInput.value;
-            const morseVal = morseOutput.value;
-            const morseInputVal = morseInput.value;
-            const textOutputVal = textOutput.value;
-
-            // Swap values: textInput <-> textOutput, morseOutput <-> morseInput
-            textInput.value = textOutputVal;
-            textOutput.value = textVal;
-            morseInput.value = morseVal;
-            morseOutput.value = morseInputVal;
-
-            // Toggle conversion type
-            select.value = select.value === 'textToMorse' ? 'morseToText' : 'textToMorse';
-            const event = new Event('change');
-            select.dispatchEvent(event);
-        }
-
-        function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
-        }
-
-        document.getElementById('conversionType').addEventListener('change', function() {
-            const selectedValue = this.value;
-            document.getElementById('textToMorseSection').style.display = selectedValue === 'textToMorse' ? 'block' : 'none';
-            document.getElementById('morseToTextSection').style.display = selectedValue === 'morseToText' ? 'block' : 'none';
-        });
-
-        document.getElementById('textInput').addEventListener('input', convertTextToMorse);
-        document.getElementById('morseInput').addEventListener('input', convertMorseToText);
-        document.getElementById('morseOutput').addEventListener('input', convertMorseToTextReverse);
-        document.getElementById('textOutput').addEventListener('input', convertTextToMorseReverse);
-
-        window.onload = () => {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') {
-                document.body.classList.add('dark-mode');
-                document.getElementById('theme-switch').checked = true;
-            }
-        };
-    </script>
+<div class="topbar">
+<button class="back-button" type="button" onclick="window.location.href='https://zarnal.github.io/ZARNAL/zrnl.html'" aria-label="Go back to ZARNAL home">Back</button>
+<div class="theme-toggle"><input type="checkbox" id="theme-switch" aria-label="Enable dark mode"><label for="theme-switch" class="toggle-switch" aria-hidden="true"><span>☀️</span><span>🌙</span></label></div>
+</div>
+<h1>Morse Atelier</h1><p class="subtitle">Translate between text and Morse code</p>
+<div class="dropdown"><label class="select-wrap"><select id="conversionType" aria-label="Conversion direction"><option value="textToMorse">Text to Morse Code</option><option value="morseToText">Morse Code to Text</option></select></label>
+<button class="swap-button" id="swapButton" type="button" aria-label="Switch conversion direction" title="Switch direction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L5 6.99h3V14h2V6.99h3L9 3zm6 14.01V10h-2v7.01h-3L15 21l4-3.99h-3z"/></svg></button></div>
+<div class="converter">
+<section class="section" id="textToMorseSection"><h2>Write Your Message</h2><textarea id="textInput" aria-label="Text to convert" placeholder="Type your message here..." spellcheck="false"></textarea><textarea id="morseOutput" aria-label="Morse code result" placeholder="Your Morse code will appear here..." spellcheck="false" readonly></textarea><button class="copy-button" id="copyMorse" type="button">Copy Morse Code</button></section>
+<section class="section" id="morseToTextSection" hidden><h2>Decode a Message</h2><textarea id="morseInput" aria-label="Morse code to decode" placeholder="Enter Morse code, use / between words..." spellcheck="false"></textarea><textarea id="textOutput" aria-label="Decoded text" placeholder="Your decoded message will appear here..." spellcheck="false" readonly></textarea><button class="copy-button" id="copyText" type="button">Copy Message</button></section>
+</div><p class="status" id="statusMessage" role="status" aria-live="polite"></p></div>
+<script>
+(()=>{
+"use strict";
+const code={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..","1":".----","2":"..---","3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----.","0":"-----",".":".-.-.-",",":"--..--","?":"..--..","'":".----.","!":"-.-.--","/":"-..-.","(":"-.--.",")":"-.--.-","&":".-...",":":"---...",";":"-.-.-.","=":"-...-","+":".-.-.","-":"-....-","_":"..--.-",'"':".-..-.","@":".--.-."};
+const reverse=Object.fromEntries(Object.entries(code).map(([k,v])=>[v,k]));
+const $=id=>document.getElementById(id),select=$("conversionType"),textInput=$("textInput"),morseOutput=$("morseOutput"),morseInput=$("morseInput"),textOutput=$("textOutput"),status=$("statusMessage");
+function encode(value){return value.toUpperCase().trim().split(/\s+/).filter(Boolean).map(word=>Array.from(word).map(ch=>code[ch]||"").filter(Boolean).join(" ")).join(" / ")}
+function decode(value){return value.trim().split(/\s+/).filter(Boolean).map(token=>token==="/"?" ":reverse[token]||"�").join("").replace(/ {2,}/g," ").trim()}
+function setMode(mode,transfer=false){if(transfer){if(mode==="morseToText"){morseInput.value=morseOutput.value;textOutput.value=decode(morseInput.value)}else{textInput.value=textOutput.value;morseOutput.value=encode(textInput.value)}}select.value=mode;$("textToMorseSection").hidden=mode!=="textToMorse";$("morseToTextSection").hidden=mode!=="morseToText";status.textContent=""}
+function announce(message){status.textContent=message;clearTimeout(announce.timer);announce.timer=setTimeout(()=>status.textContent="",3500)}
+async function copyValue(value,button){if(!value){announce("There is nothing to copy yet.");return}const original=button.textContent;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const helper=document.createElement("textarea");helper.value=value;helper.readOnly=true;helper.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";document.body.appendChild(helper);helper.select();const ok=document.execCommand("copy");helper.remove();if(!ok)throw Error("Clipboard unavailable")}button.textContent="Copied!";button.classList.add("copied");announce("Copied to clipboard.");setTimeout(()=>{button.textContent=original;button.classList.remove("copied")},1500)}catch(_){announce("Copy was blocked. Select the result and copy it manually.")}}
+textInput.addEventListener("input",()=>morseOutput.value=encode(textInput.value));morseInput.addEventListener("input",()=>textOutput.value=decode(morseInput.value));
+select.addEventListener("change",()=>setMode(select.value));$("swapButton").addEventListener("click",()=>setMode(select.value==="textToMorse"?"morseToText":"textToMorse",true));
+$("copyMorse").addEventListener("click",e=>copyValue(morseOutput.value,e.currentTarget));$("copyText").addEventListener("click",e=>copyValue(textOutput.value,e.currentTarget));
+$("theme-switch").addEventListener("change",e=>{const dark=e.currentTarget.checked;document.body.classList.toggle("dark-mode",dark);try{localStorage.setItem("morse-atelier-theme",dark?"dark":"light")}catch(_){}});
+try{const dark=localStorage.getItem("morse-atelier-theme")==="dark";document.body.classList.toggle("dark-mode",dark);$("theme-switch").checked=dark}catch(_){}
+setMode("textToMorse");
+})();
+</script>
