@@ -379,7 +379,7 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
 
       let W = window.innerWidth;
       let H = window.innerHeight;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let dpr = Math.min(window.devicePixelRatio || 1, W < 600 ? 1.5 : 2);
 
       let currentTheme = "cloud";
       let mode = "pop"; // "pop" | "breath" | "zen"
@@ -565,7 +565,7 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
           y,
           r,
           vx: (Math.random() - 0.5) * 16,
-          vy: type === "aura" ? -(16 + Math.random() * 10) : -(24 + Math.random() * 28),
+          vy: type === "aura" ? -(24 + Math.random() * 12) : -(38 + Math.random() * 28),
           swayPhase: Math.random() * Math.PI * 2,
           swaySpeed: 0.65 + Math.random() * 0.75,
           wobblePhase: Math.random() * Math.PI * 2,
@@ -580,14 +580,14 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
 
       function triggerCalmShower() {
         ensureAudio();
-        const count = mode === "zen" ? 18 : 13;
+        const count = mode === "zen" ? 22 : 16;
         for (let i = 0; i < count; i++) {
           setTimeout(() => {
             spawnBubble(
               32 + Math.random() * Math.max(40, W - 64),
               H + 20 + Math.random() * 40
             );
-          }, i * 50);
+          }, i * 45);
         }
         playLiquidPop(2, "silk");
       }
@@ -860,7 +860,7 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
       let animationFrameId = 0;
 
       function loop(now) {
-        const dt = Math.min(0.032, (now - lastTime) / 1000);
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
         const timeSec = now * 0.001;
         lastTime = now;
 
@@ -889,11 +889,11 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
 
         // Maintain ambient bubble stream
         spawnTimer -= dt;
-        const cap = mode === "zen" ? (W < 600 ? 22 : 30) : mode === "breath" ? 12 : (W < 600 ? 15 : 22);
-        const interval = mode === "zen" ? 0.36 : mode === "breath" ? 0.95 : 0.68;
+        const cap = mode === "zen" ? (W < 600 ? 36 : 46) : mode === "breath" ? 14 : (W < 600 ? 28 : 38);
+        const interval = mode === "zen" ? 0.20 : mode === "breath" ? 0.75 : 0.28;
         if (spawnTimer <= 0 && bubbles.length < cap) {
           spawnBubble();
-          spawnTimer = interval + Math.random() * 0.35;
+          spawnTimer = interval + Math.random() * (mode === "zen" ? 0.12 : mode === "breath" ? 0.25 : 0.14);
         }
 
         // Gentle bubble-to-bubble elastic nudging so they never awkwardly overlap
@@ -1102,7 +1102,7 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
       // Bootstrap
       resize();
       initBokeh();
-      const initialCount = W < 600 ? 10 : 15;
+      const initialCount = W < 600 ? 14 : 18;
       for (let i = 0; i < initialCount; i++) {
         spawnBubble(
           36 + Math.random() * Math.max(40, W - 72),
