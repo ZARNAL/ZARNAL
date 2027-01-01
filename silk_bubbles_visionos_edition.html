@@ -97,6 +97,16 @@ body::after { width:48vmax;height:48vmax;bottom:-34vmax;left:-18vmax;background:
   pointer-events:none;
 }
 .top-bar>* { pointer-events:auto; }
+.top-left { display:flex;align-items:center;gap:8px;min-width:0; }
+.back-button {
+  width:38px;height:38px;min-width:38px;flex:0 0 38px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:50%;color:var(--text-primary);text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.back-button svg { width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
+.back-button:active { transform:scale(.92); }
+.back-button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
 .stats-pill { display:inline-flex;align-items:center;gap:10px;height:46px;min-width:126px;padding:0 15px;border-radius:999px; }
 .brand-dot { width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent-glow); }
 .stat-pair { display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums; }
@@ -183,7 +193,11 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
 
   <!-- Compact Mobile-First Top Floating Pill Bar -->
   <header class="top-bar">
-    <div class="glass stats-pill">
+    <div class="top-left">
+      <a class="glass back-button" href="https://zarnal.github.io/ZARNAL/fun.html" aria-label="Back to Fun" title="Back to Fun">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <div class="glass stats-pill">
       <span class="brand-dot"></span>
       <span class="stat-pair" title="Total Calm Pops">
         <span class="stat-label">Pops</span>
@@ -195,6 +209,7 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
         <span id="bestChainEl" class="stat-val">0</span>
       </span>
       <span id="chainBadge" class="chain-badge">×1</span>
+      </div>
     </div>
 
     <div class="top-right">
