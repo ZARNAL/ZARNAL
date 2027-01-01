@@ -164,6 +164,50 @@ h1{font-size:clamp(2rem,6vw,2.75rem);letter-spacing:-.06em;color:#80536b;text-sh
  .back-btn:active,.theme-toggle:active,.search-bar button:active,.action-btn:active{transform:none}
 }
 
+
+/* Compact mobile layout: preserve breathing room without wasting screen space */
+@media(max-width:600px){
+ .content-wrapper{padding-top:10px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ .container{width:calc(100% - 22px)}
+ .header{grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;margin-bottom:13px}
+ .back-btn,.theme-toggle{width:36px;height:36px}
+ h1{font-size:1.72rem;line-height:1.05}
+ .toolbar{margin-bottom:11px;padding:8px;border-radius:18px}
+ .search-row{gap:6px}
+ .search-field{gap:7px;padding:0 9px;border-radius:13px}
+ .search-bar input{height:39px;font-size:16px}
+ .search-mark{font-size:18px}
+ .search-bar button{min-height:39px;padding:0 11px;border-radius:13px;font-size:.77rem}
+ .language-select{height:37px;margin-top:7px;padding-inline:10px;border-radius:12px;font-size:.81rem}
+ .results-meta{padding:9px 3px 0;font-size:.7rem}
+ .results-meta strong{font-size:.61rem;letter-spacing:.11em}
+ #quotes{gap:9px}
+ .quote-card{padding:16px 15px 11px;border-radius:19px}
+ .quote-card:before{top:3px;right:10px;font-size:4.8rem}
+ .quote-text{font-size:1.08rem;line-height:1.45;letter-spacing:-.02em}
+ .quote-footer{margin-top:10px;padding-top:8px}
+ .language{font-size:.61rem;letter-spacing:.13em}
+ .actions{gap:1px;padding:2px}
+ .action-btn{width:33px;height:33px}
+ .action-btn .symbol{font-size:18px}
+ .empty-state{padding:26px 15px;border-radius:19px}
+}
+@media(max-width:360px){
+ .container{width:calc(100% - 18px)}
+ .header{grid-template-columns:34px minmax(0,1fr) 34px;gap:6px;margin-bottom:11px}
+ .back-btn,.theme-toggle{width:34px;height:34px}
+ h1{font-size:1.58rem}
+ .toolbar{padding:7px;margin-bottom:9px}
+ .search-row{grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ .search-field{padding:0 7px;gap:5px}
+ .search-bar button{padding:0 9px;font-size:.73rem}
+ .quote-card{padding:14px 12px 10px}
+ .quote-text{font-size:1.02rem;line-height:1.42}
+ .quote-footer{margin-top:8px;padding-top:7px}
+ .action-btn{width:31px;height:31px}
+ .language{font-size:.58rem}
+}
+
 </style>
 </head>
 <body>
