@@ -1,84 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Romantic Love Quotes</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <style>
-:root{color-scheme:light;--ink:#332833;--glass:rgba(255,255,255,.64);--stroke:rgba(255,255,255,.88);--shadow:0 18px 48px rgba(91,57,78,.09)}
-*{box-sizing:border-box;margin:0;padding:0}html{min-height:100%;scroll-behavior:smooth;background:#f8f3f6}
-body{min-height:100vh;overflow-x:hidden;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,rgba(255,215,229,.78),transparent 36%),radial-gradient(ellipse at 91% 18%,rgba(216,218,255,.65),transparent 35%),linear-gradient(145deg,#fcf9fb,#f1edf4 58%,#f9f1f5);transition:background .45s ease,color .3s ease}
-.background-wrapper{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.62),transparent 60%)}
-.content-wrapper{min-height:100vh;display:flex;justify-content:center;padding:clamp(18px,4vw,42px) 0 max(36px,env(safe-area-inset-bottom))}
-.container{width:min(100% - 36px,700px)}
-.header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:12px;margin-bottom:34px}
-.back-btn,.theme-toggle{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:50%;color:#91677e;background:rgba(255,255,255,.54);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 5px 18px rgba(91,61,79,.06);text-decoration:none;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
-.theme-toggle{justify-self:end;cursor:pointer}.back-btn:hover,.theme-toggle:hover{transform:translateY(-2px);background:rgba(255,255,255,.86);box-shadow:0 9px 24px rgba(91,61,79,.11)}
-.material-icons{font-size:20px}.brand{text-align:center;min-width:0}
-h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.8rem,5vw,2.55rem);font-weight:400;letter-spacing:-.055em;line-height:1.08;color:#80536b}
-.toolbar{padding:10px;border:1px solid var(--stroke);border-radius:24px;background:var(--glass);backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);box-shadow:var(--shadow);margin-bottom:20px}
-.search-row{display:flex;align-items:center;gap:8px}.search-field{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0 12px}
-.search-field .material-icons{font-size:19px;color:#b08da0}
-.search-bar input{width:100%;min-width:0;padding:12px 0;border:0;outline:0;background:transparent;color:var(--ink);font:500 .94rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.search-bar input::placeholder{color:#a89ba6}
-.search-bar button{padding:10px 15px;border:1px solid rgba(255,255,255,.65);border-radius:15px;background:linear-gradient(135deg,#bd829e,#a66f8c);color:#fff;font:600 .82rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 5px 14px rgba(166,111,140,.17);transition:transform .2s ease,filter .2s ease}
-.search-bar button:hover{transform:translateY(-1px);filter:brightness(1.05)}.search-bar button[aria-pressed=true]{background:linear-gradient(135deg,#88718f,#706b91)}
-.discovery-row{margin-top:8px}
-.language-select{width:100%;padding:10px 34px 10px 12px;border:1px solid rgba(255,255,255,.75);border-radius:14px;outline:0;appearance:none;background-color:rgba(255,255,255,.38);background-image:linear-gradient(45deg,transparent 50%,#a58b9a 50%),linear-gradient(135deg,#a58b9a 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 11px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat;color:#806b7b;font:600 .8rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.language-select option{background:#fff;color:#443642}
-.results-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 5px 1px;color:#9a8d99;font-size:.73rem}.results-meta strong{color:#98778a;font-size:.66rem;font-weight:700;letter-spacing:.13em}
-#quotes{display:grid;gap:13px}
-.quote-card{position:relative;min-width:0;padding:24px 22px 17px;border:1px solid rgba(255,255,255,.9);border-radius:23px;background:rgba(255,255,255,.64);backdrop-filter:blur(25px) saturate(155%);-webkit-backdrop-filter:blur(25px) saturate(155%);box-shadow:0 10px 30px rgba(91,61,79,.055);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;animation:cardIn .38s ease both}
-.quote-card:before{content:"“";position:absolute;top:11px;left:17px;font:2.5rem Georgia,serif;line-height:1;color:rgba(190,128,157,.23);pointer-events:none}
-.quote-card:hover{transform:translateY(-2px);box-shadow:0 17px 40px rgba(91,61,79,.095);border-color:#fff}
-.quote-text{position:relative;padding:8px 0 0 3px;color:#594451;font:400 clamp(1.15rem,2.8vw,1.42rem)/1.58 "Playfair Display",Georgia,serif;letter-spacing:-.02em;overflow-wrap:anywhere}
-.quote-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-.language{color:#a18496;font-size:.67rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-.actions{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(249,243,247,.82)}
-.action-btn{width:35px;height:35px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#a08c9a;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
-.action-btn:hover{background:#fff;color:#ad5e82;transform:scale(1.06)}.action-btn.is-favorite{color:#c45d86}.action-btn .material-icons{font-size:18px}
-.empty-state{padding:38px 20px;text-align:center;border:1px solid var(--stroke);border-radius:23px;background:var(--glass);color:#887b89;box-shadow:var(--shadow)}
-.empty-state .material-icons{display:block;margin-bottom:10px;color:#c18aa4;font-size:27px}
-.empty-state strong{display:block;margin-bottom:6px;color:#594754;font:400 1.3rem "Playfair Display",Georgia,serif}.empty-state p{font-size:.84rem;line-height:1.6}
-.toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:30;transform:translateX(-50%);padding:11px 17px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(45,35,48,.9);color:#fff;font-size:.83rem;box-shadow:0 10px 30px rgba(0,0,0,.18);backdrop-filter:blur(18px);animation:toastIn .22s ease}
-body.dark{color:#f0e8f0;color-scheme:dark;background:radial-gradient(ellipse at 10% 0%,rgba(99,62,91,.34),transparent 38%),radial-gradient(ellipse at 92% 18%,rgba(49,68,116,.32),transparent 37%),linear-gradient(145deg,#0c101b,#171827 58%,#211925)}
-.dark .background-wrapper{background:radial-gradient(ellipse at 50% 0%,rgba(146,106,150,.13),transparent 62%)}
-.dark h1{color:#f0cbdc}.dark .back-btn,.dark .theme-toggle{color:#eac5d6;background:rgba(39,37,55,.7);border-color:rgba(255,255,255,.11);box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.dark .back-btn:hover,.dark .theme-toggle:hover{background:rgba(59,49,72,.9)}
-.dark .toolbar{background:rgba(31,31,48,.72);border-color:rgba(255,255,255,.1);box-shadow:0 18px 48px rgba(0,0,0,.22)}
-.dark .search-field .material-icons{color:#b49aaf}.dark .search-bar input{color:#f1eaf2}.dark .search-bar input::placeholder{color:#93899d}
-.dark .search-bar button{background:linear-gradient(135deg,#a16b8c,#756b9b);border-color:rgba(255,255,255,.1);box-shadow:0 5px 15px rgba(0,0,0,.2)}.dark .search-bar button[aria-pressed=true]{background:linear-gradient(135deg,#756384,#5e6085)}
-.dark .language-select{background-color:rgba(22,23,38,.72);border-color:rgba(255,255,255,.1);color:#d9c8d7}.dark .language-select option{background:#242337;color:#eee7f0}
-.dark .results-meta{color:#9a90a1}.dark .results-meta strong{color:#d7c2d3}
-.dark .quote-card{background:rgba(34,34,52,.72);border-color:rgba(255,255,255,.095);box-shadow:0 13px 34px rgba(0,0,0,.22)}.dark .quote-card:hover{border-color:rgba(235,190,214,.22);box-shadow:0 18px 42px rgba(0,0,0,.3)}
-.dark .quote-card:before{color:rgba(229,164,198,.18)}.dark .quote-text{color:#f1e0ea}.dark .language{color:#b8a2b5}
-.dark .actions{background:rgba(18,19,31,.62);border-color:rgba(255,255,255,.09)}.dark .action-btn{color:#b7a8bb}.dark .action-btn:hover{background:rgba(255,255,255,.1);color:#f1c1d7}.dark .action-btn.is-favorite{color:#f09ab9}
-.dark .empty-state{background:rgba(34,34,52,.72);border-color:rgba(255,255,255,.1);color:#b9adbf}.dark .empty-state strong{color:#f1e0ea}.dark .empty-state .material-icons{color:#d394b2}
-@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
-@media(max-width:600px){.content-wrapper{padding:15px 0 max(28px,env(safe-area-inset-bottom))}.container{width:calc(100% - 28px)}.header{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;margin-bottom:25px}.back-btn,.theme-toggle{width:40px;height:40px}h1{font-size:clamp(1.65rem,7vw,2rem)}.toolbar{padding:8px;border-radius:20px;margin-bottom:14px}.search-row{gap:5px}.search-field{padding:0 7px;gap:7px}.search-bar input{font-size:.88rem;padding:11px 0}.search-bar button{padding:10px 12px;font-size:.78rem;border-radius:13px}.language-select{padding:10px 32px 10px 10px}.results-meta{padding:9px 4px 1px;font-size:.7rem}#quotes{gap:10px}.quote-card{padding:20px 17px 15px;border-radius:20px}.quote-text{font-size:1.16rem;line-height:1.55;padding:7px 0 0 2px}.quote-footer{margin-top:13px}.action-btn{width:37px;height:37px}}
-@media(max-width:350px){.container{width:calc(100% - 22px)}.quote-card{padding:18px 14px 13px}.quote-text{font-size:1.08rem}.search-bar button{padding:9px 10px}}
-@media(hover:none){.quote-card:hover,.back-btn:hover,.theme-toggle:hover{transform:none}}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f4f7">
+<meta name="description" content="A quiet collection of romantic love notes in English and Hindi.">
+<title>Love Notes</title>
+<style>:root{color-scheme:light;--ink:#382b37;--muted:#927f8e;--accent:#a96f8c;--paper:#f8f4f7;--glass:rgba(255,255,255,.76);--line:rgba(255,255,255,.92);--shadow:0 14px 38px rgba(83,53,75,.08);--card-radius:24px}
+*{box-sizing:border-box}html{min-height:100%;background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-width:280px;min-height:100svh;overflow-x:hidden;color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,#f8dce8 0,transparent 36%),radial-gradient(ellipse at 95% 18%,#e4e2f7 0,transparent 35%),linear-gradient(145deg,#fcf9fb,#f1edf4 60%,#faf3f7);transition:background .3s,color .3s}
+button,input,select{font:inherit}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.background-wrapper{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.content-wrapper{width:100%;min-height:100svh;padding:clamp(14px,4vw,38px) 0 calc(28px + env(safe-area-inset-bottom));}
+.container{width:min(100% - 32px,680px);margin:0 auto}
+.header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;margin:0 0 26px}
+.back-btn,.theme-toggle{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:#92677f;background:rgba(255,255,255,.66);box-shadow:0 5px 18px rgba(91,61,79,.07);text-decoration:none;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .2s,background .2s}
+.theme-toggle{justify-self:end;cursor:pointer;font-size:25px;line-height:1}
+.back-btn:active,.theme-toggle:active,.search-bar button:active,.action-btn:active{transform:scale(.96)}
+.brand{min-width:0;text-align:center}h1{margin:0;color:#80536b;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.75rem,5vw,2.45rem);font-weight:400;letter-spacing:-.045em;line-height:1.12}
+.toolbar{margin-bottom:18px;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+.search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.search-field{display:flex;align-items:center;gap:10px;min-width:0;padding:0 12px;border:1px solid rgba(164,133,153,.14);border-radius:15px;background:rgba(255,255,255,.48)}
+.search-mark{flex:none;color:#a78b9c;font-size:19px}
+.search-bar input{width:100%;min-width:0;height:44px;padding:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px}
+.search-bar input::placeholder{color:#a99ba6}
+.search-bar button{min-height:44px;padding:0 15px;border:0;border-radius:15px;background:linear-gradient(135deg,#b9819d,#986783);color:white;font-size:.84rem;font-weight:650;white-space:nowrap;cursor:pointer;box-shadow:0 5px 13px rgba(166,111,140,.17)}
+.search-bar button[aria-pressed=true]{background:linear-gradient(135deg,#81718f,#696783)}
+.language-select{width:100%;height:43px;margin-top:9px;padding:0 12px;border:1px solid rgba(164,133,153,.15);border-radius:14px;outline:0;background:rgba(255,255,255,.5);color:#806b7b;font-size:.86rem}
+.results-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 4px 0;color:var(--muted);font-size:.78rem}
+.results-meta strong{color:#98778a;font-size:.67rem;font-weight:700;letter-spacing:.1em}
+#quotes{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.quote-card{min-width:0;padding:22px 21px 16px;border:1px solid rgba(255,255,255,.92);border-radius:var(--card-radius);background:rgba(255,255,255,.72);box-shadow:0 9px 26px rgba(91,61,79,.055);animation:cardIn .25s ease both}
+.quote-text{margin:0;color:#594451;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.12rem,2.8vw,1.38rem);font-weight:400;line-height:1.55;letter-spacing:-.018em;overflow-wrap:anywhere;word-break:normal}
+.quote-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.language{margin:0;color:#a18496;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.actions{display:flex;flex:none;align-items:center;gap:4px;padding:3px;border:1px solid rgba(185,153,171,.15);border-radius:999px;background:rgba(249,243,247,.8)}
+.action-btn{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#987f90;font-size:19px;cursor:pointer}
+.action-btn.is-favorite{color:#c45d86}.symbol{display:inline-grid;place-items:center;font-family:Arial,sans-serif;font-size:22px;line-height:1}.empty-state{padding:34px 18px;text-align:center;border:1px solid var(--line);border-radius:22px;background:var(--glass);color:#887b89;box-shadow:var(--shadow)}
+.empty-symbol{display:block;margin-bottom:10px;color:#c18aa4;font-size:30px}.empty-state strong{display:block;margin-bottom:6px;color:#594754;font-family:Georgia,serif;font-size:1.3rem;font-weight:400}.empty-state p{margin:0;font-size:.85rem;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;max-width:calc(100vw - 32px);padding:11px 17px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(45,35,48,.92);color:white;font-size:.83rem;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateX(-50%);white-space:nowrap}
+:focus-visible{outline:3px solid rgba(178,111,148,.55)!important;outline-offset:3px}
+.dark{color-scheme:dark;--ink:#f0e8f0;--muted:#a99bad;--glass:rgba(32,31,48,.78);--line:rgba(255,255,255,.1);--shadow:0 18px 42px rgba(0,0,0,.22);background:radial-gradient(ellipse at 10% 0%,rgba(99,62,91,.35),transparent 38%),radial-gradient(ellipse at 92% 18%,rgba(49,68,116,.34),transparent 37%),linear-gradient(145deg,#0c101b,#171827 58%,#211925)}
+.dark h1{color:#f0cbdc}.dark .back-btn,.dark .theme-toggle{color:#eac5d6;background:rgba(39,37,55,.8);border-color:var(--line)}
+.dark .toolbar{background:var(--glass);border-color:var(--line)}.dark .search-field,.dark .language-select{background:rgba(18,19,31,.6);border-color:var(--line);color:#e3d5e2}
+.dark .search-bar input{color:#f1eaf2}.dark .search-bar input::placeholder{color:#93899d}.dark .results-meta strong{color:#d7c2d3}
+.dark .quote-card{background:rgba(34,34,52,.8);border-color:var(--line);box-shadow:0 13px 34px rgba(0,0,0,.22)}.dark .quote-text{color:#f1e0ea}.dark .language{color:#b8a2b5}
+.dark .actions{background:rgba(18,19,31,.62);border-color:var(--line)}.dark .action-btn{color:#c1b0c3}.dark .action-btn.is-favorite{color:#f09ab9}
+.dark .empty-state{background:var(--glass);border-color:var(--line);color:#b9adbf}.dark .empty-state strong{color:#f1e0ea}
+@keyframes cardIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.content-wrapper{padding-top:12px}.container{width:calc(100% - 24px)}.header{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;margin-bottom:19px}.back-btn,.theme-toggle{width:40px;height:40px}.toolbar{padding:9px;border-radius:19px}.search-row{grid-template-columns:minmax(0,1fr) auto;gap:6px}.search-field{gap:7px;padding:0 9px}.search-bar button{padding:0 11px;font-size:.79rem}.quote-card{padding:19px 16px 14px;border-radius:20px}.quote-footer{margin-top:13px}.action-btn{width:36px;height:36px}}
+@media(max-width:340px){.container{width:calc(100% - 20px)}.header{grid-template-columns:36px minmax(0,1fr) 36px}.back-btn,.theme-toggle{width:36px;height:36px}.search-row{grid-template-columns:minmax(0,1fr)}.search-bar button{width:100%;min-height:40px}.quote-card{padding:17px 13px 13px}.quote-text{font-size:1.08rem}.actions{gap:1px}.action-btn{width:34px;height:34px}}
+@media(hover:hover){.back-btn:hover,.theme-toggle:hover{transform:translateY(-1px);background:rgba(255,255,255,.9)}.action-btn:hover{background:rgba(184,128,157,.12);color:#ad5e82}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
-
-
-    <div class="background-wrapper" aria-hidden="true"></div>
+</head>
+<body>
+<div class="background-wrapper" aria-hidden="true"></div>
     <main class="content-wrapper">
         <div class="container">
             <header class="header">
                 <a href="https://zarnal.github.io/ZARNAL/zrnl" class="back-btn" aria-label="Back to home">
-                    <span class="material-icons" aria-hidden="true">arrow_back</span>
+                    <span class="symbol" aria-hidden="true">←</span>
                 </a>
                 <div class="brand">
                     <h1>Love notes</h1>
                 </div>
                 <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
-                    <span class="material-icons" aria-hidden="true">dark_mode</span>
+                    ☾
                 </button>
             </header>
             <section class="toolbar search-bar" aria-label="Find quotes">
                 <div class="search-row">
                     <label class="search-field" for="search">
-                        <span class="material-icons" aria-hidden="true">search</span>
+                        <span class="search-mark" aria-hidden="true">⌕</span>
                         <input type="search" id="search" placeholder="Search quotes…" autocomplete="off" aria-label="Search quotes">
                     </label>
                     <button id="toggle-favorites" type="button" aria-label="Show favorite quotes" aria-pressed="false">♡ Saved</button>
@@ -91,7 +85,7 @@ body.dark{color:#f0e8f0;color-scheme:dark;background:radial-gradient(ellipse at 
                 </div>
                 <div class="results-meta"><span id="results-count">All quotes</span><strong id="view-label">ALL QUOTES</strong></div>
             </section>
-            <section id="quotes" aria-live="polite" aria-label="Quotes"></section>
+            <section id="quotes" aria-label="Quotes"></section>
         </div>
     </main>
 
@@ -132,7 +126,7 @@ body.dark{color:#f0e8f0;color-scheme:dark;background:radial-gradient(ellipse at 
 
         function setTheme(isDark) {
             document.body.classList.toggle('dark', isDark);
-            themeToggle.innerHTML = '<span class="material-icons" aria-hidden="true">' + (isDark ? 'light_mode' : 'dark_mode') + '</span>';
+            themeToggle.textContent = isDark ? '☼' : '☾';
             themeToggle.setAttribute('aria-pressed', String(isDark));
             themeToggle.setAttribute('aria-label', isDark ? 'Switch to light appearance' : 'Switch to dark appearance');
             try { localStorage.setItem('darkMode', String(isDark)); } catch (e) {}
@@ -168,9 +162,9 @@ body.dark{color:#f0e8f0;color-scheme:dark;background:radial-gradient(ellipse at 
             button.setAttribute('aria-label', label);
             if (action === 'favorite') button.setAttribute('aria-pressed', String(!!active));
             const glyph = document.createElement('span');
-            glyph.className = 'material-icons';
+            glyph.className = 'symbol';
             glyph.setAttribute('aria-hidden', 'true');
-            glyph.textContent = icon;
+            glyph.textContent = ({favorite:'♥',favorite_border:'♡',ios_share:'↗',content_copy:'▢',search_off:'⌕'})[icon] || '♡';
             button.appendChild(glyph);
             return button;
         }
@@ -195,8 +189,8 @@ body.dark{color:#f0e8f0;color-scheme:dark;background:radial-gradient(ellipse at 
                 const empty = document.createElement('div');
                 empty.className = 'empty-state';
                 const icon = document.createElement('span');
-                icon.className = 'material-icons';
-                icon.textContent = showFavorites ? 'favorite_border' : 'search_off';
+                icon.className = 'symbol empty-symbol';
+                icon.textContent = showFavorites ? '♡' : '⌕';
                 const heading = document.createElement('strong');
                 heading.textContent = showFavorites ? 'No saved quotes' : 'No matches';
                 const detail = document.createElement('p');
@@ -293,3 +287,6 @@ body.dark{color:#f0e8f0;color-scheme:dark;background:radial-gradient(ellipse at 
         populateLanguages();
         renderQuotes();
 </script>
+
+</body>
+</html>
