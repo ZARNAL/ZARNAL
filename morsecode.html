@@ -1,411 +1,51 @@
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Morse Code Converter</title>
+    <title>Morse Code — ZARNAL</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;600&family=Great+Vibes&display=swap');
-
-        body {
-            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
-            color: #4a4a4a;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-y: auto;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        body.dark-mode {
-            background: linear-gradient(135deg, #2c1a2f, #3b2a3e); /* Dark romantic gradient */
-            color: #e0e0e0;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 600px;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-            padding: 40px;
-            box-sizing: border-box;
-            margin: 20px;
-            backdrop-filter: blur(10px);
-            animation: fadeIn 0.8s ease-in-out;
-            transition: background 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        body.dark-mode .container {
-            background: rgba(40, 30, 45, 0.95); /* Dark glassmorphism */
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h1 {
-            font-family: 'Great Vibes', cursive;
-            font-size: 36px;
-            font-weight: 400;
-            text-align: center;
-            color: #d83b6b;
-            margin-bottom: 24px;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-            transition: color 0.3s ease;
-        }
-
-        body.dark-mode h1 {
-            color: #ff9aa2; /* Lighter pink for dark mode */
-        }
-
-        .dropdown {
-            position: relative;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .dropdown select {
-            flex: 1;
-            padding: 14px;
-            border-radius: 12px;
-            border: 1px solid #e0e0e0;
-            font-size: 16px;
-            background-color: #ffffff;
-            color: #4a4a4a;
-            cursor: pointer;
-            appearance: none;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-        }
-
-        body.dark-mode .dropdown select {
-            background-color: #3a2f3f;
-            color: #e0e0e0;
-            border-color: #5a4b5f;
-        }
-
-        .dropdown select:focus {
-            border-color: #d83b6b;
-            box-shadow: 0 0 0 3px rgba(216, 59, 107, 0.1);
-            outline: none;
-        }
-
-        body.dark-mode .dropdown select:focus {
-            border-color: #ff9aa2;
-            box-shadow: 0 0 0 3px rgba(255, 154, 162, 0.1);
-        }
-
-        .dropdown:after {
-            content: '▼';
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 14px;
-            color: #d83b6b;
-            pointer-events: none;
-            transition: color 0.3s ease;
-        }
-
-        body.dark-mode .dropdown:after {
-            color: #ff9aa2;
-        }
-
-        .swap-button {
-            background-color: #ff9aa2;
-            border: none;
-            border-radius: 12px;
-            padding: 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-
-        body.dark-mode .swap-button {
-            background-color: #c06c84;
-        }
-
-        .swap-button:hover {
-            background-color: #e88b92;
-        }
-
-        body.dark-mode .swap-button:hover {
-            background-color: #a14a76;
-        }
-
-        .swap-button:active {
-            transform: scale(0.98);
-        }
-
-        .swap-button svg {
-            width: 24px;
-            height: 24px;
-            fill: #ffffff;
-            transition: transform 0.3s ease;
-        }
-
-        .swap-button:active svg {
-            transform: rotate(180deg);
-        }
-
-        .converter {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .section {
-            margin-bottom: 24px;
-        }
-
-        h2 {
-            font-size: 20px;
-            font-weight: 600;
-            color: #d83b6b;
-            margin-bottom: 12px;
-            transition: color 0.3s ease;
-        }
-
-        body.dark-mode h2 {
-            color: #ff9aa2;
-        }
-
-        textarea {
-            width: 100%;
-            height: 140px;
-            border-radius: 12px;
-            border: 1px solid #e0e0e0;
-            padding: 16px;
-            box-sizing: border-box;
-            font-size: 16px;
-            resize: vertical;
-            background: #fff;
-            color: #4a4a4a;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-        }
-
-        body.dark-mode textarea {
-            background: #3a2f3f;
-            color: #e0e0e0;
-            border-color: #5a4b5f;
-        }
-
-        textarea:focus {
-            border-color: #d83b6b;
-            box-shadow: 0 0 0 3px rgba(216, 59, 107, 0.1);
-            outline: none;
-        }
-
-        body.dark-mode textarea:focus {
-            border-color: #ff9aa2;
-            box-shadow: 0 0 0 3px rgba(255, 154, 162, 0.1);
-        }
-
-        button {
-            background-color: #d83b6b;
-            color: white;
-            border: none;
-            padding: 14px 24px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-
-        body.dark-mode button {
-            background-color: #ff9aa2;
-        }
-
-        button:hover {
-            background-color: #b0305a;
-        }
-
-        body.dark-mode button:hover {
-            background-color: #e88b92;
-        }
-
-        button:active {
-            transform: scale(0.98);
-        }
-
-        .copy-button {
-            background-color: #ff6f91;
-            margin-top: 12px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .copy-button {
-            background-color: #c06c84;
-        }
-
-        .copy-button:hover {
-            background-color: #e65b7e;
-        }
-
-        body.dark-mode .copy-button:hover {
-            background-color: #a14a76;
-        }
-
-        .copy-button.copied {
-            background-color: #34c759;
-            transform: scale(1.05);
-        }
-
-        .copy-button.copied:hover {
-            background-color: #28a745;
-        }
-
-        .back-button {
-            background-color: #ff9aa2;
-            margin-bottom: 24px;
-        }
-
-        body.dark-mode .back-button {
-            background-color: #c06c84;
-        }
-
-        .back-button:hover {
-            background-color: #e88b92;
-        }
-
-        body.dark-mode .back-button:hover {
-            background-color: #a14a76;
-        }
-
-        /* Apple-inspired dark mode toggle switch */
-        .theme-toggle {
-            display: flex;
-            align-items: center;
-            margin-bottom: 24px;
-            width: fit-content;
-        }
-
-        .toggle-switch {
-            position: relative;
-            width: 60px;
-            height: 30px;
-            background: rgba(255, 255, 255, 0.2); /* Glassmorphism */
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            cursor: pointer;
-            transition: background 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 5px;
-            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        body.dark-mode .toggle-switch {
-            background: rgba(40, 30, 45, 0.4); /* Dark glassmorphism */
-        }
-
-        .toggle-switch::before {
-            content: '';
-            position: absolute;
-            width: 26px;
-            height: 26px;
-            background: linear-gradient(45deg, #fff, #f0f0f0);
-            border-radius: 50%;
-            top: 2px;
-            left: 2px;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        body.dark-mode .toggle-switch::before {
-            background: linear-gradient(45deg, #ff9aa2, #c06c84);
-        }
-
-        .toggle-switch .sun {
-            font-size: 16px;
-            color: #f1c40f; /* Sun yellow */
-            transform: scale(1);
-            transition: transform 0.3s ease, opacity 0.3s ease;
-            opacity: 1;
-        }
-
-        .toggle-switch .moon {
-            font-size: 16px;
-            color: #8e44ad; /* Moon purple */
-            transform: scale(0.8);
-            transition: transform 0.3s ease, opacity 0.3s ease;
-            opacity: 0;
-        }
-
-        input[type="checkbox"]:checked + .toggle-switch {
-            background: rgba(255, 154, 162, 0.4); /* Romantic pink glassmorphism */
-            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-
-        input[type="checkbox"]:checked + .toggle-switch::before {
-            transform: translateX(30px);
-        }
-
-        input[type="checkbox"]:checked + .toggle-switch .sun {
-            transform: scale(0.8);
-            opacity: 0;
-        }
-
-        input[type="checkbox"]:checked + .toggle-switch .moon {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        input[type="checkbox"] {
-            display: none;
-        }
-
-        .toggle-switch:hover {
-            box-shadow: 0 0 10px rgba(255, 154, 162, 0.3);
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 24px;
-            }
-            h1 {
-                font-size: 28px;
-            }
-            h2 {
-                font-size: 18px;
-            }
-            textarea {
-                font-size: 14px;
-            }
-            button {
-                font-size: 14px;
-            }
-            .swap-button svg {
-                width: 20px;
-                height: 20px;
-            }
-            .toggle-switch {
-                width: 50px;
-                height: 25px;
-            }
-            .toggle-switch::before {
-                width: 21px;
-                height: 21px;
-            }
-            input[type="checkbox"]:checked + .toggle-switch::before {
-                transform: translateX(25px);
-            }
-            .toggle-switch .sun, .toggle-switch .moon {
-                font-size: 14px;
-            }
-        }
-    </style>
+:root{color-scheme:light;--ink:#202331;--muted:#85899a;--accent:#e66d9b;--glass:rgba(255,255,255,.68);--line:rgba(255,255,255,.82);--field:rgba(255,255,255,.72);--shadow:0 24px 70px rgba(75,62,104,.13)}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,rgba(255,190,216,.62),transparent 34%),radial-gradient(ellipse at 88% 82%,rgba(190,190,255,.55),transparent 38%),linear-gradient(135deg,#f8f7ff,#fff4f7 52%,#edf2ff);color:var(--ink);margin:0;min-height:100svh;padding:28px 16px;display:flex;align-items:center;justify-content:center;transition:background .35s,color .35s}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.7) .7px,transparent .7px);background-size:5px 5px;opacity:.2}
+body.dark-mode{color:#f4f1fa;background:radial-gradient(ellipse at 12% 8%,rgba(94,58,112,.55),transparent 38%),radial-gradient(ellipse at 88% 85%,rgba(47,65,119,.62),transparent 40%),linear-gradient(145deg,#101322,#1b1930 55%,#111a2b);color-scheme:dark}
+.container{position:relative;width:min(100%,560px);padding:clamp(22px,5vw,38px);margin:auto;border:1px solid var(--line);border-radius:32px;background:var(--glass);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);animation:arrive .65s cubic-bezier(.2,.75,.25,1) both}
+body.dark-mode .container{--glass:rgba(25,27,47,.68);--line:rgba(255,255,255,.12);--field:rgba(255,255,255,.07);--shadow:0 24px 80px rgba(0,0,0,.34);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.1)}
+@keyframes arrive{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.container>div:first-child{margin-bottom:26px!important}
+.back-button,.swap-button,.theme-toggle{margin:0!important}
+button{font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.01em;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+button:active{transform:scale(.96)}
+.back-button{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;background:rgba(255,255,255,.65);color:#625a72;border:1px solid rgba(255,255,255,.8);box-shadow:0 4px 14px rgba(54,45,75,.06)}
+.back-button:before{content:"‹";font-size:22px;line-height:12px}
+body.dark-mode .back-button{background:rgba(255,255,255,.08);color:#f0eafa;border-color:rgba(255,255,255,.1)}
+.theme-toggle{display:flex;align-items:center}
+.toggle-switch{position:relative;width:54px;height:31px;border-radius:30px;background:rgba(120,115,140,.18);border:1px solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:space-around;padding:0 5px;cursor:pointer;backdrop-filter:blur(12px);box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.toggle-switch:before{content:"";position:absolute;width:25px;height:25px;left:2px;top:2px;border-radius:50%;background:linear-gradient(145deg,#fff,#f4ddeb);box-shadow:0 2px 7px rgba(0,0,0,.18);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.toggle-switch .sun,.toggle-switch .moon{font-size:12px;z-index:1;line-height:1}
+input[type=checkbox]:checked+.toggle-switch:before{transform:translateX(23px);background:linear-gradient(145deg,#e9d7ff,#a9a6f7)}
+input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}
+h1{font-size:clamp(29px,7vw,38px);font-weight:700;letter-spacing:-1.5px;text-align:center;margin:0 0 8px;color:transparent;background:linear-gradient(105deg,#d95e91,#9a79d5 70%);background-clip:text;-webkit-background-clip:text}
+.container:has(h1):after{content:"A quieter way to send a message";display:block;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.02em;margin:0 0 28px}
+.dropdown{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.dropdown select{min-width:0;flex:1;appearance:none;padding:15px 42px 15px 16px;border-radius:16px;border:1px solid var(--line);background:var(--field);color:inherit;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;outline:none;box-shadow:0 5px 18px rgba(64,55,90,.04);cursor:pointer}
+.dropdown:after{content:"⌄";position:absolute;right:78px;top:50%;transform:translateY(-58%);color:var(--accent);font-size:20px;pointer-events:none}
+.dropdown select:focus,textarea:focus{border-color:rgba(218,105,157,.65);box-shadow:0 0 0 4px rgba(218,105,157,.12)}
+.swap-button{flex:0 0 48px;height:48px;padding:0;border-radius:16px;background:linear-gradient(145deg,#e98bb2,#aa91e5);display:grid;place-items:center;box-shadow:0 8px 18px rgba(174,119,181,.23)}
+.swap-button svg{width:21px;height:21px;fill:white}
+.converter{display:flex;flex-direction:column}
+.section{margin:0 0 5px}
+h2{font-size:15px;font-weight:700;letter-spacing:-.2px;margin:0 0 11px;color:inherit}
+textarea{display:block;width:100%;min-height:124px;padding:16px 17px;border:1px solid var(--line);border-radius:18px;background:var(--field);color:inherit;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;resize:vertical;outline:none;box-shadow:inset 0 1px 2px rgba(40,35,60,.025);transition:border .2s,box-shadow .2s,background .2s}
+textarea::placeholder{color:#a2a0ae}
+body.dark-mode textarea::placeholder{color:#9290a5}
+#textToMorseSection textarea+textarea,#morseToTextSection textarea+textarea{margin-top:11px;background:rgba(224,218,245,.32)}
+body.dark-mode #textToMorseSection textarea+textarea,body.dark-mode #morseToTextSection textarea+textarea{background:rgba(155,142,204,.09)}
+.copy-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:13px;padding:13px 18px;border-radius:15px;color:white;background:linear-gradient(105deg,#df709e,#a184d9);box-shadow:0 9px 20px rgba(174,112,164,.22)}
+.copy-button:after{content:"↗";font-size:16px;opacity:.9}
+.copy-button:hover{box-shadow:0 12px 24px rgba(174,112,164,.3);filter:saturate(1.08)}
+.copy-button.copied{background:linear-gradient(105deg,#39b987,#51c6a0);box-shadow:0 8px 20px rgba(57,185,135,.2)}
+@media(max-width:480px){body{padding:14px 10px;align-items:flex-start;padding-top:max(14px,env(safe-area-inset-top))}.container{width:100%;padding:22px 18px;border-radius:27px;margin:8px 0}.container>div:first-child{margin-bottom:23px!important}.container:has(h1):after{margin-bottom:23px}.dropdown{gap:8px;margin-bottom:22px}.dropdown select{font-size:13px;padding:14px 34px 14px 12px}.dropdown:after{right:68px}.swap-button{flex-basis:44px;height:44px;border-radius:14px}textarea{min-height:118px;font-size:15px;padding:14px}.copy-button{min-height:46px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 
 
     <div class="container">
