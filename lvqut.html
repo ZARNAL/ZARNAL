@@ -208,6 +208,35 @@ h1{font-size:clamp(2rem,6vw,2.75rem);letter-spacing:-.06em;color:#80536b;text-sh
  .language{font-size:.58rem}
 }
 
+
+/* Refined appearance control: quiet glass capsule with a moving celestial icon */
+.theme-toggle{
+ position:relative;isolation:isolate;overflow:hidden;
+ width:42px;height:42px;border-radius:15px!important;
+ display:grid;place-items:center;
+ color:#a66e8b!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(247,229,239,.62))!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:0 5px 16px rgba(139,91,119,.11),inset 0 1px 0 rgba(255,255,255,.96)!important;
+ transition:background .35s ease,box-shadow .35s ease,transform .25s cubic-bezier(.2,.8,.2,1),border-color .35s ease!important;
+}
+.theme-toggle:before{
+ content:"";position:absolute;inset:4px;border-radius:11px;
+ background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);
+ opacity:.8;z-index:-1;transition:opacity .35s ease;
+}
+.theme-icon{position:absolute;font-size:23px;line-height:1;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s ease,filter .3s ease}
+.theme-sun{opacity:1;transform:translateY(0) rotate(0) scale(1);filter:drop-shadow(0 2px 4px rgba(208,151,89,.2))}
+.theme-moon{opacity:0;transform:translateY(9px) rotate(-35deg) scale(.55);filter:drop-shadow(0 2px 5px rgba(188,131,188,.25))}
+.theme-toggle.is-dark{color:#f3c9df!important;background:linear-gradient(145deg,rgba(63,52,78,.96),rgba(39,35,57,.94))!important;border-color:rgba(255,255,255,.13)!important;box-shadow:0 6px 19px rgba(20,16,34,.25),inset 0 1px 0 rgba(255,255,255,.13)!important}
+.theme-toggle.is-dark:before{opacity:.18}
+.theme-toggle.is-dark .theme-sun{opacity:0;transform:translateY(-9px) rotate(35deg) scale(.55)}
+.theme-toggle.is-dark .theme-moon{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+.theme-toggle:active{transform:scale(.91)!important}
+@media(hover:hover){.theme-toggle:hover{transform:translateY(-2px)!important;box-shadow:0 9px 22px rgba(139,91,119,.18),inset 0 1px 0 #fff!important}.theme-toggle.is-dark:hover{box-shadow:0 9px 23px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.15)!important}}
+@media(max-width:600px){.theme-toggle{width:36px;height:36px;border-radius:13px!important}.theme-icon{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-icon,.theme-toggle:before{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -221,8 +250,9 @@ h1{font-size:clamp(2rem,6vw,2.75rem);letter-spacing:-.06em;color:#80536b;text-sh
                 <div class="brand">
                     <h1>Love notes</h1>
                 </div>
-                <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
-                    ☾
+                <button class="theme-toggle" type="button" aria-label="Switch to dark appearance" aria-pressed="false">
+                    <span class="theme-icon theme-sun" aria-hidden="true">☼</span>
+                    <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
                 </button>
             </header>
             <section class="toolbar search-bar" aria-label="Find quotes">
@@ -282,7 +312,7 @@ h1{font-size:clamp(2rem,6vw,2.75rem);letter-spacing:-.06em;color:#80536b;text-sh
 
         function setTheme(isDark) {
             document.body.classList.toggle('dark', isDark);
-            themeToggle.textContent = isDark ? '☼' : '☾';
+            themeToggle.classList.toggle('is-dark', isDark);
             themeToggle.setAttribute('aria-pressed', String(isDark));
             themeToggle.setAttribute('aria-label', isDark ? 'Switch to light appearance' : 'Switch to dark appearance');
             try { localStorage.setItem('darkMode', String(isDark)); } catch (e) {}
