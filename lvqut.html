@@ -88,6 +88,19 @@ h1{font-size:clamp(1.42rem,6vw,1.8rem)}
 @media(max-width:350px){.container{width:calc(100% - 22px)}.search-bar button{padding:9px 10px}.quote-card{padding:17px 14px 13px}.quote-text{font-size:1.06rem}}
 @media(hover:none){.quote-card:hover,.back-btn:hover,.theme-toggle:hover{transform:none;box-shadow:inherit}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Compact discovery controls */
+.discovery-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:8px}
+.language-select{min-width:0;width:100%;border:1px solid rgba(255,255,255,.7);border-radius:13px;padding:10px 34px 10px 12px;background:rgba(255,255,255,.46);color:#806b7b;font:600 .8rem Inter,sans-serif;outline:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a58b9a 50%),linear-gradient(135deg,#a58b9a 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 11px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
+.surprise-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(255,255,255,.7);border-radius:13px;padding:9px 12px;background:rgba(255,255,255,.54);color:#95627d;font:600 .79rem Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.surprise-btn .material-icons{font-size:18px}
+.surprise-btn:hover{background:rgba(255,255,255,.9);transform:translateY(-1px)}
+.dark .language-select{background-color:rgba(25,25,40,.62);border-color:rgba(255,255,255,.1);color:#d6c4d4}
+.dark .surprise-btn{background:rgba(47,42,61,.72);border-color:rgba(255,255,255,.1);color:#e6bdd1}
+.dark .surprise-btn:hover{background:rgba(66,55,78,.88)}
+.dark .language-select option{background:#242337;color:#eee7f0}
+@media(max-width:600px){.discovery-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.language-select{grid-column:1;grid-row:1}.surprise-btn{grid-column:2;grid-row:1;padding:9px 11px}.results-meta{padding-top:8px}}
+@media(max-width:350px){.surprise-btn{font-size:0;width:40px;padding:8px}.surprise-btn .material-icons{font-size:20px}}
 </style>
 
 
@@ -99,25 +112,27 @@ h1{font-size:clamp(1.42rem,6vw,1.8rem)}
                     <span class="material-icons" aria-hidden="true">arrow_back</span>
                 </a>
                 <div class="brand">
-                    <span class="brand-mark">A little collection</span>
-                    <h1>Love, in little words</h1>
+                    <h1>Love notes</h1>
                 </div>
                 <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
                     <span class="material-icons" aria-hidden="true">dark_mode</span>
                 </button>
             </header>
-            <section class="intro" aria-label="Introduction">
-                <p>Small words. Soft moments. Feelings worth keeping.</p>
-            </section>
             <section class="toolbar search-bar" aria-label="Find quotes">
                 <div class="search-row">
                     <label class="search-field" for="search">
                         <span class="material-icons" aria-hidden="true">search</span>
-                        <input type="search" id="search" placeholder="Find a quote or language…" autocomplete="off" aria-label="Search quotes">
+                        <input type="search" id="search" placeholder="Search quotes…" autocomplete="off" aria-label="Search quotes">
                     </label>
-                    <button id="toggle-favorites" type="button" aria-label="Show favorite quotes" aria-pressed="false">♡ Favorites</button>
+                    <button id="toggle-favorites" type="button" aria-label="Show favorite quotes" aria-pressed="false">♡ Saved</button>
                 </div>
-                <div class="results-meta"><span id="results-count">All quotes</span><strong id="view-label">THE COLLECTION</strong></div>
+                <div class="discovery-row">
+                    <select id="language-filter" class="language-select" aria-label="Filter by language">
+                        <option value="all">All languages</option>
+                    </select>
+                    <button id="surprise-me" class="surprise-btn" type="button" aria-label="Show a random quote"><span class="material-icons" aria-hidden="true">shuffle</span><span>Surprise me</span></button>
+                </div>
+                <div class="results-meta"><span id="results-count">All quotes</span><strong id="view-label">ALL QUOTES</strong></div>
             </section>
             <section id="quotes" aria-live="polite" aria-label="Quotes"></section>
         </div>
@@ -133,6 +148,7 @@ h1{font-size:clamp(1.42rem,6vw,1.8rem)}
             favorites = Array.isArray(stored) ? stored.filter(item => typeof item === 'string') : [];
         } catch (e) { favorites = []; }
         let showFavorites = false;
+        let randomQuote = null;
 
         const quotesContainer = document.getElementById('quotes');
         const searchInput = document.getElementById('search');
@@ -140,6 +156,8 @@ h1{font-size:clamp(1.42rem,6vw,1.8rem)}
         const themeToggle = document.querySelector('.theme-toggle');
         const resultsCount = document.getElementById('results-count');
         const viewLabel = document.getElementById('view-label');
+        const languageFilter = document.getElementById('language-filter');
+        const surpriseButton = document.getElementById('surprise-me');
 
         function showToast(message) {
             const existing = document.querySelector('.toast');
@@ -154,7 +172,7 @@ h1{font-size:clamp(1.42rem,6vw,1.8rem)}
 
         function saveFavorites() {
             try { localStorage.setItem('favorites', JSON.stringify(favorites)); }
-            catch (e) { showToast('Favorites could not be saved on this device'); }
+            catch (e) { showToast('Could not save favorites on this device'); }
         }
 
         function setTheme(isDark) {
@@ -204,18 +222,20 @@ h1{font-size:clamp(1.42rem,6vw,1.8rem)}
 
         function renderQuotes() {
             const term = searchInput.value.trim().toLocaleLowerCase();
-            const filtered = quotes.filter(q => {
+            const selectedLanguage = languageFilter.value;
+            let filtered = quotes.filter(q => {
                 const matchesSearch = q.quote.toLocaleLowerCase().includes(term) || q.language.toLocaleLowerCase().includes(term);
                 const matchesFavorite = !showFavorites || favorites.includes(q.quote);
-                return matchesSearch && matchesFavorite;
+                const matchesLanguage = selectedLanguage === 'all' || q.language === selectedLanguage;
+                return matchesSearch && matchesFavorite && matchesLanguage;
             });
+            if (randomQuote) filtered = [randomQuote];
 
             quotesContainer.replaceChildren();
             resultsCount.textContent = filtered.length + (filtered.length === 1 ? ' quote' : ' quotes');
-            viewLabel.textContent = showFavorites ? 'SAVED FAVORITES' : 'THE COLLECTION';
-            favoritesBtn.textContent = showFavorites ? '♡ All quotes' : '♡ Favorites';
+            viewLabel.textContent = randomQuote ? 'A LITTLE SURPRISE' : (showFavorites ? 'SAVED' : 'ALL QUOTES');
+            favoritesBtn.textContent = showFavorites ? '♡ All' : '♡ Saved';
             favoritesBtn.setAttribute('aria-pressed', String(showFavorites));
-            favoritesBtn.setAttribute('aria-label', showFavorites ? 'Show all quotes' : 'Show favorite quotes');
 
             if (!filtered.length) {
                 const empty = document.createElement('div');
@@ -224,9 +244,9 @@ h1{font-size:clamp(1.42rem,6vw,1.8rem)}
                 icon.className = 'material-icons';
                 icon.textContent = showFavorites ? 'favorite_border' : 'search_off';
                 const heading = document.createElement('strong');
-                heading.textContent = showFavorites ? 'Nothing saved just yet' : 'No matching words';
+                heading.textContent = showFavorites ? 'No saved quotes' : 'No matches';
                 const detail = document.createElement('p');
-                detail.textContent = showFavorites ? 'Tap the heart on a quote to keep it close.' : 'Try another word or language.';
+                detail.textContent = showFavorites ? 'Save a quote with the heart button.' : 'Try another search or language.';
                 empty.append(icon, heading, detail);
                 quotesContainer.appendChild(empty);
                 return;
@@ -236,21 +256,18 @@ h1{font-size:clamp(1.42rem,6vw,1.8rem)}
                 const isFavorite = favorites.includes(q.quote);
                 const card = document.createElement('article');
                 card.className = 'quote-card';
-
                 const quoteText = document.createElement('p');
                 quoteText.className = 'quote-text';
                 quoteText.textContent = q.quote;
-
                 const footer = document.createElement('div');
                 footer.className = 'quote-footer';
                 const language = document.createElement('p');
                 language.className = 'language';
                 language.textContent = q.language;
-
                 const actions = document.createElement('div');
                 actions.className = 'actions';
                 actions.append(
-                    createActionButton('favorite', isFavorite ? 'favorite' : 'favorite_border', isFavorite ? 'Remove from favorites' : 'Add to favorites', q.quote, isFavorite),
+                    createActionButton('favorite', isFavorite ? 'favorite' : 'favorite_border', isFavorite ? 'Remove from saved' : 'Save quote', q.quote, isFavorite),
                     createActionButton('share', 'ios_share', 'Share quote', q.quote, false),
                     createActionButton('copy', 'content_copy', 'Copy quote', q.quote, false)
                 );
@@ -260,11 +277,47 @@ h1{font-size:clamp(1.42rem,6vw,1.8rem)}
             });
         }
 
+        function surpriseMe() {
+            const pool = quotes.filter(q => !randomQuote || q.quote !== randomQuote.quote);
+            if (!pool.length) return;
+            randomQuote = pool[Math.floor(Math.random() * pool.length)];
+            showFavorites = false;
+            searchInput.value = '';
+            languageFilter.value = 'all';
+            renderQuotes();
+            quotesContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function populateLanguages() {
+            [...new Set(quotes.map(q => q.language))].sort().forEach(language => {
+                const option = document.createElement('option');
+                option.value = language;
+                option.textContent = language;
+                languageFilter.appendChild(option);
+            });
+        }
+
         themeToggle.addEventListener('click', toggleDarkMode);
-        searchInput.addEventListener('input', renderQuotes);
+        searchInput.addEventListener('input', () => { randomQuote = null; renderQuotes(); });
+        languageFilter.addEventListener('change', () => { randomQuote = null; renderQuotes(); });
         favoritesBtn.addEventListener('click', () => {
             showFavorites = !showFavorites;
+            randomQuote = null;
             renderQuotes();
+        });
+        surpriseButton.addEventListener('click', surpriseMe);
+
+        document.addEventListener('keydown', event => {
+            if (event.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
+                event.preventDefault();
+                searchInput.focus();
+            }
+            if (event.key === 'Escape' && document.activeElement === searchInput) {
+                searchInput.value = '';
+                randomQuote = null;
+                renderQuotes();
+                searchInput.blur();
+            }
         });
 
         quotesContainer.addEventListener('click', async event => {
@@ -272,33 +325,31 @@ h1{font-size:clamp(1.42rem,6vw,1.8rem)}
             if (!button) return;
             const quote = button.dataset.quote;
             const action = button.dataset.action;
-
             if (action === 'favorite') {
                 favorites = favorites.includes(quote) ? favorites.filter(item => item !== quote) : [...favorites, quote];
                 saveFavorites();
                 renderQuotes();
-                showToast(favorites.includes(quote) ? 'Saved to favorites' : 'Removed from favorites');
+                showToast(favorites.includes(quote) ? 'Saved' : 'Removed');
                 return;
             }
-
             if (action === 'copy') {
-                try { await copyText(quote); showToast('Quote copied'); }
-                catch (e) { showToast('Could not copy this quote'); }
+                try { await copyText(quote); showToast('Copied'); }
+                catch (e) { showToast('Copy unavailable'); }
                 return;
             }
-
             if (action === 'share') {
                 try {
-                    if (navigator.share) await navigator.share({ title: 'A little love quote', text: quote });
-                    else { await copyText(quote); showToast('Quote copied to share'); return; }
-                    showToast('Ready to share');
+                    if (navigator.share) await navigator.share({ title: 'Love notes', text: quote });
+                    else { await copyText(quote); showToast('Copied to share'); return; }
+                    showToast('Shared');
                 } catch (e) {
-                    if (e.name !== 'AbortError') showToast('Sharing is unavailable right now');
+                    if (e.name !== 'AbortError') showToast('Sharing unavailable');
                 }
             }
         });
 
         const savedTheme = (() => { try { return localStorage.getItem('darkMode'); } catch (e) { return null; } })();
         setTheme(savedTheme === 'true');
+        populateLanguages();
         renderQuotes();
 </script>
