@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#f3f1fb" />
+  <meta name="theme-color" content="#080f21" />
   <title>Luma — Pastel Glass Pearl Merge</title>
   <!-- Fully self-contained: no CDN, remote font, framework, or external asset. -->
 
@@ -31,20 +31,20 @@
     }
 
     body[data-theme="twilight"] {
-      --bg-grad: linear-gradient(155deg, #0d1022 0%, #191d3a 52%, #241736 100%);
-      --text-primary: #f5f6fb;
-      --text-secondary: rgba(245, 246, 251, 0.64);
-      --glass-bg: rgba(30, 35, 64, 0.80);
-      --glass-border: rgba(255, 255, 255, 0.18);
-      --glass-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
-      --vessel-bg: rgba(18, 22, 42, 0.68);
-      --vessel-border: rgba(255, 255, 255, 0.22);
-      --pill-active-bg: rgba(255, 255, 255, 0.22);
-      --pill-active-text: #ffffff;
-      --danger-line: rgba(255, 128, 166, 0.48);
-      --danger-glow: rgba(255, 110, 155, 0.95);
-      --btn-primary-bg: #ffffff;
-      --btn-primary-text: #121526;
+      --bg-grad: radial-gradient(ellipse at 18% 0%, #1b3158 0%, transparent 48%), linear-gradient(155deg, #070d1d 0%, #101b36 52%, #21152f 100%);
+      --text-primary: #f8f4fb;
+      --text-secondary: rgba(226, 218, 238, 0.68);
+      --glass-bg: rgba(24, 35, 62, 0.72);
+      --glass-border: rgba(255, 190, 218, 0.20);
+      --glass-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.52), 0 0 24px rgba(232, 135, 180, 0.07);
+      --vessel-bg: rgba(12, 22, 43, 0.76);
+      --vessel-border: rgba(241, 166, 202, 0.25);
+      --pill-active-bg: linear-gradient(135deg, #f5b4d0, #c6b8f5);
+      --pill-active-text: #182039;
+      --danger-line: rgba(255, 145, 183, 0.52);
+      --danger-glow: rgba(255, 132, 177, 0.96);
+      --btn-primary-bg: linear-gradient(135deg, #f2a9ca, #c5b5f4);
+      --btn-primary-text: #182039;
     }
 
     body[data-theme="matcha"] {
@@ -316,24 +316,24 @@
     }
     body[data-theme="twilight"] {
       color-scheme: dark;
-      --page: #111722;
-      --ink: #f2f5fc;
-      --muted: #a7b0c2;
-      --glass: rgba(34,44,62,.72);
-      --glass-strong: rgba(42,53,74,.9);
-      --stroke: rgba(211,225,250,.15);
-      --shadow: 0 16px 42px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
-      --vessel: linear-gradient(155deg,rgba(25,36,54,.9),rgba(30,34,53,.82));
-      --vessel-stroke: rgba(205,221,248,.19);
-      --active: #e9eef9;
-      --active-ink: #202a3b;
-      --accent: #a8b8d7;
-      --primary: #e9eef9;
-      --primary-ink: #202a3b;
-      --danger-line: rgba(255,145,169,.52);
-      --danger-glow: #ff91a9;
-      --ambient-a: rgba(83,120,181,.28);
-      --ambient-b: rgba(139,103,171,.22);
+      --page: #080f21;
+      --ink: #fbf5fb;
+      --muted: #b8b5cc;
+      --glass: rgba(20,34,61,.72);
+      --glass-strong: rgba(28,43,73,.91);
+      --stroke: rgba(246,177,211,.19);
+      --shadow: 0 18px 46px rgba(0,0,0,.34), 0 0 28px rgba(231,130,179,.07), inset 0 1px 0 rgba(255,255,255,.08);
+      --vessel: linear-gradient(155deg,rgba(17,31,56,.94),rgba(35,29,57,.88));
+      --vessel-stroke: rgba(244,169,207,.24);
+      --active: linear-gradient(135deg,#f5b5d1,#c7baf5);
+      --active-ink: #182039;
+      --accent: #f2a8cb;
+      --primary: linear-gradient(135deg,#f2a9ca,#c5b5f4);
+      --primary-ink: #182039;
+      --danger-line: rgba(255,145,183,.55);
+      --danger-glow: #ff91b8;
+      --ambient-a: rgba(65,112,184,.30);
+      --ambient-b: rgba(205,103,164,.22);
     }
     body[data-theme="matcha"] {
       color-scheme: light;
@@ -518,8 +518,8 @@
     button:focus-visible { outline:3px solid rgba(89,142,230,.7); outline-offset:3px; }
 
     body[data-theme="twilight"] .vessel-shell { box-shadow:0 28px 68px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1); }
-    body[data-theme="twilight"] .icon-btn { color:#edf2fb; }
-    body[data-theme="twilight"] #gameOverModal > div { background:rgba(38,48,66,.96); border:1px solid var(--stroke); color:var(--ink); }
+    body[data-theme="twilight"] .icon-btn { color:#f5c2dc; }
+    body[data-theme="twilight"] #gameOverModal > div { background:linear-gradient(145deg,rgba(23,39,67,.98),rgba(48,33,63,.97)); border:1px solid var(--stroke); color:var(--ink); box-shadow:0 24px 70px rgba(0,0,0,.45),0 0 32px rgba(236,143,188,.08); }
     body[data-theme="twilight"] #pauseOverlay > div { background:var(--glass-strong); }
     body[data-theme="matcha"] .vessel-shell { box-shadow:0 26px 64px rgba(55,73,48,.15),inset 0 1px 0 rgba(255,255,255,.92); }
     body[data-theme="matcha"] #gameOverModal > div { background:rgba(250,251,246,.97); border:1px solid var(--stroke); color:var(--ink); }
@@ -659,7 +659,7 @@
 
       <nav class="glass-surface rounded-full p-0.5 flex items-center gap-0.5 shrink-0" aria-label="Theme switcher">
         <button type="button" data-theme-btn="cloud" class="seg-btn active text-[11px] font-medium px-2.5 rounded-full">Cloud</button>
-        <button type="button" data-theme-btn="twilight" class="seg-btn text-[11px] font-medium px-2.5 rounded-full">Twilight</button>
+        <button type="button" data-theme-btn="twilight" class="seg-btn text-[11px] font-medium px-2.5 rounded-full">Midnight</button>
         <button type="button" data-theme-btn="matcha" class="seg-btn text-[11px] font-medium px-2.5 rounded-full">Matcha</button>
       </nav>
     </header>
