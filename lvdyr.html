@@ -1,372 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="Cache-Control" content="public, max-age=3600">
-    <title>📖 Love Diary</title>
-    <style>
-:root{color-scheme:light;--ink:#342b33;--muted:#8b7c87;--glass:rgba(255,255,255,.62);--line:rgba(255,255,255,.72);--accent:#e879a0;--shadow:0 18px 55px rgba(116,67,91,.14)}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;color:var(--ink);background:#f8edf1;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
-body.dark-mode{color:#f4eaf0;--ink:#f4eaf0;--muted:#b5a5b3;--glass:rgba(38,30,43,.72);--line:rgba(255,255,255,.09);--shadow:0 20px 60px rgba(0,0,0,.28);color-scheme:dark}
-.background-wrapper{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.95),transparent 42%),radial-gradient(ellipse at 88% 82%,rgba(238,174,198,.45),transparent 42%),linear-gradient(145deg,#fbf3f6,#f2dce6 58%,#f8edf1);transition:background .45s ease}
-body.dark-mode .background-wrapper{background:radial-gradient(ellipse at 15% 8%,rgba(124,82,116,.2),transparent 40%),radial-gradient(ellipse at 90% 90%,rgba(117,65,101,.22),transparent 45%),linear-gradient(145deg,#17151e,#241b2a 58%,#191720)}
-.content-wrapper{height:100%;min-height:0;display:flex;flex-direction:column;position:relative;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 12px)}
-.header{height:54px;flex:0 0 54px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:12px;padding:0 10px;border:1px solid var(--line);border-radius:20px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 8px 28px rgba(83,51,69,.07);z-index:10}
-h1{font-size:16px;font-weight:650;letter-spacing:-.45px;text-align:center;color:var(--ink);white-space:nowrap}
-.back-button{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.58);font-size:22px;line-height:1;transition:transform .2s ease,background .2s ease}
-body.dark-mode .back-button{background:rgba(255,255,255,.08)}
-.back-button:active,.next-button:active{transform:scale(.93)}
-.theme-toggle{justify-self:end;display:flex;align-items:center}
-input[type=checkbox]{position:absolute;width:1px;height:1px;opacity:0}
-.toggle-switch{position:relative;width:44px;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;border:1px solid var(--line);border-radius:99px;background:rgba(255,224,236,.75);cursor:pointer;overflow:hidden;transition:background .3s ease}
-body.dark-mode .toggle-switch{background:rgba(126,91,137,.38)}
-.toggle-switch:before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(145deg,#fff,#f8dce8);box-shadow:0 2px 7px rgba(83,44,66,.18);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-input:checked+.toggle-switch:before{transform:translateX(16px);background:linear-gradient(145deg,#e9d8ff,#b9a5df)}
-.toggle-switch .sun,.toggle-switch .moon{font-size:10px;z-index:1;line-height:1;transition:opacity .2s ease}
-.toggle-switch .sun{opacity:1}.toggle-switch .moon{opacity:.35}
-input:checked+.toggle-switch .sun{opacity:.35}input:checked+.toggle-switch .moon{opacity:1}
-input:focus-visible+.toggle-switch{outline:3px solid rgba(232,121,160,.45);outline-offset:3px}
-.shorts-container{position:relative;flex:1;min-height:0;overflow:hidden;margin:14px 0 0;border-radius:28px;touch-action:pan-y;isolation:isolate}
-.short-card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;transition:transform .34s cubic-bezier(.22,.75,.25,1);padding:0 0 2px}
-.video-wrapper{position:relative;width:min(100%,420px);height:min(100%,calc((100vw - 32px)*1.7778));max-height:100%;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#17131a;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.48)}
-.video-wrapper>div:first-child{position:absolute;inset:0;width:100%;height:100%}
-.video-wrapper iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 24%,transparent 72%,rgba(0,0,0,.14));pointer-events:none}
-.next-button{position:absolute;right:14px;bottom:16px;width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.36);border-radius:50%;background:rgba(255,255,255,.22);color:white;text-decoration:none;font-size:22px;font-weight:400;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 22px rgba(0,0,0,.16);z-index:5;transition:transform .2s ease,background .2s ease}
-.next-button:hover{background:rgba(255,255,255,.34)}
-.next-button.hidden{display:none}
-.video-title{font-size:12px;line-height:1.3;color:var(--muted);text-align:center;letter-spacing:.15px}
-.error{color:var(--muted);font-size:14px;text-align:center;padding:24px}
-.heart{position:fixed;top:-2vh;font-size:11px;color:rgba(220,112,153,.52);animation:fall 4.5s linear infinite;pointer-events:none;z-index:0}
-body.dark-mode .heart{color:rgba(219,155,190,.45)}
-@keyframes fall{to{transform:translateY(105vh) rotate(260deg);opacity:0}}
-.loading-overlay{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;z-index:1000;background:rgba(250,241,246,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .35s ease}
-body.dark-mode .loading-overlay{background:rgba(25,21,31,.84)}
-.loading-spinner{width:30px;height:30px;border:2px solid rgba(220,120,158,.2);border-top-color:#d9789d;border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-overlay.hidden{opacity:0;pointer-events:none}
-@media(min-width:700px){.content-wrapper{max-width:900px;width:100%;margin:auto;padding-top:20px;padding-bottom:20px}.shorts-container{margin-top:18px}.video-wrapper{height:min(100%,min(76vh,760px));width:auto;aspect-ratio:9/16}.header{max-width:900px}}
-@media(max-width:480px){.content-wrapper{padding-left:10px;padding-right:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}.header{height:50px;flex-basis:50px;border-radius:17px;grid-template-columns:42px 1fr 42px;padding:0 8px}h1{font-size:15px}.shorts-container{margin-top:10px;border-radius:22px}.short-card{gap:7px}.video-wrapper{width:min(100%,420px);height:min(100%,calc((100vw - 20px)*1.7778));border-radius:22px}.next-button{width:42px;height:42px;right:12px;bottom:12px}}
-@media(max-height:560px) and (orientation:landscape){.content-wrapper{padding-top:6px;padding-bottom:6px}.header{height:42px;flex-basis:42px}.shorts-container{margin-top:6px}.video-wrapper{height:100%;width:auto;aspect-ratio:9/16}.video-title{display:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f1f4">
+<title>Love Diary ♡</title>
+<style>
+:root{color-scheme:light;--bg:#faf6f7;--surface:rgba(255,255,255,.76);--surface-solid:#fff;--ink:#302832;--muted:#93858f;--line:rgba(89,59,76,.09);--accent:#d9799d;--accent-soft:#f8e7ee;--shadow:0 12px 36px rgba(76,48,64,.07)}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 12% 0%,#fff 0,transparent 38%),radial-gradient(ellipse at 90% 28%,#f7e8ee 0,transparent 34%),var(--bg);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}body.dark-mode{color-scheme:dark;--bg:#17151c;--surface:rgba(39,33,44,.78);--surface-solid:#25202b;--ink:#f6edf2;--muted:#b5a7b3;--line:rgba(255,255,255,.08);--accent:#e69ab7;--accent-soft:#3b2937;--shadow:0 16px 42px rgba(0,0,0,.2);background:radial-gradient(ellipse at 12% 0%,#302434 0,transparent 40%),radial-gradient(ellipse at 90% 25%,#30202f 0,transparent 36%),var(--bg)}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}.page{width:min(100% - 36px,920px);margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 0 calc(env(safe-area-inset-bottom) + 36px)}
+.topbar{height:52px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:34px}.back,.theme{width:40px;height:40px;border:1px solid var(--line);border-radius:15px;background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:grid;place-items:center;color:var(--ink);text-decoration:none;box-shadow:0 4px 14px rgba(50,35,45,.035);cursor:pointer}.back{font-size:25px;line-height:1}.brand{text-align:center;font-size:16px;font-weight:680;letter-spacing:-.45px}.brand span{color:var(--accent);font-weight:500}.theme{justify-self:end;font-size:17px}
+.intro{margin:0 0 24px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:9px}.intro h1{font-size:clamp(29px,6vw,40px);line-height:1.08;letter-spacing:-1.5px;font-weight:700;margin:0 0 9px}.intro p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.gallery-meta{display:flex;align-items:center;justify-content:space-between;margin:0 2px 14px}.section-label{font-size:13px;font-weight:650;letter-spacing:-.2px}.count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.memory{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:19px;overflow:hidden;background:var(--surface-solid);box-shadow:var(--shadow);text-align:left;cursor:pointer;isolation:isolate;transition:transform .22s ease,box-shadow .22s ease}
+.memory:active{transform:scale(.975)}.thumb{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(145deg,#f1dce5,#e8dce9)}.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.75,.25,1),filter .3s}.memory:hover .thumb img{transform:scale(1.045)}.thumb:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(24,17,25,.28));pointer-events:none}
+.play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;padding-left:2px;color:#fff;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 18px rgba(0,0,0,.13);font-size:15px}
+.memory-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px 12px}.memory-title{font-size:12px;font-weight:620;letter-spacing:-.1px;color:var(--ink)}.memory-number{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.footer-note{text-align:center;color:var(--muted);font-size:11px;margin:24px 0 0;letter-spacing:.1px}
+.viewer{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);background:rgba(18,15,21,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.viewer.open{display:flex;animation:fadeIn .22s ease}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.viewer-shell{position:relative;width:min(100%,440px);height:min(100%,820px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.viewer-top{width:100%;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:12px;padding:0 2px}.viewer-count{opacity:.75;font-variant-numeric:tabular-nums}.close{width:38px;height:38px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer}.video-frame{width:100%;flex:1;min-height:0;max-height:calc(100% - 100px);aspect-ratio:9/16;border:0;border-radius:22px;background:#09080b;box-shadow:0 18px 60px rgba(0,0,0,.32)}.viewer-controls{width:100%;display:flex;align-items:center;justify-content:center;gap:22px}.nav-video{width:42px;height:42px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}.nav-video:disabled{opacity:.25;cursor:default}.viewer-hint{color:rgba(255,255,255,.56);font-size:10px}
+@media(min-width:640px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.memory{border-radius:22px}.thumb{aspect-ratio:4/4.7}.page{padding-top:34px}.topbar{margin-bottom:48px}.intro{margin-bottom:30px}}
+@media(min-width:850px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media(max-width:380px){.page{width:calc(100% - 24px);padding-top:calc(env(safe-area-inset-top) + 14px)}.gallery{gap:9px}.memory{border-radius:16px}.memory-info{padding:9px}.memory-title{font-size:11px}.thumb{aspect-ratio:4/5}.intro h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
-
-
-    <div class="background-wrapper"></div>
-    <div class="loading-overlay" id="loading-overlay">
-        <div class="loading-spinner"></div>
-    </div>
-    <div class="content-wrapper">
-        <div class="header">
-            <a href="https://zarnal.github.io/ZARNAL/zrnl" class="back-button" aria-label="Go back">‹</a>
-            <h1>Love Diary <span aria-hidden="true">♡</span></h1>
-            <div class="theme-toggle">
-                <input type="checkbox" id="theme-switch" onchange="toggleTheme()" aria-label="Toggle dark appearance">
-                <label for="theme-switch" class="toggle-switch">
-                    <span class="sun">☀️</span>
-                    <span class="moon">🌙</span>
-                </label>
-            </div>
-        </div>
-        <div id="shorts-container" class="shorts-container"></div>
-    </div>
-
-    <script>
-        // Load YouTube IFrame API
-        const tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        const firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-        // Global variables
-        const embeddedLinks = ["https://youtube.com/shorts/GIdB_PBCr7k?si=5hdjpI0hNfhJtwdG","https://youtube.com/shorts/6s0NAplfVis?si=FN_5PbATijth7LV_","https://youtube.com/shorts/jYTzeGuToPM?si=PM44fsb9y-oo-d55","https://youtube.com/shorts/FkL6hJXXAKc?si=xDk-6Czn96fp8xR0","https://youtube.com/shorts/wa0NULzT18o?si=Z8xZU-87bDqvm3zZ","https://youtube.com/shorts/25ngA_j_B3c?si=nUVM1nalDFMC48LJ","https://youtube.com/shorts/d-cvcMh5VEk?si=dMhJiSj6QT3fi5nh","https://youtube.com/shorts/CBfkrJr5coM?si=KjPN1oT3fxLGjb5F","https://youtube.com/shorts/aPY41czB6c8?si=TT6HXjfvNVZEQKQ2","https://youtube.com/shorts/9Z198ET4AGE?si=WyPPi9iEqiU6XQBX","https://youtube.com/shorts/ynIee3BWt7E?si=Ldhrt_vhtOImw-Ih","https://youtube.com/shorts/HLxuTeLVzYc?si=vI57_U9fcruqOvAO","https://youtube.com/shorts/JruT_9PEQTo?si=VYxh8ONtZVbyZoyx","https://youtube.com/shorts/NeaHnCe3mOc?si=HGNeMGs0hzFYX4aK","https://youtube.com/shorts/4IfbTDGsR-w?si=VdEnnmZj3lY6R1i1","https://youtube.com/shorts/ZaShDidHvnU?si=lqr5aJynb_YR0nTx","https://youtube.com/shorts/JcrrL-tS0Dc?si=-3O0hI0IaPj547G6","https://youtube.com/shorts/ge9ZVq5_Ohc?si=40K-0UvaUBaKINjv","https://youtube.com/shorts/a5xfcjn6tKk?si=gx7eAckD60TZZiEn","https://youtube.com/shorts/lUV6VI3u2zk?si=u_9SIyTLa_SYVHaH","https://youtube.com/shorts/ew3mXMXnh18?si=rDYOrd0Zx-Y3gsm3","https://youtube.com/shorts/c7vLuTRQe3s?si=4kg2aoRxgZE1D9Tu","https://youtube.com/shorts/utKf_AaJ8-U?si=uTKJOIMiAg7LEwdD","https://youtube.com/shorts/zhf5INkXw4A?si=2Wi6COdFd4idnSFf","https://youtube.com/shorts/H6DCl9JSPNg?si=p-zkJ4F0gXXWsVkQ","https://youtube.com/shorts/GyrkIqvpbf4?si=oD_DrlJzTIwfub-7","https://youtube.com/shorts/CzeWYyZB3pY?si=7yZf9K106jCxKJEu","https://youtube.com/shorts/HQYtLgFVCDo?si=9TI0ikizULuc7Ban","https://youtube.com/shorts/vjrixVgbOXc?si=nAiYKgXEgOqkKuEV","https://youtube.com/shorts/m_8fPr0wY1M?si=Jyx7527M_mAD0_aQ","https://youtube.com/shorts/QATeqRgeBXk?si=cDdioTFaaKU149W9","https://youtube.com/shorts/g6waiTodnJw?si=03lrWOBgAg1irQ17","https://youtube.com/shorts/8ibGr_KOtU8?si=0zGZTPoS41OM3Nz0","https://youtube.com/shorts/IXT4YEjR-pU?si=XCiFwflWBBIg7NQP","https://youtube.com/shorts/OHT4HRaygrc?si=e5KciR4EQplZ4m3M","https://youtube.com/shorts/Wn3XrRmUkdM?si=nlZ7XukuwCDs6qXu","https://youtube.com/shorts/pm4AsxhOpUI?si=zz_3223Nyo2VgL-A","https://youtube.com/shorts/ybvWHPaLmk8?si=RjM5J0rIh3kdD7LL","https://youtube.com/shorts/7HfF47MkE_s?si=nCtfHk49F0heIjxb","https://youtube.com/shorts/olqz5-OzkRE?si=TLzJZR-Moli0ZVMW","https://youtube.com/shorts/2deh2ZrvDfw?si=sEtCZFajVQTGOP3s","https://youtube.com/shorts/Rsq8e61gsHc?si=CPObUIAnRpmMRSIU","https://youtube.com/shorts/DhAYSCqQ3mA?si=hP1zQ_zmrQuoA5va","https://youtube.com/shorts/0XIbcXQRHMo?si=IVb5x1t6KFzIqvrZ","https://youtube.com/shorts/sOjYKaf1Yh8?si=aVRrfYZybsSN4PZe","https://youtube.com/shorts/Gtn7F3dUDvk?si=RsBjmB6df_MBN9h5","https://youtube.com/shorts/uJExjIHqUIQ?si=3C5bVo7lDqWmaLNM","https://youtube.com/shorts/8xtivj-iI00?si=GoynXfWTCAxA5Tk-","https://youtube.com/shorts/vWZ74Cuqbws?si=JrnHmt-4azWgMpUw","https://youtube.com/shorts/pqb7CLQGf08?si=wPVXv3h0CRZbj9eR","https://youtube.com/shorts/uogaT-qrd9s?si=FqbQi4ORbRaDfgav","https://youtube.com/shorts/FcKuNsYvdqg?si=qcDSHQUYM6w4jBIs","https://youtube.com/shorts/UZW4LROdwe0?si=gQSFgmxVJAiFa852","https://youtube.com/shorts/Lz3uwhVW-G0?si=cxCKnwcvG7R_l5Fy","https://youtube.com/shorts/sNAW5zxk0AU?si=-MiOsoX2si2M_VXl","https://youtube.com/shorts/oVkRNXpT3Qc?si=NM9ZWgEOp9apoA61","https://youtube.com/shorts/s5jCxo9MS2Q?si=ihxjZFMsaF5m4cHp","https://youtube.com/shorts/nOT_tdg9DNM?si=aqAzclNlrfIrRCzT","https://youtube.com/shorts/WN347ZKkBoQ?si=Q_PR7zEokC1WSito","https://youtube.com/shorts/mTB_TUfmi_8?si=rgI0p_vYKYyQ1JM9","https://youtube.com/shorts/kF6QFToMSCY?si=dT1xl9mUxlAQP6Kq","https://youtube.com/shorts/8WRJUGreZ5E?si=eRcd-DSM6hdrHIZd","https://youtube.com/shorts/vpE4NUFXM0k?si=1Ms_b46pi1ywMDQt","https://youtube.com/shorts/rCTPLFWrYDI?si=4EcptY3Rus9EXSy3","https://youtube.com/shorts/SnugbkchRmY?si=cRO2AKdgalPitb2c","https://youtube.com/shorts/NeqzpjPxy-8?si=kgBkhEG8Z_26tLCN","https://youtube.com/shorts/CIU78sg6hLc?si=Zz7UwdytDLdcx0I5","https://youtube.com/shorts/XikvUecUYpc?si=HvJA8mK52N8ucqrF","https://youtube.com/shorts/L711yFwrjWM?si=E-CWRYgiehvNySl3","https://youtube.com/shorts/VbzMCyGYSvg?si=vACdHPI6rOic1Sti","https://youtube.com/shorts/I2PlzhWMYnE?si=YlphWpMlR-hWBI5s","https://youtube.com/shorts/qkLFhmkfXlE?si=qzuhjrbILJjtD44A","https://youtube.com/shorts/oF_gvbrN8uQ?si=VuSH2WfIiHOa9_xo","https://youtube.com/shorts/YheGLS-D5PY?si=V2dQtbY0S0XqhVeg","https://youtube.com/shorts/xJHvHsZPPl8?si=AQig4FE5jTh--3tj","https://youtube.com/shorts/aj8hp5UgkL8?si=o-fOm6YOi2DNl_Qx","https://youtube.com/shorts/TOCIKNd4qPg?si=9nfQYhyUBFbtM1nX","https://youtube.com/shorts/qiMUEd8x_JE?si=cl6pO0tGGDev-D64","https://youtube.com/shorts/ShkQ6XeqAjU?si=jSZcu6leH2ud6pEA","https://youtube.com/shorts/7eRIKmVX3eA?si=LD5t6d62WZHF-z55","https://youtube.com/shorts/54SEs02zTGc?si=vgEevcpJ4_ngJjNd","https://youtube.com/shorts/FbayrVBl5ew?si=_j0SzE-t2RKeIM1k","https://youtube.com/shorts/97-6jnrnyLk?si=B8UcYxUK2QLCGTef","https://youtube.com/shorts/Bvh6h3sQfFI?si=pR6_SPPIWRZQLXkS","https://youtube.com/shorts/PdXwi749kuc?si=lC2nCkTzc-AjO7LT","https://youtube.com/shorts/Au0wgXC2XDw?si=KhtAQaGT3xutd2Cu","https://youtube.com/shorts/WTn3p_XjmP0?si=6w_k5RKJ1c5CcG5N","https://youtube.com/shorts/4r9u5M-kxTs?si=ia-N5acwl907qge-","https://youtube.com/shorts/5IC_ITNcUpI?si=exGB775V1abMZelq","https://youtube.com/shorts/HFji7RDMTBk?si=4blm2wVzydEsUpMa","https://youtube.com/shorts/pPKCX7m4EBE?si=NrRA1_3A74SRTW_H","https://youtube.com/shorts/byZRNfDeksI?si=BlZe4ZDWs79Gbqou","https://youtube.com/shorts/KPbvsJXhKyA?si=xQKHuS3ei-Hzvjrj","https://youtube.com/shorts/Qa1LrFSzXpY?si=WFtA0iv-UWDLMNSV","https://youtube.com/shorts/ic4VpDoT-QI?si=TXCxWyPKIUIBUVUk","https://youtube.com/shorts/sxggy0Z-DqI?si=saGaQU4RMMkMds32","https://youtube.com/shorts/9YGUt2rxfpM?si=IZInvTleiDienFmB","https://youtube.com/shorts/vMoY_HPWYBQ?si=4zEatI9zt4SdwZC3","https://youtube.com/shorts/Twuf5SamneI?si=dGuRiHKgW379btW0","https://youtube.com/shorts/zv-xacBNayU?si=jDiZO7fcHInZnWec","https://youtube.com/shorts/xJSg9BG1gQw?si=BWuAq7XksbToMzM-","https://youtube.com/shorts/N33F8CQaqu0?si=0nZ00ibBMKyP5Okm","https://youtube.com/shorts/e7mEaGz1DZs?si=fwmS98oy6TCIBQaR","https://youtube.com/shorts/1-E5dyKVVyQ?si=Je9yKQSpvnB0Ob4y","https://youtube.com/shorts/ZpfLabqsmAw?si=fvzVhqPDq81Wszh1","https://youtube.com/shorts/8SjJBcQsHO8?si=HAvqqyJg1nrykY9a","https://youtube.com/shorts/6d9bZo8qNIM?si=xAxd4p2W-gnknIPf","https://youtube.com/shorts/mCpCLk1Pwhw?si=nyjAVRHa5Xjf8v0M","https://youtube.com/shorts/k3jFQ5vks9I?si=oD7lsVO9kNMJGDJv","https://youtube.com/shorts/QqEnCoVZiiU?si=ZUnfC8dX9ox67K84","https://youtube.com/shorts/7KrqJgLHznY?si=ZY2bpgwKwuUn6vEl","https://youtube.com/shorts/CaW1Jctkw84?si=hq6SiEkNm_zKRUk3","https://youtube.com/shorts/--XGa9EaBxM?si=iJ6hlSG05P-eF9Ra","https://youtube.com/shorts/JAkXxVHZgVQ?si=-qY6w-q6Aa0Ff974","https://youtube.com/shorts/jEJsD2kLTnk?si=ATc8DIynMNqCn4Y3","https://youtube.com/shorts/m7TfR3fKluM?si=nBquWL5Hrc9mcOJ7","https://youtube.com/shorts/cFofz3bjZWk?si=ZFonUxjx0sgMZmAo","https://youtube.com/shorts/zt2ia9SA71w?si=OFvAzRaBSADA3fQs","https://youtube.com/shorts/CamIKmVzHZU?si=vRQHEnA4yWpwVWvT","https://youtube.com/shorts/y5mQ_zpjdqI?si=OB62EZUTQmD2ud5X","https://youtube.com/shorts/LEQ-hgIQF-4?si=P7m0bV7FSF8oSsht","https://youtube.com/shorts/U2sWnROfc0A?si=b9iRyROy6AKPt8Q-","https://youtube.com/shorts/9BmNs8t35qQ?si=qjjzSrwLHLFLmnC-","https://youtube.com/shorts/np1MZn7_AZ8?si=uqY_P2WZXhCUpVVY","https://youtube.com/shorts/Pofv6EmMfC4?si=U2NBGedsLlP9nZz2","https://youtube.com/shorts/nWxHB3ltIys?si=ZMXJfl4wbbx3vgiK","https://youtube.com/shorts/1t-xzLRQb2Q?si=mOEQOQgd6RFqQcoD","https://youtube.com/shorts/p3RgOwKjHD8?si=frpGyAt0dEN-WtE2","https://youtube.com/shorts/dSdt2uGBQ8o?si=TZUltXfZ7o4O4KXb","https://youtube.com/shorts/oVkRNXpT3Qc?si=h1rvHseUs8DLWgDr"];
-        let urls = embeddedLinks.filter(url => url.includes('youtube.com/shorts/') || url.includes('youtu.be/'));
-        urls = urls.slice(0, 20); // Keep the existing 20-video feed behavior
-        let currentIndex = 0;
-        let players = [];
-        let heartInterval = null;
-        let isSwiping = false;
-        let startY = 0;
-        let startTime = 0;
-        let lastScrollTime = 0;
-        let youtubeReady = false;
-        let feedRequested = false;
-
-        // Create falling heart animations
-        let heartCount = 0;
-        const maxHearts = 3;
-        function createHeart() {
-            if (heartCount >= maxHearts) return;
-            heartCount++;
-            const heart = document.createElement('div');
-            heart.className = 'heart';
-            heart.innerHTML = '♥';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 2 + 2 + 's';
-            heart.style.fontSize = Math.random() * 0.4 + 0.7 + 'rem';
-            document.body.appendChild(heart);
-            setTimeout(() => {
-                heart.remove();
-                heartCount--;
-            }, 4000);
-        }
-
-        // Convert YouTube Shorts URL to video ID
-        function getVideoId(url) {
-            try {
-                const videoIdMatch = url.match(/(?:shorts\/|v=|youtu\.be\/|watch\?v=)([a-zA-Z0-9_-]{11})/);
-                if (!videoIdMatch) {
-                    console.warn('Invalid YouTube URL:', url);
-                    return null;
-                }
-                return videoIdMatch[1];
-            } catch (e) {
-                console.error('Error parsing URL:', url, e);
-                return null;
-            }
-        }
-
-        // Shorts are embedded in this HTML; no spreadsheet request.
-        function fetchShortsUrls() {
-            feedRequested = true;
-            if (!urls.length) {
-                document.getElementById('shorts-container').innerHTML = '<p class="error">No romantic Shorts found.</p>';
-                document.getElementById('loading-overlay').classList.add('hidden');
-                return;
-            }
-            if (youtubeReady) setupVideos();
-        }
-
-        // Setup video cards
-        function setupVideos() {
-            const container = document.getElementById('shorts-container');
-            container.innerHTML = '';
-            updateCards();
-        }
-
-        // Update video cards
-        function updateCards() {
-            const container = document.getElementById('shorts-container');
-            container.innerHTML = '';
-            if (currentIndex >= urls.length) {
-                container.innerHTML = '<p class="error">No more Shorts available.</p>';
-                clearInterval(heartInterval);
-                return;
-            }
-
-            // Current video
-            const currentVideoId = getVideoId(urls[currentIndex]);
-            if (currentVideoId) {
-                const card = document.createElement('div');
-                card.className = 'short-card';
-                card.dataset.index = currentIndex;
-                card.style.transform = `translateY(0%)`;
-                card.innerHTML = `
-                    <div class="video-wrapper">
-                        <div id="player-${currentIndex}"></div>
-                        <div class="video-overlay"></div>
-                        ${currentIndex < urls.length - 1 ? '<a class="next-button" onclick="loadNextVideo()">↓</a>' : ''}
-                    </div>
-                    <p class="video-title">Romantic Short ${currentIndex + 1}</p>
-                `;
-                container.appendChild(card);
-                players[0] = new YT.Player(`player-${currentIndex}`, {
-                    height: '100%',
-                    width: '100%',
-                    videoId: currentVideoId,
-                    playerVars: {
-                        autoplay: 1,
-                        mute: 0,
-                        controls: 1,
-                        rel: 0,
-                        modestbranding: 1
-                    },
-                    events: {
-                        'onReady': onPlayerReady,
-                        'onStateChange': onPlayerStateChange,
-                        'onError': (e) => {
-                            console.error('Error with video:', currentVideoId, e);
-                            loadNextVideo();
-                        }
-                    }
-                });
-            }
-
-            // Next video
-            if (currentIndex + 1 < urls.length) {
-                const nextVideoId = getVideoId(urls[currentIndex + 1]);
-                if (nextVideoId) {
-                    const nextCard = document.createElement('div');
-                    nextCard.className = 'short-card';
-                    nextCard.dataset.index = currentIndex + 1;
-                    nextCard.style.transform = `translateY(100%)`;
-                    nextCard.innerHTML = `
-                        <div class="video-wrapper">
-                            <div id="player-${currentIndex + 1}"></div>
-                            <div class="video-overlay"></div>
-                            <a class="next-button" onclick="loadNextVideo()">↓</a>
-                        </div>
-                        <p class="video-title">Romantic Short ${currentIndex + 2}</p>
-                    `;
-                    container.appendChild(nextCard);
-                    players[1] = new YT.Player(`player-${currentIndex + 1}`, {
-                        height: '100%',
-                        width: '100%',
-                        videoId: nextVideoId,
-                        playerVars: {
-                            autoplay: 0,
-                            mute: 1,
-                            controls: 1,
-                            rel: 0,
-                            modestbranding: 1
-                        },
-                        events: {
-                            'onError': (e) => console.error('Error with next video:', nextVideoId, e)
-                        }
-                    });
-                }
-            }
-        }
-
-        // Handle player ready
-        function onPlayerReady(event) {
-            console.log('Player ready:', currentIndex);
-            event.target.playVideo(); // Ensure playback starts
-            document.getElementById('loading-overlay').classList.add('hidden');
-            clearInterval(heartInterval); // Pause hearts during playback
-        }
-
-        // Handle player state change
-        function onPlayerStateChange(event) {
-            if (event.data === YT.PlayerState.ENDED) {
-                loadNextVideo();
-            }
-        }
-
-        // Load next video
-        function loadNextVideo() {
-            if (players[0]) players[0].destroy();
-            players[0] = players[1];
-            players[1] = null;
-            currentIndex++;
-            if (currentIndex >= urls.length) {
-                document.getElementById('shorts-container').innerHTML = '<p class="error">No more Shorts available.</p>';
-                clearInterval(heartInterval);
-                return;
-            }
-            updateCards();
-            animateScroll(currentIndex);
-        }
-
-        // Animate scroll
-        function animateScroll(index) {
-            const cards = document.querySelectorAll('.short-card');
-            cards.forEach(card => {
-                const cardIndex = parseInt(card.dataset.index);
-                card.style.transform = `translateY(${(cardIndex - index) * 100}%)`;
-            });
-        }
-
-        // Handle touch events
-        function handleTouchStart(e) {
-            if (isSwiping) return;
-            startY = e.changedTouches[0].screenY;
-            startTime = Date.now();
-            isSwiping = true;
-        }
-
-        function handleTouchMove(e) {
-            if (!isSwiping) return;
-            const currentY = e.changedTouches[0].screenY;
-            const delta = currentY - startY;
-            const cards = document.querySelectorAll('.short-card');
-            cards.forEach(card => {
-                const cardIndex = parseInt(card.dataset.index);
-                const offset = (cardIndex - currentIndex) * 100 + delta / window.innerHeight * 100;
-                card.style.transform = `translateY(${offset}%)`;
-            });
-            e.preventDefault();
-        }
-
-        function handleTouchEnd(e) {
-            if (!isSwiping) return;
-            const endY = e.changedTouches[0].screenY;
-            const delta = endY - startY;
-            const duration = Date.now() - startTime;
-            const velocity = Math.abs(delta / duration);
-            const threshold = window.innerHeight * 0.1;
-            const velocityThreshold = 0.2;
-
-            if ((delta < -threshold || (delta < 0 && velocity > velocityThreshold)) && currentIndex < urls.length - 1) {
-                loadNextVideo();
-            } else if ((delta > threshold || (delta > 0 && velocity > velocityThreshold)) && currentIndex > 0) {
-                if (players[0]) players[0].destroy();
-                if (players[1]) players[1].destroy();
-                players = [];
-                currentIndex--;
-                updateCards();
-                animateScroll(currentIndex);
-            } else {
-                animateScroll(currentIndex);
-            }
-            isSwiping = false;
-        }
-
-        // Handle mouse wheel
-        function handleWheel(e) {
-            const now = Date.now();
-            if (now - lastScrollTime < 200 || isSwiping) return;
-            lastScrollTime = now;
-            if (e.deltaY > 20 && currentIndex < urls.length - 1) {
-                loadNextVideo();
-            } else if (e.deltaY < -20 && currentIndex > 0) {
-                if (players[0]) players[0].destroy();
-                if (players[1]) players[1].destroy();
-                players = [];
-                currentIndex--;
-                updateCards();
-                animateScroll(currentIndex);
-            }
-        }
-
-        // Toggle dark mode
-        function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            const backgroundWrapper = document.querySelector('.background-wrapper');
-            if (document.body.classList.contains('dark-mode')) {
-                backgroundWrapper.style.background = 'linear-gradient(135deg, #2a1b2e 0%, #3c2f45 100%)';
-            } else {
-                backgroundWrapper.style.background = 'linear-gradient(135deg, #ffe4e9 0%, #f4c4d2 100%)';
-            }
-            try { localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light'); } catch (e) {}
-        }
-
-        // Initialize
-        window.onload = () => {
-            console.log('Page loading started');
-            const savedTheme = (() => { try { return localStorage.getItem('theme'); } catch (e) { return null; } })();
-            if (savedTheme === 'dark') {
-                document.body.classList.add('dark-mode');
-                document.getElementById('theme-switch').checked = true;
-                document.querySelector('.background-wrapper').style.background = 'linear-gradient(135deg, #2a1b2e 0%, #3c2f45 100%)';
-            } else {
-                document.querySelector('.background-wrapper').style.background = 'linear-gradient(135deg, #ffe4e9 0%, #f4c4d2 100%)';
-            }
-            const container = document.getElementById('shorts-container');
-            container.addEventListener('touchstart', handleTouchStart);
-            container.addEventListener('touchmove', handleTouchMove);
-            container.addEventListener('touchend', handleTouchEnd);
-            container.addEventListener('wheel', handleWheel);
-            fetchShortsUrls();
-            setTimeout(() => {
-                document.getElementById('loading-overlay').classList.add('hidden');
-            }, 800);
-            heartInterval = setInterval(createHeart, 1200);
-        };
-
-        // YouTube API ready callback
-        function onYouTubeIframeAPIReady() {
-            youtubeReady = true;
-            if (feedRequested && urls.length > 0) setupVideos();
-        }
-    </script>
+</head>
+<body>
+<main class="page">
+<header class="topbar">
+<a class="back" href="https://zarnal.github.io/ZARNAL/zrnl" aria-label="Go back">‹</a>
+<div class="brand">Love Diary <span>♡</span></div>
+<button class="theme" id="themeButton" type="button" aria-label="Switch to dark mode">☾</button>
+</header>
+<section class="intro">
+<div class="eyebrow">A little collection of us</div>
+<h1>Little moments,<br> lovely feelings.</h1>
+<p>A place for the moments worth watching again. ♡</p>
+</section>
+<div class="gallery-meta"><div class="section-label">The collection</div><div class="count" id="memoryCount">20 moments</div></div>
+<section class="gallery" id="gallery" aria-label="Video memories"></section>
+<p class="footer-note">Made of little moments & lots of love ♡</p>
+</main>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Video player">
+<div class="viewer-shell">
+<div class="viewer-top"><span class="viewer-count" id="viewerCount">01 / 20</span><button class="close" id="closeViewer" aria-label="Close video">×</button></div>
+<iframe class="video-frame" id="videoFrame" title="Love Diary video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="viewer-controls"><button class="nav-video" id="previousVideo" aria-label="Previous video">‹</button><span class="viewer-hint">A little moment to replay</span><button class="nav-video" id="nextVideo" aria-label="Next video">›</button></div>
+</div>
+</div>
+<script>
+const embeddedLinks = ["https://youtube.com/shorts/GIdB_PBCr7k?si=5hdjpI0hNfhJtwdG","https://youtube.com/shorts/6s0NAplfVis?si=FN_5PbATijth7LV_","https://youtube.com/shorts/jYTzeGuToPM?si=PM44fsb9y-oo-d55","https://youtube.com/shorts/FkL6hJXXAKc?si=xDk-6Czn96fp8xR0","https://youtube.com/shorts/wa0NULzT18o?si=Z8xZU-87bDqvm3zZ","https://youtube.com/shorts/25ngA_j_B3c?si=nUVM1nalDFMC48LJ","https://youtube.com/shorts/d-cvcMh5VEk?si=dMhJiSj6QT3fi5nh","https://youtube.com/shorts/CBfkrJr5coM?si=KjPN1oT3fxLGjb5F","https://youtube.com/shorts/aPY41czB6c8?si=TT6HXjfvNVZEQKQ2","https://youtube.com/shorts/9Z198ET4AGE?si=WyPPi9iEqiU6XQBX","https://youtube.com/shorts/ynIee3BWt7E?si=Ldhrt_vhtOImw-Ih","https://youtube.com/shorts/HLxuTeLVzYc?si=vI57_U9fcruqOvAO","https://youtube.com/shorts/JruT_9PEQTo?si=VYxh8ONtZVbyZoyx","https://youtube.com/shorts/NeaHnCe3mOc?si=HGNeMGs0hzFYX4aK","https://youtube.com/shorts/4IfbTDGsR-w?si=VdEnnmZj3lY6R1i1","https://youtube.com/shorts/ZaShDidHvnU?si=lqr5aJynb_YR0nTx","https://youtube.com/shorts/JcrrL-tS0Dc?si=-3O0hI0IaPj547G6","https://youtube.com/shorts/ge9ZVq5_Ohc?si=40K-0UvaUBaKINjv","https://youtube.com/shorts/a5xfcjn6tKk?si=gx7eAckD60TZZiEn","https://youtube.com/shorts/lUV6VI3u2zk?si=u_9SIyTLa_SYVHaH","https://youtube.com/shorts/ew3mXMXnh18?si=rDYOrd0Zx-Y3gsm3","https://youtube.com/shorts/c7vLuTRQe3s?si=4kg2aoRxgZE1D9Tu","https://youtube.com/shorts/utKf_AaJ8-U?si=uTKJOIMiAg7LEwdD","https://youtube.com/shorts/zhf5INkXw4A?si=2Wi6COdFd4idnSFf","https://youtube.com/shorts/H6DCl9JSPNg?si=p-zkJ4F0gXXWsVkQ","https://youtube.com/shorts/GyrkIqvpbf4?si=oD_DrlJzTIwfub-7","https://youtube.com/shorts/CzeWYyZB3pY?si=7yZf9K106jCxKJEu","https://youtube.com/shorts/HQYtLgFVCDo?si=9TI0ikizULuc7Ban","https://youtube.com/shorts/vjrixVgbOXc?si=nAiYKgXEgOqkKuEV","https://youtube.com/shorts/m_8fPr0wY1M?si=Jyx7527M_mAD0_aQ","https://youtube.com/shorts/QATeqRgeBXk?si=cDdioTFaaKU149W9","https://youtube.com/shorts/g6waiTodnJw?si=03lrWOBgAg1irQ17","https://youtube.com/shorts/8ibGr_KOtU8?si=0zGZTPoS41OM3Nz0","https://youtube.com/shorts/IXT4YEjR-pU?si=XCiFwflWBBIg7NQP","https://youtube.com/shorts/OHT4HRaygrc?si=e5KciR4EQplZ4m3M","https://youtube.com/shorts/Wn3XrRmUkdM?si=nlZ7XukuwCDs6qXu","https://youtube.com/shorts/pm4AsxhOpUI?si=zz_3223Nyo2VgL-A","https://youtube.com/shorts/ybvWHPaLmk8?si=RjM5J0rIh3kdD7LL","https://youtube.com/shorts/7HfF47MkE_s?si=nCtfHk49F0heIjxb","https://youtube.com/shorts/olqz5-OzkRE?si=TLzJZR-Moli0ZVMW","https://youtube.com/shorts/2deh2ZrvDfw?si=sEtCZFajVQTGOP3s","https://youtube.com/shorts/Rsq8e61gsHc?si=CPObUIAnRpmMRSIU","https://youtube.com/shorts/DhAYSCqQ3mA?si=hP1zQ_zmrQuoA5va","https://youtube.com/shorts/0XIbcXQRHMo?si=IVb5x1t6KFzIqvrZ","https://youtube.com/shorts/sOjYKaf1Yh8?si=aVRrfYZybsSN4PZe","https://youtube.com/shorts/Gtn7F3dUDvk?si=RsBjmB6df_MBN9h5","https://youtube.com/shorts/uJExjIHqUIQ?si=3C5bVo7lDqWmaLNM","https://youtube.com/shorts/8xtivj-iI00?si=GoynXfWTCAxA5Tk-","https://youtube.com/shorts/vWZ74Cuqbws?si=JrnHmt-4azWgMpUw","https://youtube.com/shorts/pqb7CLQGf08?si=wPVXv3h0CRZbj9eR","https://youtube.com/shorts/uogaT-qrd9s?si=FqbQi4ORbRaDfgav","https://youtube.com/shorts/FcKuNsYvdqg?si=qcDSHQUYM6w4jBIs","https://youtube.com/shorts/UZW4LROdwe0?si=gQSFgmxVJAiFa852","https://youtube.com/shorts/Lz3uwhVW-G0?si=cxCKnwcvG7R_l5Fy","https://youtube.com/shorts/sNAW5zxk0AU?si=-MiOsoX2si2M_VXl","https://youtube.com/shorts/oVkRNXpT3Qc?si=NM9ZWgEOp9apoA61","https://youtube.com/shorts/s5jCxo9MS2Q?si=ihxjZFMsaF5m4cHp","https://youtube.com/shorts/nOT_tdg9DNM?si=aqAzclNlrfIrRCzT","https://youtube.com/shorts/WN347ZKkBoQ?si=Q_PR7zEokC1WSito","https://youtube.com/shorts/mTB_TUfmi_8?si=rgI0p_vYKYyQ1JM9","https://youtube.com/shorts/kF6QFToMSCY?si=dT1xl9mUxlAQP6Kq","https://youtube.com/shorts/8WRJUGreZ5E?si=eRcd-DSM6hdrHIZd","https://youtube.com/shorts/vpE4NUFXM0k?si=1Ms_b46pi1ywMDQt","https://youtube.com/shorts/rCTPLFWrYDI?si=4EcptY3Rus9EXSy3","https://youtube.com/shorts/SnugbkchRmY?si=cRO2AKdgalPitb2c","https://youtube.com/shorts/NeqzpjPxy-8?si=kgBkhEG8Z_26tLCN","https://youtube.com/shorts/CIU78sg6hLc?si=Zz7UwdytDLdcx0I5","https://youtube.com/shorts/XikvUecUYpc?si=HvJA8mK52N8ucqrF","https://youtube.com/shorts/L711yFwrjWM?si=E-CWRYgiehvNySl3","https://youtube.com/shorts/VbzMCyGYSvg?si=vACdHPI6rOic1Sti","https://youtube.com/shorts/I2PlzhWMYnE?si=YlphWpMlR-hWBI5s","https://youtube.com/shorts/qkLFhmkfXlE?si=qzuhjrbILJjtD44A","https://youtube.com/shorts/oF_gvbrN8uQ?si=VuSH2WfIiHOa9_xo","https://youtube.com/shorts/YheGLS-D5PY?si=V2dQtbY0S0XqhVeg","https://youtube.com/shorts/xJHvHsZPPl8?si=AQig4FE5jTh--3tj","https://youtube.com/shorts/aj8hp5UgkL8?si=o-fOm6YOi2DNl_Qx","https://youtube.com/shorts/TOCIKNd4qPg?si=9nfQYhyUBFbtM1nX","https://youtube.com/shorts/qiMUEd8x_JE?si=cl6pO0tGGDev-D64","https://youtube.com/shorts/ShkQ6XeqAjU?si=jSZcu6leH2ud6pEA","https://youtube.com/shorts/7eRIKmVX3eA?si=LD5t6d62WZHF-z55","https://youtube.com/shorts/54SEs02zTGc?si=vgEevcpJ4_ngJjNd","https://youtube.com/shorts/FbayrVBl5ew?si=_j0SzE-t2RKeIM1k","https://youtube.com/shorts/97-6jnrnyLk?si=B8UcYxUK2QLCGTef","https://youtube.com/shorts/Bvh6h3sQfFI?si=pR6_SPPIWRZQLXkS","https://youtube.com/shorts/PdXwi749kuc?si=lC2nCkTzc-AjO7LT","https://youtube.com/shorts/Au0wgXC2XDw?si=KhtAQaGT3xutd2Cu","https://youtube.com/shorts/WTn3p_XjmP0?si=6w_k5RKJ1c5CcG5N","https://youtube.com/shorts/4r9u5M-kxTs?si=ia-N5acwl907qge-","https://youtube.com/shorts/5IC_ITNcUpI?si=exGB775V1abMZelq","https://youtube.com/shorts/HFji7RDMTBk?si=4blm2wVzydEsUpMa","https://youtube.com/shorts/pPKCX7m4EBE?si=NrRA1_3A74SRTW_H","https://youtube.com/shorts/byZRNfDeksI?si=BlZe4ZDWs79Gbqou","https://youtube.com/shorts/KPbvsJXhKyA?si=xQKHuS3ei-Hzvjrj","https://youtube.com/shorts/Qa1LrFSzXpY?si=WFtA0iv-UWDLMNSV","https://youtube.com/shorts/ic4VpDoT-QI?si=TXCxWyPKIUIBUVUk","https://youtube.com/shorts/sxggy0Z-DqI?si=saGaQU4RMMkMds32","https://youtube.com/shorts/9YGUt2rxfpM?si=IZInvTleiDienFmB","https://youtube.com/shorts/vMoY_HPWYBQ?si=4zEatI9zt4SdwZC3","https://youtube.com/shorts/Twuf5SamneI?si=dGuRiHKgW379btW0","https://youtube.com/shorts/zv-xacBNayU?si=jDiZO7fcHInZnWec","https://youtube.com/shorts/xJSg9BG1gQw?si=BWuAq7XksbToMzM-","https://youtube.com/shorts/N33F8CQaqu0?si=0nZ00ibBMKyP5Okm","https://youtube.com/shorts/e7mEaGz1DZs?si=fwmS98oy6TCIBQaR","https://youtube.com/shorts/1-E5dyKVVyQ?si=Je9yKQSpvnB0Ob4y","https://youtube.com/shorts/ZpfLabqsmAw?si=fvzVhqPDq81Wszh1","https://youtube.com/shorts/8SjJBcQsHO8?si=HAvqqyJg1nrykY9a","https://youtube.com/shorts/6d9bZo8qNIM?si=xAxd4p2W-gnknIPf","https://youtube.com/shorts/mCpCLk1Pwhw?si=nyjAVRHa5Xjf8v0M","https://youtube.com/shorts/k3jFQ5vks9I?si=oD7lsVO9kNMJGDJv","https://youtube.com/shorts/QqEnCoVZiiU?si=ZUnfC8dX9ox67K84","https://youtube.com/shorts/7KrqJgLHznY?si=ZY2bpgwKwuUn6vEl","https://youtube.com/shorts/CaW1Jctkw84?si=hq6SiEkNm_zKRUk3","https://youtube.com/shorts/--XGa9EaBxM?si=iJ6hlSG05P-eF9Ra","https://youtube.com/shorts/JAkXxVHZgVQ?si=-qY6w-q6Aa0Ff974","https://youtube.com/shorts/jEJsD2kLTnk?si=ATc8DIynMNqCn4Y3","https://youtube.com/shorts/m7TfR3fKluM?si=nBquWL5Hrc9mcOJ7","https://youtube.com/shorts/cFofz3bjZWk?si=ZFonUxjx0sgMZmAo","https://youtube.com/shorts/zt2ia9SA71w?si=OFvAzRaBSADA3fQs","https://youtube.com/shorts/CamIKmVzHZU?si=vRQHEnA4yWpwVWvT","https://youtube.com/shorts/y5mQ_zpjdqI?si=OB62EZUTQmD2ud5X","https://youtube.com/shorts/LEQ-hgIQF-4?si=P7m0bV7FSF8oSsht","https://youtube.com/shorts/U2sWnROfc0A?si=b9iRyROy6AKPt8Q-","https://youtube.com/shorts/9BmNs8t35qQ?si=qjjzSrwLHLFLmnC-","https://youtube.com/shorts/np1MZn7_AZ8?si=uqY_P2WZXhCUpVVY","https://youtube.com/shorts/Pofv6EmMfC4?si=U2NBGedsLlP9nZz2","https://youtube.com/shorts/nWxHB3ltIys?si=ZMXJfl4wbbx3vgiK","https://youtube.com/shorts/1t-xzLRQb2Q?si=mOEQOQgd6RFqQcoD","https://youtube.com/shorts/p3RgOwKjHD8?si=frpGyAt0dEN-WtE2","https://youtube.com/shorts/dSdt2uGBQ8o?si=TZUltXfZ7o4O4KXb","https://youtube.com/shorts/oVkRNXpT3Qc?si=h1rvHseUs8DLWgDr"];
+const urls=embeddedLinks.filter(url=>url.includes('youtube.com/shorts/')||url.includes('youtu.be/')).slice(0,20);
+const gallery=document.getElementById('gallery'),viewer=document.getElementById('viewer'),frame=document.getElementById('videoFrame');
+let activeIndex=0,returnScroll=0;
+function getVideoId(url){try{const match=url.match(/(?:shorts\/|v=|youtu\.be\/|watch\?v=)([a-zA-Z0-9_-]{11})/);return match?match[1]:null}catch(e){return null}}
+function renderGallery(){
+gallery.innerHTML='';
+urls.forEach((url,index)=>{const id=getVideoId(url);if(!id)return;
+const card=document.createElement('button');card.type='button';card.className='memory';card.setAttribute('aria-label','Play memory '+(index+1));
+card.innerHTML='<span class="thumb"><img loading="'+(index<4?'eager':'lazy')+'" decoding="async" alt="" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><span class="play" aria-hidden="true">▶</span></span><span class="memory-info"><span class="memory-title">A little moment</span><span class="memory-number">'+String(index+1).padStart(2,'0')+'</span></span>';
+card.addEventListener('click',()=>openVideo(index));gallery.appendChild(card)});
+document.getElementById('memoryCount').textContent=urls.length+' moments';
+}
+function openVideo(index){activeIndex=Math.max(0,Math.min(index,urls.length-1));returnScroll=window.scrollY;updateViewer();viewer.classList.add('open');document.body.style.overflow='hidden';document.getElementById('closeViewer').focus()}
+function updateViewer(){const id=getVideoId(urls[activeIndex]);frame.src=id?'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1':'';document.getElementById('viewerCount').textContent=String(activeIndex+1).padStart(2,'0')+' / '+String(urls.length).padStart(2,'0');document.getElementById('previousVideo').disabled=activeIndex===0;document.getElementById('nextVideo').disabled=activeIndex===urls.length-1}
+function closeViewer(){viewer.classList.remove('open');frame.src='';document.body.style.overflow='';window.scrollTo(0,returnScroll)}
+function stepVideo(direction){const next=activeIndex+direction;if(next>=0&&next<urls.length){activeIndex=next;updateViewer()}}
+document.getElementById('closeViewer').addEventListener('click',closeViewer);
+document.getElementById('previousVideo').addEventListener('click',()=>stepVideo(-1));
+document.getElementById('nextVideo').addEventListener('click',()=>stepVideo(1));
+viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});
+document.addEventListener('keydown',e=>{if(!viewer.classList.contains('open'))return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowLeft')stepVideo(-1);if(e.key==='ArrowRight')stepVideo(1)});
+let touchStartX=0;viewer.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});viewer.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStartX;if(Math.abs(dx)>75)stepVideo(dx<0?1:-1)},{passive:true});
+const themeButton=document.getElementById('themeButton');function applyTheme(dark){document.body.classList.toggle('dark-mode',dark);themeButton.textContent=dark?'☀':'☾';themeButton.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');try{localStorage.setItem('love-diary-theme',dark?'dark':'light')}catch(e){}}
+let saved='light';try{saved=localStorage.getItem('love-diary-theme')||'light'}catch(e){}applyTheme(saved==='dark');themeButton.addEventListener('click',()=>applyTheme(!document.body.classList.contains('dark-mode')));
+renderGallery();
+</script>
+</body>
+</html>
