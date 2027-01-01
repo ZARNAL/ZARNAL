@@ -110,7 +110,32 @@
       box-shadow: var(--glass-shadow);
     }
 
-    .luma-back{width:30px;height:30px;min-width:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--text-primary);text-decoration:none;flex-shrink:0;transition:transform .18s ease,background .18s ease}\n    .luma-back:active{transform:scale(.9)}\n    .luma-back:focus-visible{outline:2px solid var(--danger-glow);outline-offset:3px}\n    .luma-back svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n\n    .seg-btn {
+        .luma-back{
+      height:32px;min-width:32px;padding:0 10px;gap:6px;
+      display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid var(--glass-border);border-radius:999px;
+      color:var(--text-primary);text-decoration:none;flex-shrink:0;
+      box-shadow:var(--glass-shadow);
+      transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .luma-back:active{transform:scale(.94)}
+    .luma-back:focus-visible{outline:2px solid var(--danger-glow);outline-offset:3px}
+    .luma-back svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .luma-back-label{font-size:10px;font-weight:650;letter-spacing:.01em}
+    .luma-brand{display:inline-flex;align-items:center;gap:7px;min-width:0}
+    .luma-mark{
+      width:29px;height:29px;min-width:29px;border-radius:10px;
+      display:grid;place-items:center;overflow:hidden;
+      background:linear-gradient(145deg,#b8dfff 0%,#c8b8fa 48%,#f5b4d0 100%);
+      border:1px solid rgba(255,255,255,.72);
+      box-shadow:0 3px 10px rgba(130,117,190,.2),inset 0 1px 0 rgba(255,255,255,.7);
+    }
+    .luma-mark svg{width:19px;height:19px;display:block;filter:drop-shadow(0 1px 1px rgba(75,60,110,.16))}
+    .luma-wordmark{font-size:15px;font-weight:700;letter-spacing:-.045em;line-height:1}
+    @media(max-width:360px){.luma-back{padding:0 8px}.luma-back-label{display:none}.luma-mark{width:27px;height:27px;min-width:27px}}
+    
+    .seg-btn {
       color: var(--text-secondary);
       transition: background 0.18s ease, color 0.18s ease;
       cursor: pointer;
@@ -651,10 +676,21 @@
   <div class="app-shell">
     <!-- Top Header: separate brand and theme selection zones -->
     <header class="w-full max-w-[420px] flex items-center justify-between gap-2 shrink-0">
-      <div class="flex items-center gap-1.5 pl-0.5 min-w-0">
-        <a href="https://zarnal.github.io/ZARNAL/fun.html" class="luma-back glass-surface" aria-label="Back to Fun" title="Back to Fun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
-        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-300 via-violet-200 to-rose-200 ring-1 ring-white/80 shrink-0"></span>
-        <span class="text-[15px] font-semibold tracking-tight truncate">Luma</span>
+      <div class="flex items-center gap-2 pl-0.5 min-w-0">
+        <a href="https://zarnal.github.io/ZARNAL/fun.html" class="luma-back glass-surface" aria-label="Back to Fun" title="Back to Fun">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span class="luma-back-label">Back</span>
+        </a>
+        <div class="luma-brand">
+          <span class="luma-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 4.5c-3.2 4.2-7.1 7.7-7.1 13a7.1 7.1 0 0 0 14.2 0c0-5.3-3.9-8.8-7.1-13Z" fill="rgba(255,255,255,.92)" stroke="rgba(255,255,255,.98)" stroke-width="1"/>
+              <path d="M12.1 18.1c.5 2.2 2 3.5 4.1 3.8" stroke="#a18bd8" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="m23.8 5 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="luma-wordmark">Luma</span>
+        </div>
         <span id="comboBadge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full glass-surface text-rose-500 shrink-0">×2</span>
       </div>
 
