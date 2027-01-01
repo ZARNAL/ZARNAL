@@ -3,39 +3,33 @@
     <title>Fancy Font Converter</title>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
     <style>
-:root{color-scheme:light;--ink:#29232d;--muted:#827986;--rose:#c77f9d;--line:rgba(124,91,116,.13);--glass:rgba(255,255,255,.72);--shadow:0 18px 55px rgba(105,75,99,.10)}
-*{box-sizing:border-box}
-html{min-height:100%;scroll-behavior:smooth}
-body{margin:0;min-height:100vh;padding:18px 20px 54px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 12% 0%,rgba(255,220,231,.8),transparent 38%),radial-gradient(ellipse at 92% 18%,rgba(225,218,250,.72),transparent 34%),linear-gradient(155deg,#fbf9fc,#f7f2f7 55%,#fdf7f6);overflow-x:hidden}
+:root{color-scheme:light;--ink:#29232d;--muted:#827986;--line:rgba(124,91,116,.13);--glass:rgba(255,255,255,.72);--shadow:0 12px 35px rgba(105,75,99,.08);--page:radial-gradient(ellipse at 12% 0%,rgba(255,220,231,.65),transparent 38%),radial-gradient(ellipse at 92% 18%,rgba(225,218,250,.55),transparent 34%),linear-gradient(155deg,#fbf9fc,#f7f2f7 55%,#fdf7f6);--panel:rgba(255,255,255,.58);--field:rgba(255,255,255,.78);--edge:rgba(255,255,255,.92);--card-text:#433744;--copy-bg:linear-gradient(145deg,#fff,#f9edf3);--copy-color:#a45f7e}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#f4edf5;--muted:#b6a9bb;--line:rgba(255,255,255,.1);--glass:rgba(35,29,48,.76);--shadow:0 16px 42px rgba(0,0,0,.24);--page:radial-gradient(ellipse at 12% 0%,rgba(111,67,102,.3),transparent 40%),radial-gradient(ellipse at 92% 12%,rgba(69,65,119,.28),transparent 36%),linear-gradient(155deg,#171522,#201b2b 58%,#191722);--panel:rgba(39,32,51,.68);--field:rgba(19,17,29,.55);--edge:rgba(255,255,255,.09);--card-text:#f1e8f2;--copy-bg:linear-gradient(145deg,#493449,#362a40);--copy-color:#f0b8d0}
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:10px 18px 30px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--page);overflow-x:hidden}
 .page-shell{width:min(100%,920px);margin:0 auto}
-header{height:58px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin:0 auto 24px;padding:0 4px}
-.back-button{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;text-decoration:none;color:#765b70;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(92,66,91,.08);font-size:23px;transition:transform .2s,background .2s}
-.back-button:active{transform:scale(.92)}
-header h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(20px,4vw,25px);letter-spacing:-.6px;text-align:center;margin:0}
-.header-space{width:40px}
-.hero{text-align:center;margin:12px auto 25px;max-width:650px}
-.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid rgba(199,127,157,.16);border-radius:999px;background:rgba(255,255,255,.55);color:#a36d88;font-size:11px;font-weight:650;letter-spacing:1.5px;text-transform:uppercase}
-.hero h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,6vw,48px);font-weight:500;letter-spacing:-1.6px;line-height:1.08;margin:14px 0 8px}
-.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
-.input-container{width:100%;max-width:760px;margin:0 auto 26px;padding:10px;border:1px solid rgba(255,255,255,.9);border-radius:25px;background:rgba(255,255,255,.58);box-shadow:var(--shadow);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.input-top{display:flex;align-items:center;justify-content:space-between;padding:5px 8px 9px;color:#9b8797;font-size:11px;font-weight:650;letter-spacing:1.1px;text-transform:uppercase}
-.input-container textarea{display:block;width:100%;min-height:112px;resize:vertical;border:1px solid var(--line);border-radius:17px;padding:16px;background:rgba(255,255,255,.78);font:16px/1.55 inherit;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
-.input-container textarea:focus{border-color:rgba(199,127,157,.58);box-shadow:0 0 0 4px rgba(199,127,157,.10)}
-.input-container textarea::placeholder{color:#b5a8b3}
-.output-container{width:100%;max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.output-box{min-width:0;display:flex;align-items:center;gap:12px;padding:15px 14px;border-radius:19px;border:1px solid rgba(255,255,255,.92);background:var(--glass);box-shadow:0 7px 24px rgba(91,67,90,.055);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:rise .35s both;transition:transform .2s,box-shadow .2s,border-color .2s}
-.output-box:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(91,67,90,.1);border-color:rgba(199,127,157,.25)}
-.output-text{min-width:0;flex:1;margin:0;color:#433744;font-size:16px;line-height:1.55;overflow-wrap:anywhere;word-break:break-word}
-.copy-button{flex:0 0 auto;min-width:66px;min-height:38px;padding:0 13px;border:1px solid rgba(199,127,157,.18);border-radius:999px;background:linear-gradient(145deg,#fff,#f9edf3);color:#a45f7e;font-size:12px;font-weight:650;cursor:pointer;transition:transform .18s,background .2s,box-shadow .2s}
-.copy-button:active{transform:scale(.94)}
-.copy-button.copied{background:#e8f5ed!important;color:#397c58!important;border-color:#d2eadb}
-.copy-button.copied::after{content:"Copied"}
-.copy-button.error{background:#fff0f0!important;color:#b64c57!important}
-.copy-button.error::after{content:"Retry"}
+header{height:46px;display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin:0 auto 8px;padding:0 2px}
+.back-button{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--edge);box-shadow:0 4px 14px rgba(40,25,48,.08);font-size:23px;transition:transform .2s}
+.back-button:active,.theme-toggle:active{transform:scale(.92)}
+header h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:20px;letter-spacing:-.6px;text-align:center;margin:0}
+.header-actions{display:flex;justify-content:flex-end}
+.theme-toggle{width:36px;height:36px;border:1px solid var(--edge);border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--ink);font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(40,25,48,.08);transition:transform .2s,background .25s}
+.theme-toggle .moon{display:none}:root[data-theme="dark"] .theme-toggle .sun{display:none}:root[data-theme="dark"] .theme-toggle .moon{display:inline}
+.hero{text-align:center;margin:0 auto 12px}.hero h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(27px,5vw,36px);font-weight:500;letter-spacing:-1.2px;line-height:1.08;margin:4px 0}
+.input-container{width:100%;max-width:760px;margin:0 auto 13px;padding:8px;border:1px solid var(--edge);border-radius:20px;background:var(--panel);box-shadow:var(--shadow);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.input-top{display:flex;align-items:center;justify-content:space-between;padding:3px 7px 7px;color:var(--muted);font-size:10px;font-weight:650;letter-spacing:1px;text-transform:uppercase}
+.input-container textarea{display:block;width:100%;min-height:70px;max-height:160px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:11px;background:var(--field);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.input-container textarea:focus{border-color:rgba(199,127,157,.58);box-shadow:0 0 0 4px rgba(199,127,157,.10)}.input-container textarea::placeholder{color:var(--muted)}
+.output-container{width:100%;max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.output-box{min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:15px;border:1px solid var(--edge);background:var(--glass);box-shadow:0 7px 24px rgba(40,25,48,.055);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:rise .35s both;transition:transform .2s,box-shadow .2s,border-color .2s}
+.output-box:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(40,25,48,.1);border-color:rgba(199,127,157,.25)}
+.output-text{min-width:0;flex:1;margin:0;color:var(--card-text);font-size:15px;line-height:1.4;overflow-wrap:anywhere;word-break:break-word}
+.copy-button{flex:0 0 auto;min-width:62px;min-height:36px;padding:0 12px;border:1px solid rgba(199,127,157,.18);border-radius:999px;background:var(--copy-bg);color:var(--copy-color);font-size:12px;font-weight:650;cursor:pointer;transition:transform .18s,background .2s}
+.copy-button:active{transform:scale(.94)}.copy-button.copied{background:#e8f5ed!important;color:#397c58!important;border-color:#d2eadb}.copy-button.copied::after{content:"Copied"}.copy-button.error::after{content:"Retry"}
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rgba(190,116,151,.45);outline-offset:3px}
 @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:620px){body{padding:10px 13px 34px}header{height:48px;margin-bottom:16px;grid-template-columns:40px 1fr 40px}header h1{font-size:19px}.back-button{width:36px;height:36px}.hero{margin:8px auto 18px}.hero h2{font-size:36px}.hero p{font-size:13px}.input-container{padding:8px;border-radius:21px;margin-bottom:19px}.input-container textarea{min-height:96px;font-size:16px;padding:13px}.output-container{grid-template-columns:1fr;gap:9px}.output-box{padding:12px 13px;border-radius:17px}.output-text{font-size:15px}.copy-button{min-width:62px;min-height:40px}}
-@media(max-width:360px){body{padding-left:10px;padding-right:10px}.hero h2{font-size:32px}.output-box{gap:8px;padding:11px}.copy-button{min-width:58px;padding:0 10px}}
+@media(max-width:620px){body{padding:8px 12px 24px}header{height:42px;margin-bottom:5px}header h1{font-size:19px}.hero{margin-bottom:10px}.hero h2{font-size:29px}.input-container{padding:7px;border-radius:17px;margin-bottom:11px}.input-container textarea{min-height:64px;padding:10px}.output-container{grid-template-columns:1fr;gap:8px}.output-box{padding:9px 11px;border-radius:14px}.output-text{font-size:14px}.copy-button{min-width:60px;min-height:36px}}
+@media(max-width:360px){body{padding-left:9px;padding-right:9px}.hero h2{font-size:27px}.output-box{gap:8px;padding:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
@@ -44,12 +38,10 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rg
     <header>
         <a href="https://zarnal.github.io/ZARNAL/zrnl.html" class="back-button" aria-label="Go back">‹</a>
         <h1>Fancy Fonts</h1>
-        <span class="header-space" aria-hidden="true"></span>
+        <div class="header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle appearance"><span class="sun" aria-hidden="true">☼</span><span class="moon" aria-hidden="true">☾</span></button></div>
     </header>
     <section class="hero">
-        <span class="eyebrow">✦ Your words, your style</span>
         <h2>Make it yours.</h2>
-        <p>Turn a simple message into something memorable.</p>
     </section>
     <section class="input-container" aria-label="Text input">
         <div class="input-top"><span>Your text</span><span>Live preview</span></div>
@@ -61,6 +53,17 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rg
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('inputText').addEventListener('input', convertText);
+            const themeToggle = document.getElementById('themeToggle');
+            const savedTheme = localStorage.getItem('fancy-font-theme');
+            if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+            themeToggle.addEventListener('click', () => {
+                const dark = document.documentElement.dataset.theme !== 'dark';
+                if (dark) document.documentElement.dataset.theme = 'dark';
+                else delete document.documentElement.dataset.theme;
+                localStorage.setItem('fancy-font-theme', dark ? 'dark' : 'light');
+                themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+            });
+            themeToggle.setAttribute('aria-label', document.documentElement.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
             convertText();
         });
 
