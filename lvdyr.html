@@ -76,7 +76,6 @@ let touchStartX=0;viewer.addEventListener('touchstart',e=>{touchStartX=e.changed
 const themeButton=document.getElementById('themeButton');function applyTheme(dark){document.body.classList.toggle('dark-mode',dark);themeButton.textContent=dark?'☀':'☾';themeButton.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');try{localStorage.setItem('love-diary-theme',dark?'dark':'light')}catch(e){}}
 let saved='light';try{saved=localStorage.getItem('love-diary-theme')||'light'}catch(e){}applyTheme(saved==='dark');themeButton.addEventListener('click',()=>applyTheme(!document.body.classList.contains('dark-mode')));
 renderGallery();
-verifyAvailableVideos();
 </script>
 </body>
 </html>
