@@ -136,6 +136,7 @@ body::after { width:48vmax;height:48vmax;bottom:-34vmax;left:-18vmax;background:
 .mode-btn.active { background:var(--pill-active-bg);color:var(--text-primary);box-shadow:0 2px 8px rgba(0,0,0,.1),inset 0 0 0 1px rgba(255,255,255,.35); }
 .shower-btn { display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 15px;border:0;border-radius:999px;background:var(--pill-active-bg);color:var(--text-primary);font-family:inherit;font-size:12px;font-weight:630;white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .18s ease; }
 .shower-btn svg { width:15px;height:15px;opacity:.82; }
+.shower-btn.shower-active { box-shadow:0 0 0 3px var(--accent-glow),0 5px 18px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.65);transform:scale(1.03); }
 button { -webkit-appearance:none;appearance:none;font-family:inherit; }
 button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
 @media (max-width:520px) {
@@ -383,6 +384,8 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
 
       let currentTheme = "cloud";
       let mode = "pop"; // "pop" | "breath" | "zen"
+      let showerInterval = null;
+      let showerStopTimer = null;
       let totalPops = 0;
       let bestChain = 0;
 
@@ -581,19 +584,46 @@ button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
 
       function triggerCalmShower() {
         ensureAudio();
+
+        // Run a sustained stream instead of a short, capped burst.
+        if (showerInterval) clearInterval(showerInterval);
+        if (showerStopTimer) clearTimeout(showerStopTimer);
+
         const mobile = W < 600;
-        const count = mode === "zen" ? (mobile ? 28 : 38) : (mobile ? 20 : 26);
-        const cap = mode === "zen" ? (mobile ? 52 : 72) : mode === "breath" ? 20 : (mobile ? 40 : 56);
-        for (let i = 0; i < count; i++) {
+        const showerCap = mobile ? 112 : 156;
+        const streamEvery = mobile ? 95 : 75;
+        const streamDuration = 6500;
+
+        const releaseShower = () => {
+          if (showerInterval) clearInterval(showerInterval);
+          showerInterval = null;
+          showerBtn.classList.remove("shower-active");
+          showerBtn.setAttribute("aria-pressed", "false");
+        };
+
+        showerBtn.classList.add("shower-active");
+        showerBtn.setAttribute("aria-pressed", "true");
+
+        const addShowerBubble = () => {
+          if (bubbles.length >= showerCap) return;
+          const x = 32 + Math.random() * Math.max(40, W - 64);
+          const y = H + 20 + Math.random() * 70;
+          spawnBubble(x, y);
+        };
+
+        // A quick opening wave makes the effect feel immediate.
+        for (let i = 0; i < (mobile ? 18 : 26); i++) {
           setTimeout(() => {
-            // Re-check the live population so shower bursts respect device limits.
-            if (bubbles.length >= cap) return;
-            spawnBubble(
-              32 + Math.random() * Math.max(40, W - 64),
-              H + 20 + Math.random() * 40
-            );
-          }, i * 55);
+            if (showerInterval) addShowerBubble();
+          }, i * 38);
         }
+
+        showerInterval = setInterval(addShowerBubble, streamEvery);
+        showerStopTimer = setTimeout(() => {
+          releaseShower();
+          showerStopTimer = null;
+        }, streamDuration);
+
         playLiquidPop(2, "silk");
       }
 
