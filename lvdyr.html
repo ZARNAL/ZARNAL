@@ -59,7 +59,8 @@ function renderGallery(){
 gallery.innerHTML='';
 urls.forEach((url,index)=>{const id=getVideoId(url);if(!id)return;
 const card=document.createElement('button');card.type='button';card.className='memory';card.setAttribute('aria-label','Play memory '+(index+1));
-card.innerHTML='<span class="thumb"><img loading="'+(index<4?'eager':'lazy')+'" decoding="async" alt="" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><span class="play" aria-hidden="true">▶</span></span><span class="memory-info"><span class="memory-title"></span><span class="memory-number">'+String(index+1).padStart(2,'0')+'</span></span>';\ncard.querySelector('.memory-title').textContent='A little moment';
+card.innerHTML='<span class="thumb"><img loading="'+(index<4?'eager':'lazy')+'" decoding="async" alt="" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><span class="play" aria-hidden="true">▶</span></span><span class="memory-info"><span class="memory-title"></span><span class="memory-number">'+String(index+1).padStart(2,'0')+'</span></span>';
+card.querySelector('.memory-title').textContent='A little moment';
 card.addEventListener('click',()=>openVideo(index));gallery.appendChild(card)});
 document.getElementById('memoryCount').textContent=urls.length+' moments';
 }
