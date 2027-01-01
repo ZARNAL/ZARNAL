@@ -209,33 +209,49 @@ h1{font-size:clamp(2rem,6vw,2.75rem);letter-spacing:-.06em;color:#80536b;text-sh
 }
 
 
-/* Refined appearance control: quiet glass capsule with a moving celestial icon */
+/* New direction: minimal floating celestial switch */
 .theme-toggle{
- position:relative;isolation:isolate;overflow:hidden;
- width:42px;height:42px;border-radius:15px!important;
- display:grid;place-items:center;
- color:#a66e8b!important;
- background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(247,229,239,.62))!important;
- border:1px solid rgba(255,255,255,.88)!important;
- box-shadow:0 5px 16px rgba(139,91,119,.11),inset 0 1px 0 rgba(255,255,255,.96)!important;
- transition:background .35s ease,box-shadow .35s ease,transform .25s cubic-bezier(.2,.8,.2,1),border-color .35s ease!important;
+ width:58px!important;height:34px!important;padding:0!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ justify-self:end;cursor:pointer;overflow:visible!important;
+ border:0!important;border-radius:999px!important;
+ background:transparent!important;box-shadow:none!important;
+ color:inherit!important;position:relative;transition:transform .2s ease!important;
 }
-.theme-toggle:before{
- content:"";position:absolute;inset:4px;border-radius:11px;
- background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);
- opacity:.8;z-index:-1;transition:opacity .35s ease;
+.theme-track{
+ width:58px;height:34px;position:relative;display:block;overflow:hidden;
+ border-radius:999px;border:1px solid rgba(171,133,157,.2);
+ background:linear-gradient(135deg,#f7e8d6,#efd8e6 55%,#e7dff1);
+ box-shadow:inset 0 2px 5px rgba(124,86,112,.12),0 4px 12px rgba(137,96,124,.1);
+ transition:background .45s ease,border-color .45s ease,box-shadow .45s ease;
 }
-.theme-icon{position:absolute;font-size:23px;line-height:1;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s ease,filter .3s ease}
-.theme-sun{opacity:1;transform:translateY(0) rotate(0) scale(1);filter:drop-shadow(0 2px 4px rgba(208,151,89,.2))}
-.theme-moon{opacity:0;transform:translateY(9px) rotate(-35deg) scale(.55);filter:drop-shadow(0 2px 5px rgba(188,131,188,.25))}
-.theme-toggle.is-dark{color:#f3c9df!important;background:linear-gradient(145deg,rgba(63,52,78,.96),rgba(39,35,57,.94))!important;border-color:rgba(255,255,255,.13)!important;box-shadow:0 6px 19px rgba(20,16,34,.25),inset 0 1px 0 rgba(255,255,255,.13)!important}
-.theme-toggle.is-dark:before{opacity:.18}
-.theme-toggle.is-dark .theme-sun{opacity:0;transform:translateY(-9px) rotate(35deg) scale(.55)}
-.theme-toggle.is-dark .theme-moon{opacity:1;transform:translateY(0) rotate(0) scale(1)}
-.theme-toggle:active{transform:scale(.91)!important}
-@media(hover:hover){.theme-toggle:hover{transform:translateY(-2px)!important;box-shadow:0 9px 22px rgba(139,91,119,.18),inset 0 1px 0 #fff!important}.theme-toggle.is-dark:hover{box-shadow:0 9px 23px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.15)!important}}
-@media(max-width:600px){.theme-toggle{width:36px;height:36px;border-radius:13px!important}.theme-icon{font-size:21px}}
-@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-icon,.theme-toggle:before{transition:none!important}}
+.theme-knob{
+ position:absolute;z-index:2;left:3px;top:3px;width:26px;height:26px;
+ border-radius:50%;background:linear-gradient(145deg,#fff,#fff9f4);
+ box-shadow:0 2px 6px rgba(94,69,85,.2),inset 0 1px 1px #fff;
+ transition:transform .48s cubic-bezier(.2,.85,.25,1.25),background .35s ease,box-shadow .35s ease;
+}
+.theme-symbol{
+ position:absolute;z-index:1;top:8px;width:17px;text-align:center;
+ font-size:14px;line-height:17px;transition:opacity .3s ease,transform .4s ease;
+}
+.theme-sun{left:8px;color:#b47b4d;opacity:1;transform:scale(1)}
+.theme-moon{right:8px;color:#d9c8ef;opacity:.72;transform:scale(.82)}
+.theme-toggle.is-dark .theme-track{
+ background:linear-gradient(135deg,#282b49,#45405f 60%,#62516f);
+ border-color:rgba(255,255,255,.12);
+ box-shadow:inset 0 2px 6px rgba(0,0,0,.24),0 4px 14px rgba(23,20,43,.22);
+}
+.theme-toggle.is-dark .theme-knob{
+ transform:translateX(24px);background:linear-gradient(145deg,#fff7fc,#e8d9f6);
+ box-shadow:0 2px 8px rgba(0,0,0,.3),0 0 10px rgba(222,194,255,.2);
+}
+.theme-toggle.is-dark .theme-sun{opacity:.55;transform:scale(.78)}
+.theme-toggle.is-dark .theme-moon{opacity:1;transform:scale(1.05)}
+.theme-toggle:active{transform:scale(.94)!important}
+@media(hover:hover){.theme-toggle:hover .theme-track{box-shadow:inset 0 2px 5px rgba(124,86,112,.12),0 6px 16px rgba(137,96,124,.18)}.theme-toggle.is-dark:hover .theme-track{box-shadow:inset 0 2px 6px rgba(0,0,0,.24),0 6px 17px rgba(23,20,43,.3)}}
+@media(max-width:600px){.header{grid-template-columns:36px minmax(0,1fr) 58px!important}.theme-toggle{width:54px!important;height:32px!important}.theme-track{width:54px;height:32px}.theme-knob{width:24px;height:24px}.theme-toggle.is-dark .theme-knob{transform:translateX(22px)}.theme-symbol{top:7px}}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-track,.theme-knob,.theme-symbol{transition:none!important}}
 
 </style>
 </head>
@@ -251,8 +267,11 @@ h1{font-size:clamp(2rem,6vw,2.75rem);letter-spacing:-.06em;color:#80536b;text-sh
                     <h1>Love notes</h1>
                 </div>
                 <button class="theme-toggle" type="button" aria-label="Switch to dark appearance" aria-pressed="false">
-                    <span class="theme-icon theme-sun" aria-hidden="true">☼</span>
-                    <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
+                    <span class="theme-track" aria-hidden="true">
+                        <span class="theme-symbol theme-sun">☼</span>
+                        <span class="theme-symbol theme-moon">☾</span>
+                        <span class="theme-knob"></span>
+                    </span>
                 </button>
             </header>
             <section class="toolbar search-bar" aria-label="Find quotes">
