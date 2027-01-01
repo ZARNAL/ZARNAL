@@ -3,414 +3,53 @@
     <meta http-equiv="Cache-Control" content="public, max-age=3600">
     <title>📖 Love Diary</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html, body {
-            height: 100%;
-            min-height: 100vh;
-            overflow: hidden;
-            position: relative;
-            touch-action: pan-y pinch-zoom;
-        }
-
-        .background-wrapper {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #ffe4e9 0%, #f4c4d2 100%);
-            z-index: -1;
-            transition: background 0.3s ease;
-        }
-
-        body.dark-mode .background-wrapper {
-            background: linear-gradient(135deg, #2a1b2e 0%, #3c2f45 100%);
-        }
-
-        .content-wrapper {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            z-index: 1;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-            color: #333;
-            transition: color 0.3s ease;
-        }
-
-        body.dark-mode {
-            color: #e0e0e0;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 10px;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 10;
-            background: rgba(255, 255, 255, 0.15);
-            transition: background 0.3s ease;
-        }
-
-        body.dark-mode .header {
-            background: rgba(40, 30, 45, 0.25);
-        }
-
-        h1 {
-            font-size: 1.6em;
-            font-weight: 600;
-            color: #4a2c3e;
-            margin: 0;
-            transition: color 0.3s ease;
-        }
-
-        body.dark-mode h1 {
-            color: #d8a7b1;
-        }
-
-        .back-button {
-            background: linear-gradient(45deg, #ff6f91, #ff8ba7);
-            color: white;
-            padding: 6px 12px;
-            border-radius: 18px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.8em;
-            transition: transform 0.2s ease, background 0.3s ease;
-        }
-
-        body.dark-mode .back-button {
-            background: linear-gradient(45deg, #a14a76, #c06c84);
-        }
-
-        .back-button:hover {
-            transform: scale(1.05);
-        }
-
-        .shorts-container {
-            height: calc(100vh - 40px);
-            position: relative;
-            margin-top: 40px;
-            overflow: hidden;
-        }
-
-        .short-card {
-            width: 100%;
-            height: calc(100vh - 40px);
-            position: absolute;
-            top: 0;
-            left: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 360px;
-            height: 640px;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .video-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
-            pointer-events: none;
-        }
-
-        .next-button {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            background: linear-gradient(45deg, #ff6f91, #ff8ba7);
-            color: white;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2em;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            transition: transform 0.2s ease, background 0.3s ease;
-            pointer-events: auto;
-            z-index: 5;
-        }
-
-        body.dark-mode .next-button {
-            background: linear-gradient(45deg, #a14a76, #c06c84);
-        }
-
-        .next-button:hover {
-            transform: scale(1.1);
-        }
-
-        .next-button.hidden {
-            display: none;
-        }
-
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            loading: lazy;
-        }
-
-        .video-title {
-            font-size: 0.85em;
-            color: #333;
-            text-align: center;
-            margin-top: 8px;
-            max-width: 90%;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            transition: color 0.3s ease;
-        }
-
-        body.dark-mode .video-title {
-            color: #d8a7b1;
-        }
-
-        .error {
-            color: #d32f2f;
-            font-weight: 500;
-            text-align: center;
-            font-size: 0.9em;
-            padding: 20px;
-            transition: color 0.3s ease;
-        }
-
-        body.dark-mode .error {
-            color: #ff6f91;
-        }
-
-        .heart {
-            position: fixed;
-            top: -1vh;
-            font-size: clamp(0.7rem, 2vw, 0.9rem);
-            color: #ff6f91;
-            animation: fall 3s linear infinite;
-            pointer-events: none;
-        }
-
-        body.dark-mode .heart {
-            color: #d8a7b1;
-        }
-
-        @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        .theme-toggle {
-            display: flex;
-            align-items: center;
-        }
-
-        .toggle-switch {
-            position: relative;
-            width: 36px;
-            height: 18px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 9px;
-            cursor: pointer;
-            transition: background 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 3px;
-        }
-
-        body.dark-mode .toggle-switch {
-            background: rgba(40, 30, 45, 0.3);
-        }
-
-        .toggle-switch::before {
-            content: '';
-            position: absolute;
-            width: 14px;
-            height: 14px;
-            background: linear-gradient(45deg, #fff, #f0f0f0);
-            border-radius: 50%;
-            top: 2px;
-            left: 2px;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        body.dark-mode .toggle-switch::before {
-            background: linear-gradient(45deg, #d8a7b1, #a14a76);
-        }
-
-        .toggle-switch .sun {
-            font-size: 10px;
-            color: #f1c40f;
-            transform: scale(1);
-            transition: transform 0.3s ease, opacity 0.3s ease;
-            opacity: 1;
-        }
-
-        .toggle-switch .moon {
-            font-size: 10px;
-            color: #8e44ad;
-            transform: scale(0.8);
-            transition: transform 0.3s ease, opacity 0.3s ease;
-            opacity: 0;
-        }
-
-        input[type="checkbox"]:checked + .toggle-switch {
-            background: rgba(255, 111, 145, 0.3);
-        }
-
-        input[type="checkbox"]:checked + .toggle-switch::before {
-            transform: translateX(18px);
-        }
-
-        input[type="checkbox"]:checked + .toggle-switch .sun {
-            transform: scale(0.8);
-            opacity: 0;
-        }
-
-        input[type="checkbox"]:checked + .toggle-switch .moon {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        input[type="checkbox"] {
-            display: none;
-        }
-
-        @media (max-width: 480px) {
-            .header {
-                padding: 6px 8px;
-                height: 32px;
-            }
-            h1 {
-                font-size: 1.3em;
-            }
-            .back-button {
-                padding: 5px 10px;
-                font-size: 0.7em;
-            }
-            .toggle-switch {
-                width: 32px;
-                height: 16px;
-            }
-            .toggle-switch::before {
-                width: 12px;
-                height: 12px;
-            }
-            input[type="checkbox"]:checked + .toggle-switch::before {
-                transform: translateX(16px);
-            }
-            .toggle-switch .sun, .toggle-switch .moon {
-                font-size: 9px;
-            }
-            .shorts-container {
-                margin-top: 32px;
-                height: calc(100vh - 32px);
-            }
-            .short-card {
-                height: calc(100vh - 32px);
-            }
-            .video-wrapper {
-                max-width: 100%;
-                height: 100%;
-                border-radius: 0;
-            }
-            .video-title {
-                font-size: 0.75em;
-                padding: 0 8px;
-            }
-            .heart {
-                font-size: 0.7rem;
-            }
-            .next-button {
-                width: 40px;
-                height: 40px;
-                font-size: 1em;
-                bottom: 16px;
-                right: 16px;
-            }
-        }
-
-        .loading-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 240, 245, 0.9);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            transition: opacity 0.3s ease;
-        }
-
-        body.dark-mode .loading-overlay {
-            background: rgba(44, 26, 47, 0.9);
-        }
-
-        .loading-spinner {
-            width: 36px;
-            height: 36px;
-            border: 4px solid #ff6f91;
-            border-top: 4px solid transparent;
-            border-radius: 50%;
-            animation: spin 0.8s ease-in-out infinite, heartbeat 1.2s ease-in-out infinite;
-        }
-
-        body.dark-mode .loading-spinner {
-            border: 4px solid #d8a7b1;
-            border-top: 4px solid transparent;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        @keyframes heartbeat {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.3);
-            }
-        }
-
-        .loading-overlay.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-    </style>
+:root{color-scheme:light;--ink:#342b33;--muted:#8b7c87;--glass:rgba(255,255,255,.62);--line:rgba(255,255,255,.72);--accent:#e879a0;--shadow:0 18px 55px rgba(116,67,91,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;color:var(--ink);background:#f8edf1;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+body.dark-mode{color:#f4eaf0;--ink:#f4eaf0;--muted:#b5a5b3;--glass:rgba(38,30,43,.72);--line:rgba(255,255,255,.09);--shadow:0 20px 60px rgba(0,0,0,.28);color-scheme:dark}
+.background-wrapper{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.95),transparent 42%),radial-gradient(ellipse at 88% 82%,rgba(238,174,198,.45),transparent 42%),linear-gradient(145deg,#fbf3f6,#f2dce6 58%,#f8edf1);transition:background .45s ease}
+body.dark-mode .background-wrapper{background:radial-gradient(ellipse at 15% 8%,rgba(124,82,116,.2),transparent 40%),radial-gradient(ellipse at 90% 90%,rgba(117,65,101,.22),transparent 45%),linear-gradient(145deg,#17151e,#241b2a 58%,#191720)}
+.content-wrapper{height:100%;min-height:0;display:flex;flex-direction:column;position:relative;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 12px)}
+.header{height:54px;flex:0 0 54px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:12px;padding:0 10px;border:1px solid var(--line);border-radius:20px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 8px 28px rgba(83,51,69,.07);z-index:10}
+h1{font-size:16px;font-weight:650;letter-spacing:-.45px;text-align:center;color:var(--ink);white-space:nowrap}
+.back-button{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.58);font-size:22px;line-height:1;transition:transform .2s ease,background .2s ease}
+body.dark-mode .back-button{background:rgba(255,255,255,.08)}
+.back-button:active,.next-button:active{transform:scale(.93)}
+.theme-toggle{justify-self:end;display:flex;align-items:center}
+input[type=checkbox]{position:absolute;width:1px;height:1px;opacity:0}
+.toggle-switch{position:relative;width:44px;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;border:1px solid var(--line);border-radius:99px;background:rgba(255,224,236,.75);cursor:pointer;overflow:hidden;transition:background .3s ease}
+body.dark-mode .toggle-switch{background:rgba(126,91,137,.38)}
+.toggle-switch:before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(145deg,#fff,#f8dce8);box-shadow:0 2px 7px rgba(83,44,66,.18);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+input:checked+.toggle-switch:before{transform:translateX(16px);background:linear-gradient(145deg,#e9d8ff,#b9a5df)}
+.toggle-switch .sun,.toggle-switch .moon{font-size:10px;z-index:1;line-height:1;transition:opacity .2s ease}
+.toggle-switch .sun{opacity:1}.toggle-switch .moon{opacity:.35}
+input:checked+.toggle-switch .sun{opacity:.35}input:checked+.toggle-switch .moon{opacity:1}
+input:focus-visible+.toggle-switch{outline:3px solid rgba(232,121,160,.45);outline-offset:3px}
+.shorts-container{position:relative;flex:1;min-height:0;overflow:hidden;margin:14px 0 0;border-radius:28px;touch-action:pan-y;isolation:isolate}
+.short-card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;transition:transform .34s cubic-bezier(.22,.75,.25,1);padding:0 0 2px}
+.video-wrapper{position:relative;width:min(100%,420px);height:min(100%,calc((100vw - 32px)*1.7778));max-height:100%;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#17131a;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.48)}
+.video-wrapper>div:first-child{position:absolute;inset:0;width:100%;height:100%}
+.video-wrapper iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 24%,transparent 72%,rgba(0,0,0,.14));pointer-events:none}
+.next-button{position:absolute;right:14px;bottom:16px;width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.36);border-radius:50%;background:rgba(255,255,255,.22);color:white;text-decoration:none;font-size:22px;font-weight:400;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 22px rgba(0,0,0,.16);z-index:5;transition:transform .2s ease,background .2s ease}
+.next-button:hover{background:rgba(255,255,255,.34)}
+.next-button.hidden{display:none}
+.video-title{font-size:12px;line-height:1.3;color:var(--muted);text-align:center;letter-spacing:.15px}
+.error{color:var(--muted);font-size:14px;text-align:center;padding:24px}
+.heart{position:fixed;top:-2vh;font-size:11px;color:rgba(220,112,153,.52);animation:fall 4.5s linear infinite;pointer-events:none;z-index:0}
+body.dark-mode .heart{color:rgba(219,155,190,.45)}
+@keyframes fall{to{transform:translateY(105vh) rotate(260deg);opacity:0}}
+.loading-overlay{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;z-index:1000;background:rgba(250,241,246,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .35s ease}
+body.dark-mode .loading-overlay{background:rgba(25,21,31,.84)}
+.loading-spinner{width:30px;height:30px;border:2px solid rgba(220,120,158,.2);border-top-color:#d9789d;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-overlay.hidden{opacity:0;pointer-events:none}
+@media(min-width:700px){.content-wrapper{max-width:900px;width:100%;margin:auto;padding-top:20px;padding-bottom:20px}.shorts-container{margin-top:18px}.video-wrapper{height:min(100%,min(76vh,760px));width:auto;aspect-ratio:9/16}.header{max-width:900px}}
+@media(max-width:480px){.content-wrapper{padding-left:10px;padding-right:10px;padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}.header{height:50px;flex-basis:50px;border-radius:17px;grid-template-columns:42px 1fr 42px;padding:0 8px}h1{font-size:15px}.shorts-container{margin-top:10px;border-radius:22px}.short-card{gap:7px}.video-wrapper{width:min(100%,420px);height:min(100%,calc((100vw - 20px)*1.7778));border-radius:22px}.next-button{width:42px;height:42px;right:12px;bottom:12px}}
+@media(max-height:560px) and (orientation:landscape){.content-wrapper{padding-top:6px;padding-bottom:6px}.header{height:42px;flex-basis:42px}.shorts-container{margin-top:6px}.video-wrapper{height:100%;width:auto;aspect-ratio:9/16}.video-title{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
 
 
     <div class="background-wrapper"></div>
@@ -419,10 +58,10 @@
     </div>
     <div class="content-wrapper">
         <div class="header">
-            <a href="https://zarnal.github.io/ZARNAL/zrnl" class="back-button">Back</a>
-            <h1>📖 Love Diary</h1>
+            <a href="https://zarnal.github.io/ZARNAL/zrnl" class="back-button" aria-label="Go back">‹</a>
+            <h1>Love Diary <span aria-hidden="true">♡</span></h1>
             <div class="theme-toggle">
-                <input type="checkbox" id="theme-switch" onchange="toggleTheme()">
+                <input type="checkbox" id="theme-switch" onchange="toggleTheme()" aria-label="Toggle dark appearance">
                 <label for="theme-switch" class="toggle-switch">
                     <span class="sun">☀️</span>
                     <span class="moon">🌙</span>
@@ -450,6 +89,8 @@
         let startY = 0;
         let startTime = 0;
         let lastScrollTime = 0;
+        let youtubeReady = false;
+        let feedRequested = false;
 
         // Create falling heart animations
         let heartCount = 0;
@@ -487,12 +128,13 @@
 
         // Shorts are embedded in this HTML; no spreadsheet request.
         function fetchShortsUrls() {
+            feedRequested = true;
             if (!urls.length) {
                 document.getElementById('shorts-container').innerHTML = '<p class="error">No romantic Shorts found.</p>';
                 document.getElementById('loading-overlay').classList.add('hidden');
                 return;
             }
-            setupVideos();
+            if (youtubeReady) setupVideos();
         }
 
         // Setup video cards
@@ -724,8 +366,7 @@
 
         // YouTube API ready callback
         function onYouTubeIframeAPIReady() {
-            if (urls.length > 0) {
-                setupVideos();
-            }
+            youtubeReady = true;
+            if (feedRequested && urls.length > 0) setupVideos();
         }
     </script>
