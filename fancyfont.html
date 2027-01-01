@@ -24,8 +24,8 @@ header h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:
 .output-box{min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:15px;border:1px solid var(--edge);background:var(--glass);box-shadow:0 7px 24px rgba(40,25,48,.055);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:rise .35s both;transition:transform .2s,box-shadow .2s,border-color .2s}
 .output-box:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(40,25,48,.1);border-color:rgba(199,127,157,.25)}
 .output-text{min-width:0;flex:1;margin:0;color:var(--card-text);font-size:15px;line-height:1.4;overflow-wrap:anywhere;word-break:break-word}
-.copy-button{flex:0 0 auto;min-width:62px;min-height:36px;padding:0 12px;border:1px solid rgba(199,127,157,.18);border-radius:999px;background:var(--copy-bg);color:var(--copy-color);font-size:12px;font-weight:650;cursor:pointer;transition:transform .18s,background .2s}
-.copy-button:active{transform:scale(.94)}.copy-button.copied{background:#e8f5ed!important;color:#397c58!important;border-color:#d2eadb}.copy-button.copied::after{content:"Copied"}.copy-button.error::after{content:"Retry"}
+.copy-button{flex:0 0 auto;width:38px;min-width:38px;height:38px;min-height:38px;padding:0;display:grid;place-items:center;border:1px solid rgba(199,127,157,.18);border-radius:999px;background:var(--copy-bg);color:var(--copy-color);font-size:12px;font-weight:650;cursor:pointer;transition:transform .18s,background .2s}
+.copy-button:active{transform:scale(.9)}.copy-button svg{width:17px;height:17px;display:block}.copy-button.copied{background:#e8f5ed!important;color:#397c58!important;border-color:#d2eadb}.copy-button.error{background:#fff0f0!important;color:#b64c57!important}
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rgba(190,116,151,.45);outline-offset:3px}
 @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:620px){body{padding:8px 12px 24px}header{height:42px;margin-bottom:5px}header h1{font-size:19px}.hero{margin-bottom:10px}.hero h2{font-size:29px}.input-container{padding:7px;border-radius:17px;margin-bottom:11px}.input-container textarea{min-height:64px;padding:10px}.output-container{grid-template-columns:1fr;gap:8px}.output-box{padding:9px 11px;border-radius:14px}.output-text{font-size:14px}.copy-button{min-width:60px;min-height:36px}}
@@ -144,7 +144,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rg
             outputText.textContent = text;
             const copyButton = document.createElement("button");
             copyButton.classList.add("copy-button");
-            copyButton.textContent = "Copy";
+            copyButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
             copyButton.setAttribute("aria-label", "Copy converted text");
             copyButton.onclick = function() {
                 copyToClipboard(text, copyButton);
@@ -473,10 +473,12 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rg
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => {
                     button.classList.add("copied");
-                    button.textContent = "";
+                    button.setAttribute("aria-label", "Copied");
+                    button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
                     setTimeout(() => {
                         button.classList.remove("copied");
-                        button.textContent = "Copy";
+                        button.setAttribute("aria-label", "Copy converted text");
+                        button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
                     }, 2000);
                 }).catch(err => {
                     console.error('Clipboard API failed: ', err);
@@ -507,6 +509,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rg
             } catch (err) {
                 console.error('Fallback copy failed: ', err);
                 button.classList.add("error");
+                button.setAttribute("aria-label", "Copy failed, try again");
                 button.textContent = "";
                 setTimeout(() => {
                     button.classList.remove("error");
