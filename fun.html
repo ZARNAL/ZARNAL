@@ -16,9 +16,9 @@ html.night body{background:radial-gradient(55% 45% at 15% 0%,rgba(65,115,255,.18
 a,button{font:inherit}
 header{position:sticky;top:0;z-index:5;height:calc(62px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 62px 0;display:flex;align-items:center;justify-content:center;background:var(--glass);border-bottom:1px solid var(--border);backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%)}
 .brand{font-size:1.02rem;font-weight:750;letter-spacing:.09em}
-.back{position:absolute;left:15px;top:calc(50% + env(safe-area-inset-top)/2);transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--text);text-decoration:none}
-.back:active{background:rgba(128,128,128,.14);transform:translateY(-50%) scale(.92)}
-.back svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.back{position:absolute;left:15px;top:calc(50% + env(safe-area-inset-top)/2);transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:var(--glass);color:var(--text);text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.055),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .22s var(--spring),transform .22s var(--spring),box-shadow .22s var(--spring)}
+.back:active{background:rgba(128,128,128,.16);transform:translateY(-50%) scale(.9)}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .theme-toggle{position:absolute;right:15px;top:calc(50% + env(safe-area-inset-top)/2);transform:translateY(-50%);width:46px;height:26px;padding:0;border:1px solid rgba(0,0,0,.08);border-radius:999px;background:linear-gradient(135deg,#60a5fa,#93c5fd);cursor:pointer;overflow:hidden;box-shadow:inset 0 1.5px 4px rgba(0,0,0,.12),0 2px 8px rgba(96,165,250,.25);transition:background .45s var(--spring),transform .25s var(--spring)}
 html.night .theme-toggle{background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:rgba(255,255,255,.16)}
 .theme-toggle:active{transform:translateY(-50%) scale(.94)}
