@@ -101,6 +101,69 @@ h1{font-size:clamp(2rem,6vw,2.75rem);letter-spacing:-.06em;color:#80536b;text-sh
 @media(max-width:340px){.container{width:calc(100% - 22px)}.quote-card{padding:18px 14px 13px}.quote-text{font-size:1.1rem}.search-bar button{font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){.theme-toggle:active{transform:none}}
 
+
+/* Soft tactile button system */
+.back-btn,.theme-toggle{
+ position:relative;overflow:hidden;isolation:isolate;
+ border:1px solid rgba(255,255,255,.94);
+ background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,247,251,.56));
+ box-shadow:0 7px 18px rgba(119,77,105,.075),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(190,150,174,.08);
+ color:#a16f89;
+ transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,background .32s,color .32s;
+}
+.back-btn .symbol{font-size:22px;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.theme-toggle{font-size:23px}
+.search-bar button{
+ position:relative;overflow:hidden;isolation:isolate;
+ border:1px solid rgba(255,255,255,.24);
+ background:linear-gradient(145deg,#c991ad 0%,#b47b99 52%,#9f6b88 100%);
+ box-shadow:0 5px 13px rgba(160,101,134,.17),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(103,57,83,.12);
+ transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s,background .25s;
+}
+.search-bar button[aria-pressed=true]{background:linear-gradient(145deg,#92819d,#77718e);box-shadow:0 5px 13px rgba(104,91,126,.18),inset 0 1px 0 rgba(255,255,255,.25)}
+.action-btn{
+ position:relative;overflow:hidden;
+ border:1px solid transparent;
+ background:transparent;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s,color .25s;
+}
+.action-btn .symbol{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.action-btn.is-favorite{background:rgba(204,116,153,.1);border-color:rgba(204,116,153,.08)}
+.action-btn.is-favorite .symbol{transform:scale(1.08)}
+:where(.back-btn,.theme-toggle,.search-bar button,.action-btn):focus-visible{outline:3px solid rgba(190,119,158,.42)!important;outline-offset:3px}
+.dark .back-btn,.dark .theme-toggle{
+ background:linear-gradient(150deg,rgba(65,53,75,.9),rgba(37,34,53,.84));
+ border-color:rgba(255,255,255,.12);
+ box-shadow:0 7px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.09);
+ color:#edc4d9;
+}
+.dark .search-bar button{
+ background:linear-gradient(145deg,#b17c9c,#936b91 55%,#776887);
+ border-color:rgba(255,255,255,.1);
+ box-shadow:0 6px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.dark .search-bar button[aria-pressed=true]{background:linear-gradient(145deg,#82748f,#686984)}
+.dark .action-btn.is-favorite{background:rgba(229,139,177,.13);border-color:rgba(229,139,177,.12);color:#f0a8c5}
+@media(hover:hover){
+ .back-btn:hover,.theme-toggle:hover{transform:translateY(-2px);box-shadow:0 11px 24px rgba(119,77,105,.13),inset 0 1px 0 #fff}
+ .back-btn:hover .symbol{transform:translateX(-2px)}
+ .theme-toggle:hover{transform:translateY(-2px) rotate(-7deg)}
+ .search-bar button:hover{transform:translateY(-1px);filter:brightness(1.045);box-shadow:0 9px 19px rgba(160,101,134,.22),inset 0 1px 0 rgba(255,255,255,.34)}
+ .action-btn:hover{transform:translateY(-1px) scale(1.06);background:rgba(197,139,167,.15);border-color:rgba(197,139,167,.1);color:#ad5e82}
+ .action-btn.is-favorite:hover{background:rgba(204,116,153,.18)}
+ .dark .back-btn:hover,.dark .theme-toggle:hover{box-shadow:0 10px 25px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+}
+.back-btn:active,.theme-toggle:active,.search-bar button:active,.action-btn:active{transform:scale(.93);transition-duration:.12s}
+@media(max-width:480px){
+ .back-btn,.theme-toggle{width:43px;height:43px}
+ .search-bar button{min-height:44px;padding-inline:14px;border-radius:15px}
+ .action-btn{width:39px;height:39px}
+}
+@media(prefers-reduced-motion:reduce){
+ .back-btn,.theme-toggle,.search-bar button,.action-btn,.action-btn .symbol{transition:none!important}
+ .back-btn:active,.theme-toggle:active,.search-bar button:active,.action-btn:active{transform:none}
+}
+
 </style>
 </head>
 <body>
