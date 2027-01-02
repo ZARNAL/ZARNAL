@@ -1,0 +1,16 @@
+{
+  "name": "ZARNAL",
+  "short_name": "ZARNAL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "icons": [
+    {
+      "src": "https://github.com/user-attachments/assets/2ec18252-b79c-4d4f-9bf4-77365366d73f",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
