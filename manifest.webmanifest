@@ -10,7 +10,14 @@
     {
       "src": "https://github.com/user-attachments/assets/2ec18252-b79c-4d4f-9bf4-77365366d73f",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://github.com/user-attachments/assets/2ec18252-b79c-4d4f-9bf4-77365366d73f",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
